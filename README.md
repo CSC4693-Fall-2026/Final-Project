@@ -1,0 +1,1 @@
+Welcome to the central hub for the CSC 4693 capstone project. Our goal is to analyze and compare faculty compensation against post-graduation student earnings across academic departments in California public universities (UC and CSU systems).
