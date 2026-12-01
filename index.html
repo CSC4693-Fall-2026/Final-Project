@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="splits/splits.css">
+  <link rel="stylesheet" href="splits/explorer/explorer.css">
   <style>
     :root {
       color-scheme: light;
@@ -35,7 +37,7 @@
 
     main {
       width: min(40rem, calc(100% - 2.5rem));
-      margin: 4.5rem auto 6rem;
+      margin: 4.5rem auto 0;
       text-align: center;
     }
 
@@ -62,11 +64,11 @@
       border-top: 1px solid var(--rule);
     }
 
-    article p {
+    main article p {
       margin: 0 0 1.15rem;
     }
 
-    article p:last-child {
+    main article p:last-child {
       margin-bottom: 0;
     }
   </style>
@@ -82,5 +84,141 @@
       <p>Ultimately, our goal is not simply to determine who earns more, but to explore what these differences reveal about the financial value of higher education, the compensation of educators, and the evolving economic opportunities available to graduates.</p>
     </article>
   </main>
+
+  <div class="sp">
+    <header class="sp-intro">
+      <p class="kicker" data-text="kicker"></p>
+      <h2 class="sp-title" data-text="title"></h2>
+      <hr>
+      <p data-text="intro"></p>
+    </header>
+
+    <section class="sp-intro sp-sub">
+      <p class="kicker" data-text="aHeading"></p>
+      <p data-text="aIntro"></p>
+    </section>
+    <section class="scrolly" id="secA">
+      <article class="steps"></article>
+      <div class="graphic">
+        <div class="g-legend" aria-hidden="true">
+          <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#6250d6" /></svg>CSU</span>
+          <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#eb6834" /></svg>UC</span>
+          <span class="lg-path" style="opacity: 0"><svg width="44" height="12"><line x1="5" x2="38" y1="6" y2="6" stroke="#555" stroke-width="2" /><circle cx="5" cy="6" r="3.5" fill="#fff" stroke="#555" stroke-width="2" /><circle cx="38" cy="6" r="5" fill="#555" /></svg>1 yr → 5 yrs</span>
+          <span class="lg-path" style="opacity: 0"><svg width="26" height="10"><rect x="0" y="1" width="26" height="8" rx="4" fill="#555" fill-opacity="0.18" /></svg>Gap left to close</span>
+        </div>
+        <div class="chart" id="chartA"></div>
+      </div>
+    </section>
+
+    <section class="sp-intro sp-sub">
+      <p class="kicker" data-text="bHeading"></p>
+      <p data-text="bIntro"></p>
+    </section>
+    <section class="scrolly" id="secB">
+      <article class="steps"></article>
+      <div class="graphic">
+        <div class="g-legend" aria-hidden="true"></div>
+        <div class="chart" id="chartB"></div>
+      </div>
+    </section>
+
+    <section class="sp-intro sp-sub">
+      <p class="kicker" data-text="cHeading"></p>
+      <p data-text="cIntro"></p>
+    </section>
+    <section class="scrolly" id="secC">
+      <article class="steps"></article>
+      <div class="graphic">
+        <div class="g-legend" aria-hidden="true">
+          <span class="lg-sys"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#6250d6" /></svg>CSU</span>
+          <span class="lg-sys"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#eb6834" /></svg>UC</span>
+        </div>
+        <div class="chart" id="chartC"></div>
+      </div>
+    </section>
+
+    <header class="sp-intro">
+      <p class="kicker">Beyond the median</p>
+      <h2 class="sp-title">A median only tells part of the story.</h2>
+      <hr>
+      <p>How much do earnings vary across programs within the same university system?</p>
+    </header>
+
+    <section class="scrolly" id="secD">
+      <article class="steps">
+        <div class="step">
+          <div class="card">
+            <p id="ee-caption-0"></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="card">
+            <p id="ee-caption-1"></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="card">
+            <p id="ee-caption-2"></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="card ee-picker">
+            <p><b>How does your field compare?</b></p>
+            <label>
+              System
+              <select id="ee-story-system">
+                <option value="all">All UC and CSU</option>
+                <option value="CSU">CSU</option>
+                <option value="UC">UC</option>
+              </select>
+            </label>
+            <label>
+              Campus
+              <select id="ee-story-campus">
+                <option value="all">All campuses</option>
+              </select>
+            </label>
+            <label>
+              Earnings
+              <select id="ee-story-metric">
+                <option value="y1">Graduates, 1 year</option>
+                <option value="y5" selected>Graduates, 5 years</option>
+                <option value="faculty">Faculty pay</option>
+              </select>
+            </label>
+            <label class="ee-picker-check">
+              <input type="checkbox" id="ee-story-outliers" checked>
+              Show outliers
+            </label>
+            <p id="ee-caption-3" aria-live="polite"></p>
+          </div>
+        </div>
+      </article>
+      <div class="graphic">
+        <div id="ee-story-legend"></div>
+        <div id="ee-story-chart"></div>
+      </div>
+    </section>
+
+    <footer class="sp-notes">
+      <p class="kicker" data-text="notesHeading"></p>
+      <ul id="caveats"></ul>
+      <p>The earnings distribution section uses 1,168 bachelor's program records with both earnings measures and 17,903 tenure-track faculty payroll records from 2024. Student observations represent program-level median earnings, not individual graduate salaries. Unlike the preceding matched campus-field comparisons, these distributions use pooled records. Statistical outliers are identified using the 1.5 × IQR rule and do not necessarily indicate data errors.</p>
+      <details>
+        <summary data-text="tableSummary"></summary>
+        <div class="table-wrap"><table id="dataTable"></table></div>
+      </details>
+    </footer>
+    <div class="tooltip" id="tt" role="tooltip"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0"></script>
+  <script src="splits/data.js"></script>
+  <script src="splits/captions.js"></script>
+  <script src="splits/splits.js"></script>
+  <script src="splits/explorer/data.js"></script>
+  <script src="splits/explorer/boxplot.js"></script>
+  <script src="splits/explorer/story.js"></script>
 </body>
 </html>
