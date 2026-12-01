@@ -1,5 +1,9 @@
+// Generated with the support of codex
+// Presentation helpers and D3 drawing. Pay and earnings calculations live in model.mjs.
 const currency = new Intl.NumberFormat('en-US', {
-  style: 'currency', currency: 'USD', maximumFractionDigits: 0,
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
 });
 const decimal = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
 
@@ -24,6 +28,7 @@ export function campusLabel(campus, system) {
 }
 
 export function rowDetails(row, system) {
+  // Reuse these fields in both the temporary tooltip and the pinned detail panel.
   const fields = [
     ['Group', row.label],
     ['Faculty mean gross pay', formatMoney(row.faculty)],
@@ -43,6 +48,7 @@ export function rowDetails(row, system) {
 }
 
 export function renderDetails(element, fields) {
+  // Insert text through DOM properties so dataset labels are not interpreted as HTML.
   element.replaceChildren();
   for (const [name, value] of fields) {
     const entry = document.createElement('div');
@@ -56,11 +62,15 @@ export function renderDetails(element, fields) {
 }
 
 function wrapLabel(element, label, x) {
+  // SVG does not wrap text automatically; place each line in its own tspan.
   const lines = [''];
   for (const word of label.split(' ')) {
     const index = lines.length - 1;
-    if ((lines[index] + ' ' + word).trim().length > 30) lines.push(word);
-    else lines[index] += (lines[index] ? ' ' : '') + word;
+    if ((lines[index] + ' ' + word).trim().length > 30) {
+      lines.push(word);
+    } else {
+      lines[index] += (lines[index] ? ' ' : '') + word;
+    }
   }
   lines.forEach((line, index) => {
     d3.select(element).append('tspan')
@@ -71,6 +81,7 @@ function wrapLabel(element, label, x) {
 }
 
 export function drawChart(element, rows, maximum, selectedKey, handlers) {
+  // Keep label/number margins readable. Narrow screens scroll the SVG horizontally.
   const width = Math.max(720, element.parentElement.clientWidth);
   const left = 235;
   const right = 140;
@@ -78,11 +89,13 @@ export function drawChart(element, rows, maximum, selectedKey, handlers) {
   const rowHeight = 48;
   const height = Math.max(130, top + rows.length * rowHeight + 16);
   const svg = d3.select(element);
+  // Rebuild a modest number of rows on each control change; no animation state is needed.
   svg.selectAll('*').remove();
   svg.attr('viewBox', `0 0 ${width} ${height}`);
   svg.append('title').text(element.getAttribute('aria-label'));
 
   const x = d3.scaleLinear().domain([0, maximum]).range([left, width - right]);
+  // Long axis ticks double as vertical dollar grid lines across the chart.
   svg.append('g')
     .attr('transform', 'translate(0,30)')
     .call(d3.axisTop(x).ticks(4).tickFormat(value => `$${d3.format('~s')(value)}`)
@@ -104,10 +117,14 @@ export function drawChart(element, rows, maximum, selectedKey, handlers) {
     .attr('aria-label', row => `${row.label}. Faculty ${formatMoney(row.faculty)}. Student benchmark ${formatMoney(row.student)}. Gap ${formatGap(row.gap)}.`)
     .classed('selected', row => row.key === selectedKey);
 
+  // The full-row rectangle provides a generous pointer and keyboard focus target.
   groups.append('rect').attr('class', 'row-background')
     .attr('x', 0).attr('y', -20).attr('width', width).attr('height', rowHeight - 2);
   groups.append('text').attr('x', left - 14).attr('text-anchor', 'end')
-    .each(function(row) { wrapLabel(this, row.label, left - 14); });
+    .each(function(row) {
+      wrapLabel(this, row.label, left - 14);
+    });
+  // Only connect complete pairs. Missing values must never become zero-dollar dots.
   groups.filter(row => row.gap !== null).append('line')
     .attr('x1', row => x(row.student)).attr('x2', row => x(row.faculty))
     .attr('stroke', '#a4afa3').attr('stroke-width', 3);
@@ -126,11 +143,13 @@ export function drawChart(element, rows, maximum, selectedKey, handlers) {
     });
 
   function selectRow(row) {
+    // Page state owns the selection; update the SVG highlight without recalculating pay.
     handlers.select(row);
     const selected = handlers.selectedKey();
     groups.classed('selected', item => item.key === selected)
       .attr('aria-pressed', item => String(item.key === selected));
   }
+  // Hover and keyboard focus share details; click, Enter, and Space pin a row.
   groups.on('pointerenter', handlers.hover)
     .on('pointermove', handlers.hover)
     .on('pointerleave', handlers.leave)

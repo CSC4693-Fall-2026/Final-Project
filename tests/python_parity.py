@@ -1,4 +1,9 @@
-"""Check compact CSU calculations against the supplied Python function."""
+# Generated with the support of codex
+"""Check compact CSU calculations against the supplied Python function.
+
+Compare the exported JavaScript means/headcounts with calculations on frozen
+source records, independently of the browser and its controls.
+"""
 import json
 from pathlib import Path
 import subprocess
@@ -26,6 +31,7 @@ result = subprocess.run(
     text=True, capture_output=True, check=True, cwd=ROOT,
 )
 actual = json.loads(result.stdout)
+# Read the original observations rather than reconstructing them from exported sums.
 source = pd.read_parquet(ROOT / 'data/frozen_golden_csu_2013-2024.parquet')
 source['campus'] = source.campus.map(campus_key)
 counts = pd.DataFrame(payload['headcounts'])
