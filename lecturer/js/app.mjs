@@ -295,7 +295,7 @@ async function init() {
       tooltip.hidden = true;
     }, { passive: true });
   } catch (error) {
-    document.querySelector('#load-status').textContent = `Unable to load charts. ${error.message} Use an HTTP server to open comparisons.html.`;
+    document.querySelector('#load-status').textContent = `Unable to load charts. ${error.message} Open this page through an HTTP server.`;
     console.error(error);
   }
 }

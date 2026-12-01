@@ -60,7 +60,7 @@ try {
   const cdp=(method,params)=>send(method,params,sessionId);
   await cdp('Runtime.enable'); await cdp('Page.enable');
   await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
-  await cdp('Page.navigate',{url:`http://127.0.0.1:${port}/comparisons.html`});
+  await cdp('Page.navigate',{url:`http://127.0.0.1:${port}/lecturer/comparisons.html`});
   const evaluate=async expression=>{
     const result=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
     if(result.exceptionDetails) throw Error(JSON.stringify(result.exceptionDetails));

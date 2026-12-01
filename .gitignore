@@ -2,5 +2,5 @@
 .venv/
 __pycache__/
 .cache/
-data/*
-!data/chart-data.json
+lecturer/data/*
+!lecturer/data/chart-data.json

@@ -1,5 +1,5 @@
 // Generated with the support of codex
-// Run with node --test tests/model.test.mjs. Synthetic examples check formulas;
+// Run with node --test lecturer/tests/model.test.mjs. Synthetic examples check formulas;
 // exported-data cases check real coverage and invariance across years/horizons.
 import test from 'node:test';
 import assert from 'node:assert/strict';

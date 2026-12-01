@@ -10,6 +10,8 @@ We're hosting it statically on GitHub Pages, and that deployment tracks the `mai
 
 The styling on the homepage right now is temporary. Fonts, spacing, and layout can all change later.
 
+`index.html` is the report. `splits/` is the scrolling pay-gap story, `pay-gap-explorer/` is the earnings distribution tool, and `lecturer/` holds the UC and CSU comparison charts, their data export, and the scripts that rebuild it. The methodology draft is in `docs/methodology-draft.md`.
+
 ## Adding your work
 
 When you have a visualization, push the HTML and JavaScript onto a new branch and ping us. We'll merge it in, and we'll adjust the page if it needs a tweak to fit. The repo is `CSC4693-Fall-2026/Final-Project`. We can rename it later if we want.
@@ -17,8 +19,8 @@ When you have a visualization, push the HTML and JavaScript onto a new branch an
 ## Preview the comparison components
 
 Run `python -m http.server 8000`, then open
-`http://localhost:8000/comparisons.html`. JavaScript modules and data loading
-require HTTP. The components use D3 7.9.0 from its CDN; no package manager or
+`http://localhost:8000/lecturer/comparisons.html`. JavaScript modules and data loading
+require HTTP. The components use D3 from its CDN; no package manager or
 site build is needed.
 
 ## Refresh data and check calculations
@@ -34,12 +36,12 @@ CSU estimates retain campus headcount weighting and the ladder department mix.
 With pandas, numpy, and a Parquet engine in the Python environment:
 
 ```powershell
-.venv/Scripts/python.exe scripts/prepare_data.py
-node --test tests/model.test.mjs
-.venv/Scripts/python.exe tests/python_parity.py
+.venv/Scripts/python.exe lecturer/scripts/prepare_data.py
+node --test lecturer/tests/model.test.mjs
+.venv/Scripts/python.exe lecturer/tests/python_parity.py
 ```
 
-The export contains anonymous counts and pay sums. Include `data/chart-data.json`
+The export contains anonymous counts and pay sums. Include `lecturer/data/chart-data.json`
 in the site deployment; the Git ignore rules allow this generated asset while
 keeping the source datasets ignored.
 Python is needed to refresh the export, not to view the page.
