@@ -273,8 +273,8 @@ function render(refreshControls = true) {
   const year = Number(horizon.value);
   if (refreshControls) updateSeries(available, view);
   const viewCopy = {
-    trend: ['The gap after graduation', 'Faculty pay minus graduate earnings, in 2024 dollars. The dashed line marks equal pay.'],
-    bars: ['Graduate and faculty pay gaps', 'Faculty pay minus graduate earnings, ranked from lowest to highest in 2024 dollars.'],
+    trend: ['The gap after graduation', 'Median faculty pay minus median graduate earnings, in 2024 dollars. The dashed line marks equal pay.'],
+    bars: ['Graduate and faculty pay gaps', 'Median faculty pay minus median graduate earnings, ranked from lowest to highest in 2024 dollars.'],
     box: ['How faculty pay varies', '2024 gross pay across matched faculty records, with graduate earnings marked for comparison.'],
   };
   el('chart-title').textContent = viewCopy[view][0];

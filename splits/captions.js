@@ -15,7 +15,7 @@ const CAPTIONS = {
   aHeading: "UC vs CSU",
   aIntro: "Start with the two systems.",
   A: {
-    profPay: (N, pct, k) => `Start with dollars. The typical tenure-track professor in a CSU department is paid <b class="num">${k(N.sys.CSU.fg)}</b> a year. In a UC department, <b class="num">${k(N.sys.UC.fg)}</b>.`,
+    profPay: (N, pct, k) => `Start with dollars. The typical (median) tenure-track professor in a CSU department is paid <b class="num">${k(N.sys.CSU.fg)}</b> a year. In a UC department, <b class="num">${k(N.sys.UC.fg)}</b>.`,
     gradPay: (N, pct, k) => `Their grads earn less five years out: <b class="num">${k(N.sys.CSU.g5)}</b> for CSU grads, <b class="num">${k(N.sys.UC.g5)}</b> for UC grads. UC grads earn more, but UC professors are paid far more.`,
     share1: (N, pct, k) => `As a share of their own professors' pay, one year out CSU grads earn <b class="num">${pct(N.sys.CSU.s1)}</b>. UC grads earn <b class="num">${pct(N.sys.UC.s1)}</b>.`,
     share5: (N, pct, k) => `Five years out, CSU grads reach <b class="num">${pct(N.sys.CSU.s5)}</b>. UC grads reach <b class="num">${pct(N.sys.UC.s5)}</b>, about <b class="num">${k(N.sys.UC.gap5)}</b> short of their professors, against <b class="num">${k(N.sys.CSU.gap5)}</b> at CSU.`,
@@ -28,8 +28,8 @@ const CAPTIONS = {
   bHeading: "By field",
   bIntro: "Every dot is one campus's grads in one field, compared with that campus's professors in the same field.",
   B: {
-    year1: (N, pct, k) => `One year after graduating, grads earn from <b class="num">${pct(N.fieldLo1.s1)}</b> of their professors' pay (${N.short(N.fieldLo1.d)}) to <b class="num">${pct(N.fieldHi1.s1)}</b> (${N.short(N.fieldHi1.d)}). Across every campus and field, the typical share is <b class="num">${pct(N.med1)}</b>.`,
-    year5: (N, pct, k) => `Five years out, every field moves right: from <b class="num">${pct(N.fieldLo.share)}</b> (${N.short(N.fieldLo.d)}) to <b class="num">${pct(N.fieldHi.share)}</b> (${N.short(N.fieldHi.d)}). The typical campus and field reaches <b class="num">${pct(N.med5)}</b>.`,
+    year1: (N, pct, k) => `One year after graduating, grads earn from <b class="num">${pct(N.fieldLo1.s1)}</b> of their professors' pay (${N.short(N.fieldLo1.d)}) to <b class="num">${pct(N.fieldHi1.s1)}</b> (${N.short(N.fieldHi1.d)}). Across every campus and field, the typical (median) share is <b class="num">${pct(N.med1)}</b>.`,
+    year5: (N, pct, k) => `Five years out, every field moves right: from <b class="num">${pct(N.fieldLo.share)}</b> (${N.short(N.fieldLo.d)}) to <b class="num">${pct(N.fieldHi.share)}</b> (${N.short(N.fieldHi.d)}). The typical (median) campus and field reaches <b class="num">${pct(N.med5)}</b>.`,
     outEarn: (N, pct, k) => `Some grads do out-earn their professors. In <b>Computer Science</b>, grads at <b>${N.out.length}</b> campuses earn more than their own professors after five years: ${N.out.map(r => `${r.c} (<span class="num">${pct(r.r5)}</span>)`).join(", ")}.`,
     lowest: (N, pct, k) => `The widest gaps: ${N.low.map(r => `<b>${r.c}</b> ${N.short(r.d)} grads earn <b class="num">${pct(r.r5)}</b> of their professors' pay`).join("; ")}.`,
     dollars: (N, pct, k) => `Now in dollars. Each dot is one campus's grads five years out; each ring is the same campus's professors. <b>${N.short(N.facTopField.d)}</b> professors are paid the most (median <b class="num">${k(N.facTopField.fg)}</b>), while <b>${N.short(N.gradTopField.d)}</b> grads earn the most (<b class="num">${k(N.gradTopField.g5)}</b>).` +
