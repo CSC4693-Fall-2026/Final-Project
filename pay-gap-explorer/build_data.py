@@ -1,4 +1,9 @@
-"""Make the explorer's public aggregates from the project's local Parquets."""
+"""
+Make the explorer's public aggregates from the project's local Parquets.
+AI assistance: OpenAI Codex helped write this script
+To test this build: run:
+python3 -m http.server 8000 --bind 127.0.0.1
+"""
 
 import argparse
 import csv
@@ -7,7 +12,8 @@ from pathlib import Path
 
 import polars as pl
 
-
+# The paths here are relative to the origional repository structure, not the build_data.py location. 
+# The processed Parquets are created by the data notebooks.
 HERE = Path(__file__).resolve().parent
 PROCESSED = HERE.parents[2] / "data" / "processed"
 FACULTY_YEAR = 2024

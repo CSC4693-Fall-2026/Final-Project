@@ -1,10 +1,14 @@
 <!doctype html>
+<!-- AI assistance: OpenAI Codex helped build, restyle, and test this explorer. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare graduate earnings and faculty pay across California public universities.">
   <title>Graduate and faculty pay | UC &amp; CSU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
   <script defer src="app.js"></script>
@@ -13,7 +17,8 @@
   <main class="explorer" aria-labelledby="page-title">
     <header class="intro">
       <p class="scope">California public universities <span aria-hidden="true">/</span> UC and CSU</p>
-      <h1 id="page-title">Where do graduates<br class="desktop-break"> out-earn faculty?</h1>
+      <h1 id="page-title">Where do graduates out-earn faculty?</h1>
+      <hr>
       <p class="deck">Compare bachelor’s program earnings with faculty pay. See how the gap shifts from year one to year five across systems, campuses, and fields of study.</p>
     </header>
 
@@ -87,12 +92,14 @@
     <details class="methods" id="methods">
       <summary>Sources and how the charts are calculated</summary>
       <div class="methods-body">
-        <p>Bachelor’s program median earnings come from the U.S. Department of Education’s College Scorecard. The project matches them to 2024 gross pay from Transparent California for faculty records classified as tenure track. Dollar amounts are in 2024 dollars.</p>
+        <p>Bachelor’s program median earnings come from the U.S. Department of Education’s College Scorecard. All dollar figures are in 2024 dollars.</p>
         <p>The student pipeline takes year-one earnings from <code>EARN_MDN_HI_1YR</code> in <code>FieldOfStudyData1718_1819_PP.csv</code> and adjusts them to 2024 dollars. It takes year-five earnings from <code>EARN_MDN_5YR</code> in <code>FieldOfStudyData2122_2223_PP.csv</code>. The year-one measure excludes recipients of a higher credential.</p>
+        <p>The charts compare graduate earnings with 2024 gross pay for faculty classified as tenure track. UC faculty records, including pay and department information, came from a California Public Records Act (CPRA) request.</p>
+        <p>For CSU, the project scraped campus faculty directories and matched the listings to Transparent California payroll records by first and last name. This approach can miss faculty whose names are absent or differ across sources. It can also misidentify people with the same name.</p>
         <p>Departments are the project’s broad subject categories. Within each matched campus–department pair, we subtract the median of reported program earnings from median faculty gross pay. The trend and ranking take the median of those differences, giving each matched pair equal weight. Positive gaps mean faculty earn more. Negative gaps mean graduates earn more.</p>
         <p>The middle half of faculty pay records is inside each box. The line inside it shows the median, and the whiskers show the 10th and 90th percentiles. Boxes pool faculty payroll records across the matched pairs.</p>
         <p id="coverage"></p>
-        <p class="source-links"><a href="https://collegescorecard.ed.gov/assets/FieldOfStudyDataDocumentation.pdf#page=4">College Scorecard earnings methodology</a><a href="https://transparentcalifornia.com/salaries/">Transparent California</a></p>
+        <p class="source-links"><a href="https://collegescorecard.ed.gov/assets/FieldOfStudyDataDocumentation.pdf#page=4">College Scorecard earnings methodology</a><a href="https://github.com/CSC4693-Fall-2026/CSC4693/wiki/Data-Status">Faculty data sources and limitations</a><a href="https://transparentcalifornia.com/salaries/">CSU payroll source</a></p>
       </div>
     </details>
     <noscript><p>Enable JavaScript to use the pay-gap explorer.</p></noscript>

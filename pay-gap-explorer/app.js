@@ -1,6 +1,6 @@
-'use strict';
+// AI assistance: OpenAI Codex helped implement and test this explorer.
 
-// Built with AI assistance for implementation and browser testing.
+'use strict';
 
 const el = (id) => document.getElementById(id);
 const chart = el('chart');
@@ -13,9 +13,10 @@ const controls = document.querySelector('.controls');
 const viewOptions = document.querySelector('.view-options');
 const chartFooter = document.querySelector('.chart-footer');
 
-const palette = ['#23664d', '#684598', '#a54b21', '#1b6490', '#9b3463', '#6b631b'];
-const facultyColor = '#23664d';
-const graduateColor = '#994723';
+const systemColors = { CSU: '#6250d6', UC: '#eb6834' };
+const palette = ['#6250d6', '#b94d25', '#17736b', '#2c649a', '#963762', '#6b631b'];
+const facultyColor = '#555';
+const graduateColor = '#b94d25';
 const pageSize = 10;
 const years = [1, 5];
 const currency = new Intl.NumberFormat('en-US', {
@@ -28,6 +29,7 @@ const tickMoney = (value) => value === 0 ? '$0' : `${value < 0 ? '−' : ''}$${M
 const selectedRadio = (name) => document.querySelector(`input[name="${name}"]:checked`).value;
 const groupId = ({ level, system, campus, department }) => JSON.stringify([level, system, campus, department]);
 const groupLabel = (group) => group.label;
+const trendColor = (group, index) => systemColors[groupLabel(group)] ?? palette[index];
 const byLabel = (a, b) => groupLabel(a).localeCompare(groupLabel(b));
 
 let groups;
@@ -148,11 +150,11 @@ function drawTrend(width, rows) {
   const line = d3.line().x((point) => x(point.year)).y((point) => y(point.gap));
   rows.forEach((group, index) => {
     const points = years.map((year) => ({ year, ...group.horizons[year] }));
-    const color = palette[index];
+    const color = trendColor(group, index);
     svg.append('path').datum(points).attr('d', line).attr('fill', 'none').attr('stroke', color).attr('stroke-width', 3);
     const dots = svg.append('g').selectAll('circle').data(points).join('circle')
       .attr('cx', (point) => x(point.year)).attr('cy', (point) => y(point.gap))
-      .attr('r', 5.5).attr('fill', color).attr('stroke', '#fffefb').attr('stroke-width', 2);
+      .attr('r', 5.5).attr('fill', color).attr('stroke', '#fff').attr('stroke-width', 2);
     mark(dots, (point) => `${groupLabel(group)} · Year ${point.year}\nGap ${signed(point.gap)}\n${number.format(group.cells)} matched campus–department pairs`);
   });
 }
@@ -201,11 +203,11 @@ function drawRows(width, rows, allRows, view, year) {
         .attr('y1', -6).attr('y2', 6).attr('stroke', facultyColor);
     }
     marks.append('rect').attr('x', (g) => x(g.facultyBox.q1)).attr('y', -10).attr('height', 20)
-      .attr('width', (g) => Math.max(1, x(g.facultyBox.q3) - x(g.facultyBox.q1))).attr('fill', '#e4eee5').attr('stroke', facultyColor);
+      .attr('width', (g) => Math.max(1, x(g.facultyBox.q3) - x(g.facultyBox.q1))).attr('fill', '#ececec').attr('stroke', facultyColor);
     marks.append('line').attr('x1', (g) => x(g.facultyBox.median)).attr('x2', (g) => x(g.facultyBox.median))
       .attr('y1', -10).attr('y2', 10).attr('stroke', facultyColor).attr('stroke-width', 2);
     marks.append('circle').attr('cx', (g) => x(g.horizons[year].graduate)).attr('r', 5.5)
-      .attr('fill', graduateColor).attr('stroke', '#fffefb').attr('stroke-width', 1.5);
+      .attr('fill', graduateColor).attr('stroke', '#fff').attr('stroke-width', 1.5);
     mark(marks, (g) => `${groupLabel(g)}\nFaculty median ${money(g.facultyBox.median)} · ${number.format(g.facultyBox.count)} payroll records\n10th–90th percentile ${money(g.facultyBox.low)} to ${money(g.facultyBox.high)}\nYear ${year} graduate earnings ${money(g.horizons[year].graduate)}`);
   } else {
     const value = (group) => group.horizons[year].gap;
@@ -297,7 +299,7 @@ function render(refreshControls = true) {
   const width = Math.max(230, Math.round(chart.getBoundingClientRect().width));
   if (view === 'trend') {
     drawTrend(width, visible);
-    setLegend(visible.map((group, index) => [palette[index], groupLabel(group)]));
+    setLegend(visible.map((group, index) => [trendColor(group, index), groupLabel(group)]));
   } else {
     drawRows(width, visible, rows, view, year);
     setLegend(view === 'bars'
