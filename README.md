@@ -18,10 +18,7 @@ When you have a visualization, push the HTML and JavaScript onto a new branch an
 
 ## Preview the comparison components
 
-Run `python -m http.server 8000`, then open
-`http://localhost:8000/lecturer/comparisons.html`. JavaScript modules and data loading
-require HTTP. The components use D3 from its CDN; no package manager or
-site build is needed.
+The UC and CSU comparisons are on the homepage, and also at `lecturer/comparisons.html`. GitHub Pages serves both from `main`. The charts load D3 from its CDN. There is no package manager and no local server.
 
 ## Refresh data and check calculations
 

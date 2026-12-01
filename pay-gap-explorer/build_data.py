@@ -1,8 +1,6 @@
 """
 Make the explorer's public aggregates from the project's local Parquets.
-AI assistance: OpenAI Codex helped write this script
-To test this build: run:
-python3 -m http.server 8000 --bind 127.0.0.1
+AI assistance: OpenAI Codex helped write this script.
 """
 
 import argparse
