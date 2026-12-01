@@ -161,7 +161,7 @@ function drawTrend(width, rows) {
 
 function drawRows(width, rows, allRows, view, year) {
   const box = view === 'box';
-  const left = Math.min(width < 500 ? 108 : 205, Math.round(width * 0.34));
+  const left = Math.min(width < 500 ? 136 : 205, Math.round(width * 0.4));
   const right = width < 500 ? 25 : 49;
   const rowHeight = width < 500 ? 37 : 38;
   const top = 27;
@@ -190,7 +190,10 @@ function drawRows(width, rows, allRows, view, year) {
       prefix = prefix.slice(0, -1);
       this.textContent = `${prefix.trimEnd()}…`;
     }
-    if (prefix !== label) d3.select(this).append('title').text(label);
+    if (prefix !== label) {
+      d3.select(this).append('title').text(label);
+      mark(d3.select(this), () => label);
+    }
   });
 
   const marks = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (group) => `translate(0,${centeredY(group)})`);

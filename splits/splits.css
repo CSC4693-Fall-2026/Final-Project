@@ -83,10 +83,16 @@ body { margin: 0; background: #fff; }
 
 @media (max-width: 760px) {
   .sp .scrolly { flex-direction: column; gap: 0; padding: 0 0.75rem; }
-  .sp .graphic { order: -1; height: 66vh; top: 0; background: var(--paper); z-index: 1; padding-top: 0.5rem; }
-  .sp .chart svg { max-height: 58vh; }
-  .sp .steps { flex: none; margin-top: -22vh; }
-  .sp .step { min-height: 80vh; align-items: flex-end; }
-  .sp .card { font-size: 1rem; }
+  .sp .graphic {
+    order: -1; height: 48vh; top: 0; background: var(--paper); z-index: 1; padding-top: 0.5rem;
+    overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
+  }
+  .sp .chart svg { max-height: none; }
+  .sp .steps { flex: none; margin-top: 0; }
+  .sp .step { min-height: 85vh; align-items: flex-start; }
+  .sp .card {
+    position: sticky; top: calc(48vh + 0.6rem); margin-top: 1.1rem;
+    font-size: 1rem; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
 }
 @media (prefers-reduced-motion: reduce) { .sp .card > * { transition: none; } }
