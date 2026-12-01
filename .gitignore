@@ -4,3 +4,4 @@ __pycache__/
 .cache/
 lecturer/data/*
 !lecturer/data/chart-data.json
+data/

@@ -153,3 +153,15 @@ test('missing comparisons sort last in either gap ordering', () => {
   assert.deepEqual(sortRows(rows, 'gap').map(row => row.label), ['C','B','A']);
   assert.deepEqual(sortRows(rows, 'reverse').map(row => row.label), ['B','C','A']);
 });
+
+test('lecturer percentage sorts by share, including rows without student earnings', () => {
+  const rows = [
+    { label: 'Many lecturers', count: 100, lecturerCount: 40, gap: 200 },
+    { label: 'Higher share', count: 10, lecturerCount: 8, gap: null },
+    { label: 'No faculty', count: 0, lecturerCount: 0, gap: null },
+    { label: 'Zero share', count: 10, lecturerCount: 0, gap: 100 },
+  ];
+  assert.deepEqual(sortRows(rows, 'lecturer-share').map(row => row.label),
+    ['Higher share', 'Many lecturers', 'Zero share', 'No faculty']);
+  assert.equal(rows[0].label, 'Many lecturers');
+});

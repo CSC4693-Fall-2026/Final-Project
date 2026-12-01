@@ -121,6 +121,13 @@ export function sortRows(rows, order) {
   // Return a sorted copy so changing presentation does not mutate the calculated input.
   return [...rows].sort((a, b) => {
     if (order === 'name') return a.label.localeCompare(b.label);
+    if (order === 'lecturer-share') {
+      if (!a.count && !b.count) return a.label.localeCompare(b.label);
+      if (!a.count) return 1;
+      if (!b.count) return -1;
+      return b.lecturerCount / b.count - a.lecturerCount / a.count
+        || a.label.localeCompare(b.label);
+    }
     // Missing comparisons stay below calculated gaps in either numeric ordering.
     if (a.gap === null && b.gap === null) return a.label.localeCompare(b.label);
     if (a.gap === null) return 1;

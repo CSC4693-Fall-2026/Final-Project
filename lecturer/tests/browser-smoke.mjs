@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { resolve, extname, join } from 'node:path';
 import assert from 'node:assert/strict';
 
-const root=resolve(import.meta.dirname,'..');
+const root=resolve(import.meta.dirname,'../..');
 // Serve actual modules and the JSON export over HTTP, just as the page expects.
 const server=createServer(async(req,res)=>{
   try {
@@ -74,10 +74,25 @@ try {
   await waitFor("document.querySelector('#load-status').hidden");
   assert.equal(await evaluate("document.querySelectorAll('.comparison').length"),2);
   assert.ok(await evaluate("document.querySelectorAll('#uc .chart-row').length >= 9"));
-  assert.equal(await evaluate("document.querySelectorAll('#csu .chart-row').length"),23);
+  assert.equal(await evaluate("document.querySelectorAll('#csu .chart-row').length"),22);
+  assert.equal(await evaluate("[...document.querySelectorAll('#uc .chart-row')].some(e=>e.__data__.key==='san francisco')"),false);
   // Change values through their normal DOM events to exercise the page controller.
   const set=async(selector,value)=>evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+  await set('#csu .scenario-mode','campus');
+  await set('#csu .edit-campus','bakersfield');
+  await evaluate("(()=>{const share=document.querySelector('#csu .share');share.value=10;share.dispatchEvent(new Event('input',{bubbles:true}));const pay=document.querySelector('#csu .pay');pay.value=65000;pay.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  await set('#csu .scenario-mode','uniform');
+  await evaluate("document.querySelector('#csu .headcount-button').click()");
+  assert.equal(await evaluate("document.querySelector('#csu .scenario-mode').value"),'campus');
+  assert.ok(Math.abs(await evaluate("+document.querySelector('#csu .share').value")-100*367/598)<0.0001);
+  assert.equal(await evaluate("document.querySelector('#csu .share').disabled"),false);
+  assert.equal(await evaluate("+document.querySelector('#csu .pay').value"),65000);
+  await set('#csu .sort','lecturer-share');
+  assert.ok(await evaluate("(()=>{const shares=[...document.querySelectorAll('#csu .chart-row')].map(e=>e.__data__).map(r=>r.lecturerCount/r.count);return shares.every((s,i)=>!i||shares[i-1]>=s)})()"));
+  await set('#csu .scenario-mode','uniform');
+  await set('#csu .sort','gap');
   await set('#uc .group','department');
+  assert.equal(await evaluate("[...document.querySelectorAll('#uc .filter option')].some(e=>e.value==='san francisco')"),false);
   assert.ok(await evaluate("document.querySelectorAll('#uc .chart-row').length >= 9"));
   await set('#uc .filter','berkeley');
   await set('#uc .horizon','1');

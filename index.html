@@ -240,6 +240,11 @@
   <div id="explorer-tooltip" class="tooltip" aria-hidden="true" hidden></div>
 
   <div class="lx">
+    <header class="lecturer-intro">
+      <h2>How does percentage of lecturers impact these gaps?</h2>
+      <hr>
+      <p>This section explores how the percentage of lecturers changes student-faculty pay gaps across universities and departments in the UC and CSU systems.</p>
+    </header>
     <p id="load-status" role="status">Loading data...</p>
     <div id="charts"></div>
     <noscript>Enable JavaScript to display the charts.</noscript>
@@ -271,6 +276,7 @@
               <option value="gap">Largest faculty advantage</option>
               <option value="reverse">Largest graduate advantage</option>
               <option value="name">Alphabetical</option>
+              <option value="lecturer-share">Lecturer percentage (highest first)</option>
             </select>
           </label>
         </div>
@@ -298,7 +304,7 @@
             <div class="scenario-controls"></div>
           </aside>
         </div>
-        <p class="analysis">[insert text]</p>
+        <div class="analysis"></div>
       </section>
     </template>
 
@@ -320,6 +326,8 @@
       </label>
       <p class="input-error" role="alert"></p>
       <button class="reset-button" type="button">Reset assumptions</button>
+      <button class="headcount-button" type="button">Set campus assumptions according to the CSU 2025 Faculty Headcount</button>
+      <p><a href="https://www.calstate.edu/csu-system/faculty-staff/employee-profile/csu-faculty" target="_blank" rel="noopener noreferrer">Source: CSU Faculty</a></p>
     </template>
 
     <dl id="tooltip" class="tooltip" role="tooltip" hidden></dl>
