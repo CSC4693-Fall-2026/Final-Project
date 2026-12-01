@@ -1,0 +1,7650 @@
+{
+  "facultyYear": 2024,
+  "minFacultyRecords": 5,
+  "groups": [
+    {
+      "level": "system",
+      "system": "CSU",
+      "campus": null,
+      "department": null,
+      "cells": 149,
+      "programs": 698,
+      "horizons": {
+        "1": {
+          "faculty": 124233,
+          "graduate": 42037,
+          "gap": 81385
+        },
+        "5": {
+          "faculty": 124233,
+          "graduate": 68651,
+          "gap": 55308
+        }
+      },
+      "facultyBox": {
+        "count": 5815,
+        "low": 79307,
+        "q1": 103424,
+        "median": 124517,
+        "q3": 148056,
+        "high": 176573
+      }
+    },
+    {
+      "level": "system",
+      "system": "UC",
+      "campus": null,
+      "department": null,
+      "cells": 62,
+      "programs": 340,
+      "horizons": {
+        "1": {
+          "faculty": 190930,
+          "graduate": 45346,
+          "gap": 137802
+        },
+        "5": {
+          "faculty": 190930,
+          "graduate": 81258,
+          "gap": 100354
+        }
+      },
+      "facultyBox": {
+        "count": 9570,
+        "low": 92079,
+        "q1": 137367,
+        "median": 187760,
+        "q3": 260346,
+        "high": 351850
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU Bakersfield",
+      "department": null,
+      "cells": 6,
+      "programs": 11,
+      "horizons": {
+        "1": {
+          "faculty": 116902,
+          "graduate": 33057,
+          "gap": 81038
+        },
+        "5": {
+          "faculty": 116902,
+          "graduate": 63274,
+          "gap": 53332
+        }
+      },
+      "facultyBox": {
+        "count": 171,
+        "low": 69681,
+        "q1": 92010,
+        "median": 120223,
+        "q3": 142200,
+        "high": 170125
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "Cal Poly Humboldt",
+      "department": null,
+      "cells": 6,
+      "programs": 25,
+      "horizons": {
+        "1": {
+          "faculty": 109191,
+          "graduate": 34904,
+          "gap": 78544
+        },
+        "5": {
+          "faculty": 109191,
+          "graduate": 59314,
+          "gap": 55596
+        }
+      },
+      "facultyBox": {
+        "count": 146,
+        "low": 75703,
+        "q1": 96087,
+        "median": 112728,
+        "q3": 131789,
+        "high": 167051
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "Cal Poly Pomona",
+      "department": null,
+      "cells": 9,
+      "programs": 48,
+      "horizons": {
+        "1": {
+          "faculty": 111601,
+          "graduate": 39196,
+          "gap": 73677
+        },
+        "5": {
+          "faculty": 111601,
+          "graduate": 76252,
+          "gap": 47163
+        }
+      },
+      "facultyBox": {
+        "count": 342,
+        "low": 68921,
+        "q1": 96401,
+        "median": 123082,
+        "q3": 157927,
+        "high": 183697
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "Cal Poly SLO",
+      "department": null,
+      "cells": 9,
+      "programs": 52,
+      "horizons": {
+        "1": {
+          "faculty": 123892,
+          "graduate": 47327,
+          "gap": 76869
+        },
+        "5": {
+          "faculty": 123892,
+          "graduate": 79791,
+          "gap": 45643
+        }
+      },
+      "facultyBox": {
+        "count": 590,
+        "low": 78299,
+        "q1": 107508,
+        "median": 125448,
+        "q3": 143995,
+        "high": 169390
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU Channel Islands",
+      "department": null,
+      "cells": 6,
+      "programs": 14,
+      "horizons": {
+        "1": {
+          "faculty": 133606,
+          "graduate": 40479,
+          "gap": 92835
+        },
+        "5": {
+          "faculty": 133606,
+          "graduate": 65547,
+          "gap": 70670
+        }
+      },
+      "facultyBox": {
+        "count": 116,
+        "low": 94819,
+        "q1": 113606,
+        "median": 135734,
+        "q3": 154866,
+        "high": 187928
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU Chico",
+      "department": null,
+      "cells": 8,
+      "programs": 42,
+      "horizons": {
+        "1": {
+          "faculty": 110308,
+          "graduate": 41540,
+          "gap": 68145
+        },
+        "5": {
+          "faculty": 110308,
+          "graduate": 65521,
+          "gap": 41472
+        }
+      },
+      "facultyBox": {
+        "count": 326,
+        "low": 61529,
+        "q1": 90890,
+        "median": 108056,
+        "q3": 129585,
+        "high": 160248
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU Dominguez Hills",
+      "department": null,
+      "cells": 7,
+      "programs": 22,
+      "horizons": {
+        "1": {
+          "faculty": 118920,
+          "graduate": 36875,
+          "gap": 84000
+        },
+        "5": {
+          "faculty": 118920,
+          "graduate": 57981,
+          "gap": 62734
+        }
+      },
+      "facultyBox": {
+        "count": 204,
+        "low": 64035,
+        "q1": 96985,
+        "median": 122288,
+        "q3": 151583,
+        "high": 173482
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU East Bay",
+      "department": null,
+      "cells": 5,
+      "programs": 17,
+      "horizons": {
+        "1": {
+          "faculty": 121803,
+          "graduate": 45579,
+          "gap": 76224
+        },
+        "5": {
+          "faculty": 121803,
+          "graduate": 84471,
+          "gap": 49938
+        }
+      },
+      "facultyBox": {
+        "count": 115,
+        "low": 76272,
+        "q1": 107512,
+        "median": 127909,
+        "q3": 161802,
+        "high": 198186
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU Fresno",
+      "department": null,
+      "cells": 7,
+      "programs": 34,
+      "horizons": {
+        "1": {
+          "faculty": 127582,
+          "graduate": 36705,
+          "gap": 90877
+        },
+        "5": {
+          "faculty": 127582,
+          "graduate": 58546,
+          "gap": 68788
+        }
+      },
+      "facultyBox": {
+        "count": 154,
+        "low": 81101,
+        "q1": 109606,
+        "median": 125368,
+        "q3": 137461,
+        "high": 164020
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU Fullerton",
+      "department": null,
+      "cells": 8,
+      "programs": 39,
+      "horizons": {
+        "1": {
+          "faculty": 123250,
+          "graduate": 40407,
+          "gap": 85090
+        },
+        "5": {
+          "faculty": 123250,
+          "graduate": 69870,
+          "gap": 54817
+        }
+      },
+      "facultyBox": {
+        "count": 558,
+        "low": 91963,
+        "q1": 110436,
+        "median": 127571,
+        "q3": 150636,
+        "high": 184220
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU Long Beach",
+      "department": null,
+      "cells": 4,
+      "programs": 43,
+      "horizons": {
+        "1": {
+          "faculty": 117310,
+          "graduate": 37631,
+          "gap": 77053
+        },
+        "5": {
+          "faculty": 117310,
+          "graduate": 65150,
+          "gap": 51609
+        }
+      },
+      "facultyBox": {
+        "count": 185,
+        "low": 66896,
+        "q1": 95541,
+        "median": 117813,
+        "q3": 135220,
+        "high": 157757
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU Los Angeles",
+      "department": null,
+      "cells": 7,
+      "programs": 30,
+      "horizons": {
+        "1": {
+          "faculty": 124380,
+          "graduate": 41161,
+          "gap": 85628
+        },
+        "5": {
+          "faculty": 124380,
+          "graduate": 69814,
+          "gap": 68449
+        }
+      },
+      "facultyBox": {
+        "count": 219,
+        "low": 63513,
+        "q1": 99966,
+        "median": 125410,
+        "q3": 142897,
+        "high": 162788
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU Monterey Bay",
+      "department": null,
+      "cells": 5,
+      "programs": 15,
+      "horizons": {
+        "1": {
+          "faculty": 117754,
+          "graduate": 36927,
+          "gap": 76933
+        },
+        "5": {
+          "faculty": 117754,
+          "graduate": 60104,
+          "gap": 55465
+        }
+      },
+      "facultyBox": {
+        "count": 93,
+        "low": 90220,
+        "q1": 105503,
+        "median": 125299,
+        "q3": 145697,
+        "high": 186867
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU Northridge",
+      "department": null,
+      "cells": 8,
+      "programs": 48,
+      "horizons": {
+        "1": {
+          "faculty": 127454,
+          "graduate": 44776,
+          "gap": 77099
+        },
+        "5": {
+          "faculty": 127454,
+          "graduate": 78362,
+          "gap": 49452
+        }
+      },
+      "facultyBox": {
+        "count": 388,
+        "low": 69536,
+        "q1": 105792,
+        "median": 124317,
+        "q3": 144726,
+        "high": 163478
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU Sacramento",
+      "department": null,
+      "cells": 9,
+      "programs": 40,
+      "horizons": {
+        "1": {
+          "faculty": 117758,
+          "graduate": 47550,
+          "gap": 57510
+        },
+        "5": {
+          "faculty": 117758,
+          "graduate": 72845,
+          "gap": 31666
+        }
+      },
+      "facultyBox": {
+        "count": 391,
+        "low": 88024,
+        "q1": 99290,
+        "median": 118712,
+        "q3": 140796,
+        "high": 168765
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU San Bernardino",
+      "department": null,
+      "cells": 7,
+      "programs": 33,
+      "horizons": {
+        "1": {
+          "faculty": 121436,
+          "graduate": 34873,
+          "gap": 88700
+        },
+        "5": {
+          "faculty": 121436,
+          "graduate": 58988,
+          "gap": 70358
+        }
+      },
+      "facultyBox": {
+        "count": 285,
+        "low": 84940,
+        "q1": 100801,
+        "median": 124581,
+        "q3": 152734,
+        "high": 188434
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "San Diego State",
+      "department": null,
+      "cells": 9,
+      "programs": 49,
+      "horizons": {
+        "1": {
+          "faculty": 126979,
+          "graduate": 40326,
+          "gap": 82267
+        },
+        "5": {
+          "faculty": 126979,
+          "graduate": 65256,
+          "gap": 59124
+        }
+      },
+      "facultyBox": {
+        "count": 614,
+        "low": 87687,
+        "q1": 109686,
+        "median": 127602,
+        "q3": 153362,
+        "high": 181494
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "San Francisco State",
+      "department": null,
+      "cells": 8,
+      "programs": 46,
+      "horizons": {
+        "1": {
+          "faculty": 129229,
+          "graduate": 45993,
+          "gap": 82080
+        },
+        "5": {
+          "faculty": 129229,
+          "graduate": 76582,
+          "gap": 59250
+        }
+      },
+      "facultyBox": {
+        "count": 385,
+        "low": 93212,
+        "q1": 110765,
+        "median": 129796,
+        "q3": 154077,
+        "high": 181540
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "San José State",
+      "department": null,
+      "cells": 7,
+      "programs": 36,
+      "horizons": {
+        "1": {
+          "faculty": 128568,
+          "graduate": 46425,
+          "gap": 83024
+        },
+        "5": {
+          "faculty": 128568,
+          "graduate": 86966,
+          "gap": 50416
+        }
+      },
+      "facultyBox": {
+        "count": 224,
+        "low": 68360,
+        "q1": 108779,
+        "median": 134132,
+        "q3": 154560,
+        "high": 178202
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU San Marcos",
+      "department": null,
+      "cells": 6,
+      "programs": 26,
+      "horizons": {
+        "1": {
+          "faculty": 129600,
+          "graduate": 39996,
+          "gap": 93261
+        },
+        "5": {
+          "faculty": 129600,
+          "graduate": 66740,
+          "gap": 70066
+        }
+      },
+      "facultyBox": {
+        "count": 173,
+        "low": 94935,
+        "q1": 111970,
+        "median": 129550,
+        "q3": 152856,
+        "high": 183811
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "Sonoma State",
+      "department": null,
+      "cells": 6,
+      "programs": 18,
+      "horizons": {
+        "1": {
+          "faculty": 134510,
+          "graduate": 39346,
+          "gap": 93286
+        },
+        "5": {
+          "faculty": 134510,
+          "graduate": 64687,
+          "gap": 70630
+        }
+      },
+      "facultyBox": {
+        "count": 125,
+        "low": 98738,
+        "q1": 114778,
+        "median": 136764,
+        "q3": 157919,
+        "high": 237873
+      }
+    },
+    {
+      "level": "campus",
+      "system": "CSU",
+      "campus": "CSU Stanislaus",
+      "department": null,
+      "cells": 2,
+      "programs": 10,
+      "horizons": {
+        "1": {
+          "faculty": 94998,
+          "graduate": 31681,
+          "gap": 63317
+        },
+        "5": {
+          "faculty": 94998,
+          "graduate": 54797,
+          "gap": 40201
+        }
+      },
+      "facultyBox": {
+        "count": 11,
+        "low": 27497,
+        "q1": 83726,
+        "median": 95959,
+        "q3": 126666,
+        "high": 142221
+      }
+    },
+    {
+      "level": "campus",
+      "system": "UC",
+      "campus": "UC Berkeley",
+      "department": null,
+      "cells": 9,
+      "programs": 42,
+      "horizons": {
+        "1": {
+          "faculty": 205365,
+          "graduate": 57510,
+          "gap": 149467
+        },
+        "5": {
+          "faculty": 205365,
+          "graduate": 86139,
+          "gap": 112186
+        }
+      },
+      "facultyBox": {
+        "count": 1437,
+        "low": 92973,
+        "q1": 151250,
+        "median": 208288,
+        "q3": 293511,
+        "high": 394345
+      }
+    },
+    {
+      "level": "campus",
+      "system": "UC",
+      "campus": "UC Davis",
+      "department": null,
+      "cells": 8,
+      "programs": 54,
+      "horizons": {
+        "1": {
+          "faculty": 193709,
+          "graduate": 41689,
+          "gap": 124478
+        },
+        "5": {
+          "faculty": 193709,
+          "graduate": 76766,
+          "gap": 96239
+        }
+      },
+      "facultyBox": {
+        "count": 1319,
+        "low": 103782,
+        "q1": 138789,
+        "median": 183417,
+        "q3": 239208,
+        "high": 299677
+      }
+    },
+    {
+      "level": "campus",
+      "system": "UC",
+      "campus": "UC Irvine",
+      "department": null,
+      "cells": 7,
+      "programs": 39,
+      "horizons": {
+        "1": {
+          "faculty": 189878,
+          "graduate": 40459,
+          "gap": 134442
+        },
+        "5": {
+          "faculty": 189878,
+          "graduate": 81231,
+          "gap": 101454
+        }
+      },
+      "facultyBox": {
+        "count": 1058,
+        "low": 99737,
+        "q1": 130704,
+        "median": 173370,
+        "q3": 234671,
+        "high": 311200
+      }
+    },
+    {
+      "level": "campus",
+      "system": "UC",
+      "campus": "UC Los Angeles",
+      "department": null,
+      "cells": 7,
+      "programs": 41,
+      "horizons": {
+        "1": {
+          "faculty": 221850,
+          "graduate": 44722,
+          "gap": 185423
+        },
+        "5": {
+          "faculty": 221850,
+          "graduate": 78703,
+          "gap": 143147
+        }
+      },
+      "facultyBox": {
+        "count": 1725,
+        "low": 62842,
+        "q1": 135950,
+        "median": 217539,
+        "q3": 313378,
+        "high": 425103
+      }
+    },
+    {
+      "level": "campus",
+      "system": "UC",
+      "campus": "UC Merced",
+      "department": null,
+      "cells": 4,
+      "programs": 15,
+      "horizons": {
+        "1": {
+          "faculty": 160856,
+          "graduate": 43078,
+          "gap": 113464
+        },
+        "5": {
+          "faculty": 160856,
+          "graduate": 74286,
+          "gap": 82463
+        }
+      },
+      "facultyBox": {
+        "count": 234,
+        "low": 111452,
+        "q1": 131083,
+        "median": 155186,
+        "q3": 195098,
+        "high": 231075
+      }
+    },
+    {
+      "level": "campus",
+      "system": "UC",
+      "campus": "UC Riverside",
+      "department": null,
+      "cells": 8,
+      "programs": 38,
+      "horizons": {
+        "1": {
+          "faculty": 165114,
+          "graduate": 35169,
+          "gap": 128490
+        },
+        "5": {
+          "faculty": 165114,
+          "graduate": 71478,
+          "gap": 88366
+        }
+      },
+      "facultyBox": {
+        "count": 839,
+        "low": 78297,
+        "q1": 124180,
+        "median": 155216,
+        "q3": 209015,
+        "high": 273996
+      }
+    },
+    {
+      "level": "campus",
+      "system": "UC",
+      "campus": "UC San Diego",
+      "department": null,
+      "cells": 7,
+      "programs": 43,
+      "horizons": {
+        "1": {
+          "faculty": 199292,
+          "graduate": 50170,
+          "gap": 144371
+        },
+        "5": {
+          "faculty": 199292,
+          "graduate": 86521,
+          "gap": 99380
+        }
+      },
+      "facultyBox": {
+        "count": 1361,
+        "low": 99607,
+        "q1": 142400,
+        "median": 199575,
+        "q3": 268000,
+        "high": 368328
+      }
+    },
+    {
+      "level": "campus",
+      "system": "UC",
+      "campus": "UC Santa Barbara",
+      "department": null,
+      "cells": 6,
+      "programs": 38,
+      "horizons": {
+        "1": {
+          "faculty": 221287,
+          "graduate": 57425,
+          "gap": 149024
+        },
+        "5": {
+          "faculty": 221287,
+          "graduate": 97820,
+          "gap": 104207
+        }
+      },
+      "facultyBox": {
+        "count": 932,
+        "low": 106336,
+        "q1": 139664,
+        "median": 190688,
+        "q3": 261883,
+        "high": 343340
+      }
+    },
+    {
+      "level": "campus",
+      "system": "UC",
+      "campus": "UC Santa Cruz",
+      "department": null,
+      "cells": 6,
+      "programs": 30,
+      "horizons": {
+        "1": {
+          "faculty": 184118,
+          "graduate": 47527,
+          "gap": 129095
+        },
+        "5": {
+          "faculty": 184118,
+          "graduate": 83125,
+          "gap": 102603
+        }
+      },
+      "facultyBox": {
+        "count": 665,
+        "low": 111021,
+        "q1": 142117,
+        "median": 176133,
+        "q3": 233356,
+        "high": 289353
+      }
+    },
+    {
+      "level": "department",
+      "system": null,
+      "campus": null,
+      "department": "Agriculture, Food & Animal",
+      "cells": 9,
+      "programs": 33,
+      "horizons": {
+        "1": {
+          "faculty": 131734,
+          "graduate": 42058,
+          "gap": 84184
+        },
+        "5": {
+          "faculty": 131734,
+          "graduate": 71963,
+          "gap": 56482
+        }
+      },
+      "facultyBox": {
+        "count": 205,
+        "low": 69547,
+        "q1": 112722,
+        "median": 136695,
+        "q3": 187317,
+        "high": 245286
+      }
+    },
+    {
+      "level": "department",
+      "system": null,
+      "campus": null,
+      "department": "Architecture & Environmental Design",
+      "cells": 8,
+      "programs": 14,
+      "horizons": {
+        "1": {
+          "faculty": 133804,
+          "graduate": 51958,
+          "gap": 86549
+        },
+        "5": {
+          "faculty": 133804,
+          "graduate": 78063,
+          "gap": 55746
+        }
+      },
+      "facultyBox": {
+        "count": 220,
+        "low": 44768,
+        "q1": 92835,
+        "median": 126940,
+        "q3": 160944,
+        "high": 218435
+      }
+    },
+    {
+      "level": "department",
+      "system": null,
+      "campus": null,
+      "department": "Business, Economics & Finance",
+      "cells": 29,
+      "programs": 106,
+      "horizons": {
+        "1": {
+          "faculty": 167949,
+          "graduate": 53517,
+          "gap": 116034
+        },
+        "5": {
+          "faculty": 167949,
+          "graduate": 78676,
+          "gap": 95416
+        }
+      },
+      "facultyBox": {
+        "count": 1467,
+        "low": 100799,
+        "q1": 150990,
+        "median": 190979,
+        "q3": 291521,
+        "high": 422509
+      }
+    },
+    {
+      "level": "department",
+      "system": null,
+      "campus": null,
+      "department": "Computer Science",
+      "cells": 27,
+      "programs": 43,
+      "horizons": {
+        "1": {
+          "faculty": 143054,
+          "graduate": 71773,
+          "gap": 69793
+        },
+        "5": {
+          "faculty": 143054,
+          "graduate": 111415,
+          "gap": 35764
+        }
+      },
+      "facultyBox": {
+        "count": 969,
+        "low": 94946,
+        "q1": 134865,
+        "median": 180913,
+        "q3": 248446,
+        "high": 333119
+      }
+    },
+    {
+      "level": "department",
+      "system": null,
+      "campus": null,
+      "department": "Education",
+      "cells": 12,
+      "programs": 15,
+      "horizons": {
+        "1": {
+          "faculty": 124244,
+          "graduate": 36229,
+          "gap": 89280
+        },
+        "5": {
+          "faculty": 124244,
+          "graduate": 55616,
+          "gap": 70457
+        }
+      },
+      "facultyBox": {
+        "count": 278,
+        "low": 86902,
+        "q1": 104931,
+        "median": 125124,
+        "q3": 146562,
+        "high": 163928
+      }
+    },
+    {
+      "level": "department",
+      "system": null,
+      "campus": null,
+      "department": "Engineering",
+      "cells": 23,
+      "programs": 134,
+      "horizons": {
+        "1": {
+          "faculty": 137058,
+          "graduate": 78088,
+          "gap": 59962
+        },
+        "5": {
+          "faculty": 137058,
+          "graduate": 105438,
+          "gap": 32364
+        }
+      },
+      "facultyBox": {
+        "count": 1375,
+        "low": 110356,
+        "q1": 138164,
+        "median": 184789,
+        "q3": 256822,
+        "high": 352466
+      }
+    },
+    {
+      "level": "department",
+      "system": null,
+      "campus": null,
+      "department": "Humanities & Languages",
+      "cells": 30,
+      "programs": 224,
+      "horizons": {
+        "1": {
+          "faculty": 119766,
+          "graduate": 30597,
+          "gap": 89122
+        },
+        "5": {
+          "faculty": 119766,
+          "graduate": 55000,
+          "gap": 66392
+        }
+      },
+      "facultyBox": {
+        "count": 3365,
+        "low": 69240,
+        "q1": 107146,
+        "median": 131015,
+        "q3": 171489,
+        "high": 237098
+      }
+    },
+    {
+      "level": "department",
+      "system": null,
+      "campus": null,
+      "department": "Public Administration & Law",
+      "cells": 12,
+      "programs": 15,
+      "horizons": {
+        "1": {
+          "faculty": 127000,
+          "graduate": 42085,
+          "gap": 83133
+        },
+        "5": {
+          "faculty": 127000,
+          "graduate": 67813,
+          "gap": 58319
+        }
+      },
+      "facultyBox": {
+        "count": 230,
+        "low": 78687,
+        "q1": 122084,
+        "median": 209400,
+        "q3": 346151,
+        "high": 443787
+      }
+    },
+    {
+      "level": "department",
+      "system": null,
+      "campus": null,
+      "department": "Science & Mathematics",
+      "cells": 30,
+      "programs": 186,
+      "horizons": {
+        "1": {
+          "faculty": 126463,
+          "graduate": 40810,
+          "gap": 86730
+        },
+        "5": {
+          "faculty": 126463,
+          "graduate": 74822,
+          "gap": 54758
+        }
+      },
+      "facultyBox": {
+        "count": 4200,
+        "low": 83683,
+        "q1": 120737,
+        "median": 163246,
+        "q3": 236174,
+        "high": 318329
+      }
+    },
+    {
+      "level": "department",
+      "system": null,
+      "campus": null,
+      "department": "Social Sciences & Communication",
+      "cells": 31,
+      "programs": 268,
+      "horizons": {
+        "1": {
+          "faculty": 125780,
+          "graduate": 35560,
+          "gap": 85799
+        },
+        "5": {
+          "faculty": 125780,
+          "graduate": 59252,
+          "gap": 65088
+        }
+      },
+      "facultyBox": {
+        "count": 3076,
+        "low": 88754,
+        "q1": 112071,
+        "median": 140210,
+        "q3": 186494,
+        "high": 260614
+      }
+    },
+    {
+      "level": "department",
+      "system": "CSU",
+      "campus": null,
+      "department": "Agriculture, Food & Animal",
+      "cells": 5,
+      "programs": 22,
+      "horizons": {
+        "1": {
+          "faculty": 116252,
+          "graduate": 42058,
+          "gap": 75927
+        },
+        "5": {
+          "faculty": 116252,
+          "graduate": 65256,
+          "gap": 50790
+        }
+      },
+      "facultyBox": {
+        "count": 87,
+        "low": 69857,
+        "q1": 105512,
+        "median": 117622,
+        "q3": 141028,
+        "high": 171902
+      }
+    },
+    {
+      "level": "department",
+      "system": "CSU",
+      "campus": null,
+      "department": "Architecture & Environmental Design",
+      "cells": 4,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 107464,
+          "graduate": 56463,
+          "gap": 47271
+        },
+        "5": {
+          "faculty": 107464,
+          "graduate": 78063,
+          "gap": 29056
+        }
+      },
+      "facultyBox": {
+        "count": 109,
+        "low": 65085,
+        "q1": 90745,
+        "median": 109846,
+        "q3": 128069,
+        "high": 153698
+      }
+    },
+    {
+      "level": "department",
+      "system": "CSU",
+      "campus": null,
+      "department": "Business, Economics & Finance",
+      "cells": 20,
+      "programs": 85,
+      "horizons": {
+        "1": {
+          "faculty": 164520,
+          "graduate": 51965,
+          "gap": 108026
+        },
+        "5": {
+          "faculty": 164520,
+          "graduate": 77562,
+          "gap": 82852
+        }
+      },
+      "facultyBox": {
+        "count": 746,
+        "low": 99550,
+        "q1": 140215,
+        "median": 165890,
+        "q3": 191625,
+        "high": 216978
+      }
+    },
+    {
+      "level": "department",
+      "system": "CSU",
+      "campus": null,
+      "department": "Computer Science",
+      "cells": 19,
+      "programs": 31,
+      "horizons": {
+        "1": {
+          "faculty": 133135,
+          "graduate": 70513,
+          "gap": 60914
+        },
+        "5": {
+          "faculty": 133135,
+          "graduate": 104054,
+          "gap": 31296
+        }
+      },
+      "facultyBox": {
+        "count": 329,
+        "low": 77732,
+        "q1": 116423,
+        "median": 135317,
+        "q3": 157831,
+        "high": 190974
+      }
+    },
+    {
+      "level": "department",
+      "system": "CSU",
+      "campus": null,
+      "department": "Education",
+      "cells": 12,
+      "programs": 15,
+      "horizons": {
+        "1": {
+          "faculty": 124244,
+          "graduate": 36229,
+          "gap": 89280
+        },
+        "5": {
+          "faculty": 124244,
+          "graduate": 55616,
+          "gap": 70457
+        }
+      },
+      "facultyBox": {
+        "count": 278,
+        "low": 86902,
+        "q1": 104931,
+        "median": 125124,
+        "q3": 146562,
+        "high": 163928
+      }
+    },
+    {
+      "level": "department",
+      "system": "CSU",
+      "campus": null,
+      "department": "Engineering",
+      "cells": 14,
+      "programs": 81,
+      "horizons": {
+        "1": {
+          "faculty": 129476,
+          "graduate": 78156,
+          "gap": 53511
+        },
+        "5": {
+          "faculty": 129476,
+          "graduate": 103212,
+          "gap": 24019
+        }
+      },
+      "facultyBox": {
+        "count": 414,
+        "low": 81892,
+        "q1": 114316,
+        "median": 130756,
+        "q3": 152935,
+        "high": 176364
+      }
+    },
+    {
+      "level": "department",
+      "system": "CSU",
+      "campus": null,
+      "department": "Humanities & Languages",
+      "cells": 22,
+      "programs": 157,
+      "horizons": {
+        "1": {
+          "faculty": 116023,
+          "graduate": 30597,
+          "gap": 84593
+        },
+        "5": {
+          "faculty": 116023,
+          "graduate": 54060,
+          "gap": 62005
+        }
+      },
+      "facultyBox": {
+        "count": 1263,
+        "low": 69113,
+        "q1": 96914,
+        "median": 116676,
+        "q3": 132186,
+        "high": 150623
+      }
+    },
+    {
+      "level": "department",
+      "system": "CSU",
+      "campus": null,
+      "department": "Public Administration & Law",
+      "cells": 10,
+      "programs": 13,
+      "horizons": {
+        "1": {
+          "faculty": 124494,
+          "graduate": 41392,
+          "gap": 79474
+        },
+        "5": {
+          "faculty": 124494,
+          "graduate": 65576,
+          "gap": 54952
+        }
+      },
+      "facultyBox": {
+        "count": 108,
+        "low": 60862,
+        "q1": 90356,
+        "median": 122141,
+        "q3": 143925,
+        "high": 172229
+      }
+    },
+    {
+      "level": "department",
+      "system": "CSU",
+      "campus": null,
+      "department": "Science & Mathematics",
+      "cells": 21,
+      "programs": 104,
+      "horizons": {
+        "1": {
+          "faculty": 121803,
+          "graduate": 39196,
+          "gap": 81385
+        },
+        "5": {
+          "faculty": 121803,
+          "graduate": 70074,
+          "gap": 52162
+        }
+      },
+      "facultyBox": {
+        "count": 1082,
+        "low": 82320,
+        "q1": 102933,
+        "median": 121746,
+        "q3": 136182,
+        "high": 160487
+      }
+    },
+    {
+      "level": "department",
+      "system": "CSU",
+      "campus": null,
+      "department": "Social Sciences & Communication",
+      "cells": 22,
+      "programs": 181,
+      "horizons": {
+        "1": {
+          "faculty": 119107,
+          "graduate": 35570,
+          "gap": 83626
+        },
+        "5": {
+          "faculty": 119107,
+          "graduate": 57538,
+          "gap": 58219
+        }
+      },
+      "facultyBox": {
+        "count": 1399,
+        "low": 81808,
+        "q1": 100231,
+        "median": 120280,
+        "q3": 141824,
+        "high": 164122
+      }
+    },
+    {
+      "level": "department",
+      "system": "UC",
+      "campus": null,
+      "department": "Agriculture, Food & Animal",
+      "cells": 4,
+      "programs": 11,
+      "horizons": {
+        "1": {
+          "faculty": 183800,
+          "graduate": 41352,
+          "gap": 142449
+        },
+        "5": {
+          "faculty": 183800,
+          "graduate": 76962,
+          "gap": 105371
+        }
+      },
+      "facultyBox": {
+        "count": 118,
+        "low": 77190,
+        "q1": 129041,
+        "median": 163856,
+        "q3": 227273,
+        "high": 282026
+      }
+    },
+    {
+      "level": "department",
+      "system": "UC",
+      "campus": null,
+      "department": "Architecture & Environmental Design",
+      "cells": 4,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 158384,
+          "graduate": 42704,
+          "gap": 111775
+        },
+        "5": {
+          "faculty": 158384,
+          "graduate": 72170,
+          "gap": 82308
+        }
+      },
+      "facultyBox": {
+        "count": 111,
+        "low": 35000,
+        "q1": 121273,
+        "median": 157867,
+        "q3": 197218,
+        "high": 244226
+      }
+    },
+    {
+      "level": "department",
+      "system": "UC",
+      "campus": null,
+      "department": "Business, Economics & Finance",
+      "cells": 9,
+      "programs": 21,
+      "horizons": {
+        "1": {
+          "faculty": 242108,
+          "graduate": 54446,
+          "gap": 191364
+        },
+        "5": {
+          "faculty": 242108,
+          "graduate": 91334,
+          "gap": 152352
+        }
+      },
+      "facultyBox": {
+        "count": 721,
+        "low": 103867,
+        "q1": 190833,
+        "median": 285967,
+        "q3": 397200,
+        "high": 511656
+      }
+    },
+    {
+      "level": "department",
+      "system": "UC",
+      "campus": null,
+      "department": "Computer Science",
+      "cells": 8,
+      "programs": 12,
+      "horizons": {
+        "1": {
+          "faculty": 207458,
+          "graduate": 92593,
+          "gap": 123797
+        },
+        "5": {
+          "faculty": 207458,
+          "graduate": 154979,
+          "gap": 71565
+        }
+      },
+      "facultyBox": {
+        "count": 640,
+        "low": 109894,
+        "q1": 172232,
+        "median": 215300,
+        "q3": 284249,
+        "high": 367628
+      }
+    },
+    {
+      "level": "department",
+      "system": "UC",
+      "campus": null,
+      "department": "Engineering",
+      "cells": 9,
+      "programs": 53,
+      "horizons": {
+        "1": {
+          "faculty": 205813,
+          "graduate": 75900,
+          "gap": 134442
+        },
+        "5": {
+          "faculty": 205813,
+          "graduate": 109795,
+          "gap": 101454
+        }
+      },
+      "facultyBox": {
+        "count": 961,
+        "low": 141717,
+        "q1": 174717,
+        "median": 223200,
+        "q3": 296133,
+        "high": 387733
+      }
+    },
+    {
+      "level": "department",
+      "system": "UC",
+      "campus": null,
+      "department": "Humanities & Languages",
+      "cells": 8,
+      "programs": 67,
+      "horizons": {
+        "1": {
+          "faculty": 151034,
+          "graduate": 30207,
+          "gap": 119154
+        },
+        "5": {
+          "faculty": 151034,
+          "graduate": 58731,
+          "gap": 90059
+        }
+      },
+      "facultyBox": {
+        "count": 2102,
+        "low": 71047,
+        "q1": 117406,
+        "median": 149830,
+        "q3": 203026,
+        "high": 262407
+      }
+    },
+    {
+      "level": "department",
+      "system": "UC",
+      "campus": null,
+      "department": "Public Administration & Law",
+      "cells": 2,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 331055,
+          "graduate": 45617,
+          "gap": 285438
+        },
+        "5": {
+          "faculty": 331055,
+          "graduate": 77978,
+          "gap": 253077
+        }
+      },
+      "facultyBox": {
+        "count": 122,
+        "low": 222980,
+        "q1": 268824,
+        "median": 339051,
+        "q3": 417481,
+        "high": 482375
+      }
+    },
+    {
+      "level": "department",
+      "system": "UC",
+      "campus": null,
+      "department": "Science & Mathematics",
+      "cells": 9,
+      "programs": 82,
+      "horizons": {
+        "1": {
+          "faculty": 190167,
+          "graduate": 41537,
+          "gap": 149419
+        },
+        "5": {
+          "faculty": 190167,
+          "graduate": 78861,
+          "gap": 112014
+        }
+      },
+      "facultyBox": {
+        "count": 3118,
+        "low": 83683,
+        "q1": 142504,
+        "median": 191785,
+        "q3": 262382,
+        "high": 343303
+      }
+    },
+    {
+      "level": "department",
+      "system": "UC",
+      "campus": null,
+      "department": "Social Sciences & Communication",
+      "cells": 9,
+      "programs": 87,
+      "horizons": {
+        "1": {
+          "faculty": 164233,
+          "graduate": 35207,
+          "gap": 129661
+        },
+        "5": {
+          "faculty": 164233,
+          "graduate": 68587,
+          "gap": 99380
+        }
+      },
+      "facultyBox": {
+        "count": 1677,
+        "low": 105643,
+        "q1": 133050,
+        "median": 170333,
+        "q3": 234583,
+        "high": 303525
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Bakersfield",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 140211,
+          "graduate": 43639,
+          "gap": 96572
+        },
+        "5": {
+          "faculty": 140211,
+          "graduate": 73921,
+          "gap": 66290
+        }
+      },
+      "facultyBox": {
+        "count": 29,
+        "low": 77548,
+        "q1": 101562,
+        "median": 140211,
+        "q3": 168821,
+        "high": 214979
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Bakersfield",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 127168,
+          "graduate": 71973,
+          "gap": 55194
+        },
+        "5": {
+          "faculty": 127168,
+          "graduate": 94803,
+          "gap": 32364
+        }
+      },
+      "facultyBox": {
+        "count": 8,
+        "low": 93479,
+        "q1": 112716,
+        "median": 127168,
+        "q3": 141212,
+        "high": 174936
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Bakersfield",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 121836,
+          "graduate": 22733,
+          "gap": 99103
+        },
+        "5": {
+          "faculty": 121836,
+          "graduate": 66501,
+          "gap": 55335
+        }
+      },
+      "facultyBox": {
+        "count": 49,
+        "low": 76849,
+        "q1": 91671,
+        "median": 121836,
+        "q3": 137009,
+        "high": 153677
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Bakersfield",
+      "department": "Public Administration & Law",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 86481,
+          "graduate": 34489,
+          "gap": 51992
+        },
+        "5": {
+          "faculty": 86481,
+          "graduate": 57919,
+          "gap": 28562
+        }
+      },
+      "facultyBox": {
+        "count": 9,
+        "low": 75244,
+        "q1": 78687,
+        "median": 86481,
+        "q3": 116352,
+        "high": 150785
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Bakersfield",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 111404,
+          "graduate": 31625,
+          "gap": 79780
+        },
+        "5": {
+          "faculty": 111404,
+          "graduate": 60048,
+          "gap": 51356
+        }
+      },
+      "facultyBox": {
+        "count": 36,
+        "low": 87970,
+        "q1": 97277,
+        "median": 111404,
+        "q3": 126618,
+        "high": 141372
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Bakersfield",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 111967,
+          "graduate": 29672,
+          "gap": 82295
+        },
+        "5": {
+          "faculty": 111967,
+          "graduate": 56660,
+          "gap": 55308
+        }
+      },
+      "facultyBox": {
+        "count": 40,
+        "low": 67755,
+        "q1": 90981,
+        "median": 111967,
+        "q3": 144789,
+        "high": 177838
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Humboldt",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 146522,
+          "graduate": 39046,
+          "gap": 107476
+        },
+        "5": {
+          "faculty": 146522,
+          "graduate": 63308,
+          "gap": 83214
+        }
+      },
+      "facultyBox": {
+        "count": 10,
+        "low": 89164,
+        "q1": 118727,
+        "median": 146522,
+        "q3": 175504,
+        "high": 198590
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Humboldt",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 106396,
+          "graduate": 49084,
+          "gap": 57313
+        },
+        "5": {
+          "faculty": 106396,
+          "graduate": 78007,
+          "gap": 28390
+        }
+      },
+      "facultyBox": {
+        "count": 14,
+        "low": 76309,
+        "q1": 95114,
+        "median": 106396,
+        "q3": 129329,
+        "high": 157620
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Humboldt",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 98212,
+          "graduate": 62851,
+          "gap": 35361
+        },
+        "5": {
+          "faculty": 98212,
+          "graduate": 85102,
+          "gap": 13110
+        }
+      },
+      "facultyBox": {
+        "count": 12,
+        "low": 67771,
+        "q1": 95978,
+        "median": 98212,
+        "q3": 125672,
+        "high": 157486
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Humboldt",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 116497,
+          "graduate": 26952,
+          "gap": 89545
+        },
+        "5": {
+          "faculty": 116497,
+          "graduate": 48181,
+          "gap": 68316
+        }
+      },
+      "facultyBox": {
+        "count": 31,
+        "low": 82383,
+        "q1": 94662,
+        "median": 116497,
+        "q3": 125200,
+        "high": 154945
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Humboldt",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 106675,
+          "graduate": 30532,
+          "gap": 76143
+        },
+        "5": {
+          "faculty": 106675,
+          "graduate": 55321,
+          "gap": 51354
+        }
+      },
+      "facultyBox": {
+        "count": 35,
+        "low": 80982,
+        "q1": 98212,
+        "median": 106675,
+        "q3": 127498,
+        "high": 141290
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Humboldt",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 8,
+      "horizons": {
+        "1": {
+          "faculty": 111708,
+          "graduate": 30762,
+          "gap": 80945
+        },
+        "5": {
+          "faculty": 111708,
+          "graduate": 51870,
+          "gap": 59838
+        }
+      },
+      "facultyBox": {
+        "count": 44,
+        "low": 82868,
+        "q1": 97210,
+        "median": 111708,
+        "q3": 129493,
+        "high": 168239
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Pomona",
+      "department": "Agriculture, Food & Animal",
+      "cells": 1,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 102378,
+          "graduate": 38016,
+          "gap": 64362
+        },
+        "5": {
+          "faculty": 102378,
+          "graduate": 60444,
+          "gap": 41934
+        }
+      },
+      "facultyBox": {
+        "count": 26,
+        "low": 27498,
+        "q1": 66695,
+        "median": 102378,
+        "q3": 131662,
+        "high": 165340
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Pomona",
+      "department": "Architecture & Environmental Design",
+      "cells": 1,
+      "programs": 3,
+      "horizons": {
+        "1": {
+          "faculty": 103677,
+          "graduate": 61204,
+          "gap": 42473
+        },
+        "5": {
+          "faculty": 103677,
+          "graduate": 78474,
+          "gap": 25203
+        }
+      },
+      "facultyBox": {
+        "count": 33,
+        "low": 30796,
+        "q1": 89157,
+        "median": 103677,
+        "q3": 128702,
+        "high": 159453
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Pomona",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 3,
+      "horizons": {
+        "1": {
+          "faculty": 176250,
+          "graduate": 44841,
+          "gap": 131410
+        },
+        "5": {
+          "faculty": 176250,
+          "graduate": 77038,
+          "gap": 99212
+        }
+      },
+      "facultyBox": {
+        "count": 62,
+        "low": 75178,
+        "q1": 145617,
+        "median": 176250,
+        "q3": 193320,
+        "high": 233052
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Pomona",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 163661,
+          "graduate": 71773,
+          "gap": 91888
+        },
+        "5": {
+          "faculty": 163661,
+          "graduate": 116498,
+          "gap": 47163
+        }
+      },
+      "facultyBox": {
+        "count": 31,
+        "low": 73192,
+        "q1": 122810,
+        "median": 163661,
+        "q3": 182096,
+        "high": 202402
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Pomona",
+      "department": "Education",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 104382,
+          "graduate": 33110,
+          "gap": 71272
+        },
+        "5": {
+          "faculty": 104382,
+          "graduate": 49398,
+          "gap": 54983
+        }
+      },
+      "facultyBox": {
+        "count": 6,
+        "low": 101144,
+        "q1": 101971,
+        "median": 104382,
+        "q3": 125720,
+        "high": 153591
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Pomona",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 11,
+      "horizons": {
+        "1": {
+          "faculty": 137058,
+          "graduate": 79523,
+          "gap": 57535
+        },
+        "5": {
+          "faculty": 137058,
+          "graduate": 105438,
+          "gap": 31620
+        }
+      },
+      "facultyBox": {
+        "count": 35,
+        "low": 94071,
+        "q1": 117726,
+        "median": 137058,
+        "q3": 159918,
+        "high": 176388
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Pomona",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 8,
+      "horizons": {
+        "1": {
+          "faculty": 111601,
+          "graduate": 28219,
+          "gap": 83382
+        },
+        "5": {
+          "faculty": 111601,
+          "graduate": 55224,
+          "gap": 56376
+        }
+      },
+      "facultyBox": {
+        "count": 47,
+        "low": 52095,
+        "q1": 92766,
+        "median": 111601,
+        "q3": 128822,
+        "high": 144067
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Pomona",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 8,
+      "horizons": {
+        "1": {
+          "faculty": 115286,
+          "graduate": 39196,
+          "gap": 76090
+        },
+        "5": {
+          "faculty": 115286,
+          "graduate": 76252,
+          "gap": 39034
+        }
+      },
+      "facultyBox": {
+        "count": 45,
+        "low": 67108,
+        "q1": 107222,
+        "median": 115286,
+        "q3": 133192,
+        "high": 145412
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly Pomona",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 106318,
+          "graduate": 32641,
+          "gap": 73677
+        },
+        "5": {
+          "faculty": 106318,
+          "graduate": 57347,
+          "gap": 48971
+        }
+      },
+      "facultyBox": {
+        "count": 57,
+        "low": 88014,
+        "q1": 94553,
+        "median": 106318,
+        "q3": 124041,
+        "high": 145175
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly SLO",
+      "department": "Agriculture, Food & Animal",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 123892,
+          "graduate": 47023,
+          "gap": 76869
+        },
+        "5": {
+          "faculty": 123892,
+          "graduate": 81403,
+          "gap": 42489
+        }
+      },
+      "facultyBox": {
+        "count": 27,
+        "low": 105874,
+        "q1": 110497,
+        "median": 123892,
+        "q3": 142257,
+        "high": 160999
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly SLO",
+      "department": "Architecture & Environmental Design",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 111250,
+          "graduate": 59181,
+          "gap": 52069
+        },
+        "5": {
+          "faculty": 111250,
+          "graduate": 78340,
+          "gap": 32910
+        }
+      },
+      "facultyBox": {
+        "count": 51,
+        "low": 87494,
+        "q1": 96513,
+        "median": 111250,
+        "q3": 127638,
+        "high": 160740
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly SLO",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 167949,
+          "graduate": 74046,
+          "gap": 93903
+        },
+        "5": {
+          "faculty": 167949,
+          "graduate": 113691,
+          "gap": 54258
+        }
+      },
+      "facultyBox": {
+        "count": 43,
+        "low": 109448,
+        "q1": 122454,
+        "median": 167949,
+        "q3": 193615,
+        "high": 232038
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly SLO",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 139186,
+          "graduate": 108810,
+          "gap": 30376
+        },
+        "5": {
+          "faculty": 139186,
+          "graduate": 170358,
+          "gap": -31172
+        }
+      },
+      "facultyBox": {
+        "count": 37,
+        "low": 39873,
+        "q1": 117444,
+        "median": 139186,
+        "q3": 147516,
+        "high": 163314
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly SLO",
+      "department": "Education",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 118837,
+          "graduate": 37815,
+          "gap": 81022
+        },
+        "5": {
+          "faculty": 118837,
+          "graduate": 66246,
+          "gap": 52590
+        }
+      },
+      "facultyBox": {
+        "count": 15,
+        "low": 102001,
+        "q1": 114149,
+        "median": 118837,
+        "q3": 130222,
+        "high": 142224
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly SLO",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 13,
+      "horizons": {
+        "1": {
+          "faculty": 128168,
+          "graduate": 88046,
+          "gap": 40122
+        },
+        "5": {
+          "faculty": 128168,
+          "graduate": 116548,
+          "gap": 11620
+        }
+      },
+      "facultyBox": {
+        "count": 123,
+        "low": 80817,
+        "q1": 114564,
+        "median": 128168,
+        "q3": 153400,
+        "high": 180522
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly SLO",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 6,
+      "horizons": {
+        "1": {
+          "faculty": 118648,
+          "graduate": 47327,
+          "gap": 71321
+        },
+        "5": {
+          "faculty": 118648,
+          "graduate": 73005,
+          "gap": 45643
+        }
+      },
+      "facultyBox": {
+        "count": 88,
+        "low": 68432,
+        "q1": 96162,
+        "median": 118648,
+        "q3": 143251,
+        "high": 156885
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly SLO",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 125607,
+          "graduate": 44235,
+          "gap": 81372
+        },
+        "5": {
+          "faculty": 125607,
+          "graduate": 79791,
+          "gap": 45816
+        }
+      },
+      "facultyBox": {
+        "count": 133,
+        "low": 74455,
+        "q1": 108775,
+        "median": 125607,
+        "q3": 133957,
+        "high": 151476
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Cal Poly SLO",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 123038,
+          "graduate": 38382,
+          "gap": 84656
+        },
+        "5": {
+          "faculty": 123038,
+          "graduate": 70618,
+          "gap": 52420
+        }
+      },
+      "facultyBox": {
+        "count": 73,
+        "low": 44053,
+        "q1": 97078,
+        "median": 123038,
+        "q3": 140207,
+        "high": 154904
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Channel Islands",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 123837,
+          "graduate": 52112,
+          "gap": 71725
+        },
+        "5": {
+          "faculty": 123837,
+          "graduate": 74185,
+          "gap": 49652
+        }
+      },
+      "facultyBox": {
+        "count": 9,
+        "low": 94654,
+        "q1": 113988,
+        "median": 123837,
+        "q3": 139356,
+        "high": 153589
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Channel Islands",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 146093,
+          "graduate": 79872,
+          "gap": 66221
+        },
+        "5": {
+          "faculty": 146093,
+          "graduate": 111415,
+          "gap": 34678
+        }
+      },
+      "facultyBox": {
+        "count": 5,
+        "low": 144630,
+        "q1": 145445,
+        "median": 146093,
+        "q3": 161294,
+        "high": 179759
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Channel Islands",
+      "department": "Education",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 136419,
+          "graduate": 35754,
+          "gap": 100665
+        },
+        "5": {
+          "faculty": 136419,
+          "graduate": 53583,
+          "gap": 82836
+        }
+      },
+      "facultyBox": {
+        "count": 13,
+        "low": 109323,
+        "q1": 115988,
+        "median": 136419,
+        "q3": 168654,
+        "high": 188542
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Channel Islands",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 120609,
+          "graduate": 30686,
+          "gap": 89923
+        },
+        "5": {
+          "faculty": 120609,
+          "graduate": 53152,
+          "gap": 67458
+        }
+      },
+      "facultyBox": {
+        "count": 29,
+        "low": 74502,
+        "q1": 103671,
+        "median": 120609,
+        "q3": 152476,
+        "high": 161243
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Channel Islands",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 152941,
+          "graduate": 45204,
+          "gap": 107737
+        },
+        "5": {
+          "faculty": 152941,
+          "graduate": 74700,
+          "gap": 78240
+        }
+      },
+      "facultyBox": {
+        "count": 24,
+        "low": 112306,
+        "q1": 130189,
+        "median": 152941,
+        "q3": 167000,
+        "high": 186203
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Channel Islands",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 130792,
+          "graduate": 35045,
+          "gap": 95748
+        },
+        "5": {
+          "faculty": 130792,
+          "graduate": 56909,
+          "gap": 73884
+        }
+      },
+      "facultyBox": {
+        "count": 36,
+        "low": 89492,
+        "q1": 110263,
+        "median": 130792,
+        "q3": 152929,
+        "high": 191222
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Chico",
+      "department": "Agriculture, Food & Animal",
+      "cells": 1,
+      "programs": 6,
+      "horizons": {
+        "1": {
+          "faculty": 114713,
+          "graduate": 42058,
+          "gap": 72655
+        },
+        "5": {
+          "faculty": 114713,
+          "graduate": 63922,
+          "gap": 50790
+        }
+      },
+      "facultyBox": {
+        "count": 9,
+        "low": 64180,
+        "q1": 105439,
+        "median": 114713,
+        "q3": 127226,
+        "high": 140854
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Chico",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 3,
+      "horizons": {
+        "1": {
+          "faculty": 171056,
+          "graduate": 66358,
+          "gap": 104698
+        },
+        "5": {
+          "faculty": 171056,
+          "graduate": 87590,
+          "gap": 83466
+        }
+      },
+      "facultyBox": {
+        "count": 40,
+        "low": 83633,
+        "q1": 115027,
+        "median": 171056,
+        "q3": 214732,
+        "high": 240662
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Chico",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 116491,
+          "graduate": 82835,
+          "gap": 33656
+        },
+        "5": {
+          "faculty": 116491,
+          "graduate": 121698,
+          "gap": -5208
+        }
+      },
+      "facultyBox": {
+        "count": 22,
+        "low": 84350,
+        "q1": 106334,
+        "median": 116491,
+        "q3": 137972,
+        "high": 152830
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Chico",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 6,
+      "horizons": {
+        "1": {
+          "faculty": 127176,
+          "graduate": 82760,
+          "gap": 44416
+        },
+        "5": {
+          "faculty": 127176,
+          "graduate": 97574,
+          "gap": 29602
+        }
+      },
+      "facultyBox": {
+        "count": 15,
+        "low": 34175,
+        "q1": 77277,
+        "median": 127176,
+        "q3": 135035,
+        "high": 154893
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Chico",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 8,
+      "horizons": {
+        "1": {
+          "faculty": 100703,
+          "graduate": 27336,
+          "gap": 73367
+        },
+        "5": {
+          "faculty": 100703,
+          "graduate": 54776,
+          "gap": 45927
+        }
+      },
+      "facultyBox": {
+        "count": 89,
+        "low": 54986,
+        "q1": 87263,
+        "median": 100703,
+        "q3": 122726,
+        "high": 130234
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Chico",
+      "department": "Public Administration & Law",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 93715,
+          "graduate": 41021,
+          "gap": 52694
+        },
+        "5": {
+          "faculty": 93715,
+          "graduate": 64018,
+          "gap": 29697
+        }
+      },
+      "facultyBox": {
+        "count": 11,
+        "low": 61529,
+        "q1": 68623,
+        "median": 93715,
+        "q3": 100785,
+        "high": 155447
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Chico",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 104041,
+          "graduate": 37610,
+          "gap": 66431
+        },
+        "5": {
+          "faculty": 104041,
+          "graduate": 67024,
+          "gap": 37018
+        }
+      },
+      "facultyBox": {
+        "count": 61,
+        "low": 51349,
+        "q1": 79425,
+        "median": 104041,
+        "q3": 118379,
+        "high": 134546
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Chico",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 12,
+      "horizons": {
+        "1": {
+          "faculty": 105903,
+          "graduate": 36043,
+          "gap": 69860
+        },
+        "5": {
+          "faculty": 105903,
+          "graduate": 59231,
+          "gap": 46672
+        }
+      },
+      "facultyBox": {
+        "count": 79,
+        "low": 64108,
+        "q1": 94567,
+        "median": 105903,
+        "q3": 127862,
+        "high": 140994
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Dominguez Hills",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 166000,
+          "graduate": 49011,
+          "gap": 116988
+        },
+        "5": {
+          "faculty": 166000,
+          "graduate": 70583,
+          "gap": 95416
+        }
+      },
+      "facultyBox": {
+        "count": 30,
+        "low": 122739,
+        "q1": 151583,
+        "median": 166000,
+        "q3": 174306,
+        "high": 206523
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Dominguez Hills",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 156799,
+          "graduate": 52499,
+          "gap": 104300
+        },
+        "5": {
+          "faculty": 156799,
+          "graduate": 73029,
+          "gap": 83770
+        }
+      },
+      "facultyBox": {
+        "count": 9,
+        "low": 106152,
+        "q1": 130276,
+        "median": 156799,
+        "q3": 169952,
+        "high": 182415
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Dominguez Hills",
+      "department": "Education",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 104870,
+          "graduate": 36875,
+          "gap": 67995
+        },
+        "5": {
+          "faculty": 104870,
+          "graduate": 47204,
+          "gap": 57666
+        }
+      },
+      "facultyBox": {
+        "count": 23,
+        "low": 23181,
+        "q1": 71900,
+        "median": 104870,
+        "q3": 125788,
+        "high": 133800
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Dominguez Hills",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 6,
+      "horizons": {
+        "1": {
+          "faculty": 118920,
+          "graduate": 26746,
+          "gap": 92174
+        },
+        "5": {
+          "faculty": 118920,
+          "graduate": 49822,
+          "gap": 69099
+        }
+      },
+      "facultyBox": {
+        "count": 44,
+        "low": 65564,
+        "q1": 93774,
+        "median": 118920,
+        "q3": 126450,
+        "high": 148101
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Dominguez Hills",
+      "department": "Public Administration & Law",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 126407,
+          "graduate": 42407,
+          "gap": 84000
+        },
+        "5": {
+          "faculty": 126407,
+          "graduate": 63673,
+          "gap": 62734
+        }
+      },
+      "facultyBox": {
+        "count": 11,
+        "low": 34404,
+        "q1": 115988,
+        "median": 126407,
+        "q3": 177732,
+        "high": 180590
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Dominguez Hills",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 3,
+      "horizons": {
+        "1": {
+          "faculty": 111530,
+          "graduate": 34919,
+          "gap": 76611
+        },
+        "5": {
+          "faculty": 111530,
+          "graduate": 57981,
+          "gap": 53549
+        }
+      },
+      "facultyBox": {
+        "count": 33,
+        "low": 85761,
+        "q1": 97917,
+        "median": 111530,
+        "q3": 131787,
+        "high": 163139
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Dominguez Hills",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 6,
+      "horizons": {
+        "1": {
+          "faculty": 112324,
+          "graduate": 35284,
+          "gap": 77040
+        },
+        "5": {
+          "faculty": 112324,
+          "graduate": 55037,
+          "gap": 57288
+        }
+      },
+      "facultyBox": {
+        "count": 54,
+        "low": 78963,
+        "q1": 90550,
+        "median": 112324,
+        "q3": 141851,
+        "high": 165484
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU East Bay",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 3,
+      "horizons": {
+        "1": {
+          "faculty": 166039,
+          "graduate": 60163,
+          "gap": 105876
+        },
+        "5": {
+          "faculty": 166039,
+          "graduate": 84471,
+          "gap": 81568
+        }
+      },
+      "facultyBox": {
+        "count": 35,
+        "low": 122777,
+        "q1": 151482,
+        "median": 166039,
+        "q3": 197514,
+        "high": 217386
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU East Bay",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 126556,
+          "graduate": 72405,
+          "gap": 54152
+        },
+        "5": {
+          "faculty": 126556,
+          "graduate": 130770,
+          "gap": -4214
+        }
+      },
+      "facultyBox": {
+        "count": 10,
+        "low": 102528,
+        "q1": 112960,
+        "median": 126556,
+        "q3": 136492,
+        "high": 178325
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU East Bay",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 3,
+      "horizons": {
+        "1": {
+          "faculty": 115331,
+          "graduate": 35110,
+          "gap": 80221
+        },
+        "5": {
+          "faculty": 115331,
+          "graduate": 57729,
+          "gap": 57602
+        }
+      },
+      "facultyBox": {
+        "count": 29,
+        "low": 76354,
+        "q1": 105902,
+        "median": 115331,
+        "q3": 130433,
+        "high": 144254
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU East Bay",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 3,
+      "horizons": {
+        "1": {
+          "faculty": 121803,
+          "graduate": 45579,
+          "gap": 76224
+        },
+        "5": {
+          "faculty": 121803,
+          "graduate": 84928,
+          "gap": 36875
+        }
+      },
+      "facultyBox": {
+        "count": 25,
+        "low": 58600,
+        "q1": 93696,
+        "median": 121803,
+        "q3": 138248,
+        "high": 156434
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU East Bay",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 117116,
+          "graduate": 44004,
+          "gap": 73112
+        },
+        "5": {
+          "faculty": 117116,
+          "graduate": 67178,
+          "gap": 49938
+        }
+      },
+      "facultyBox": {
+        "count": 16,
+        "low": 75697,
+        "q1": 99382,
+        "median": 117116,
+        "q3": 138614,
+        "high": 144392
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fresno",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 6,
+      "horizons": {
+        "1": {
+          "faculty": 164220,
+          "graduate": 48186,
+          "gap": 116034
+        },
+        "5": {
+          "faculty": 164220,
+          "graduate": 67602,
+          "gap": 96618
+        }
+      },
+      "facultyBox": {
+        "count": 9,
+        "low": 39824,
+        "q1": 118801,
+        "median": 164220,
+        "q3": 168010,
+        "high": 172195
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fresno",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 133135,
+          "graduate": 47486,
+          "gap": 85649
+        },
+        "5": {
+          "faculty": 133135,
+          "graduate": 77324,
+          "gap": 55812
+        }
+      },
+      "facultyBox": {
+        "count": 5,
+        "low": 118969,
+        "q1": 130713,
+        "median": 133135,
+        "q3": 159466,
+        "high": 179351
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fresno",
+      "department": "Education",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 127582,
+          "graduate": 36705,
+          "gap": 90877
+        },
+        "5": {
+          "faculty": 127582,
+          "graduate": 56778,
+          "gap": 70803
+        }
+      },
+      "facultyBox": {
+        "count": 14,
+        "low": 82848,
+        "q1": 103741,
+        "median": 127582,
+        "q3": 147830,
+        "high": 162314
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fresno",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 6,
+      "horizons": {
+        "1": {
+          "faculty": 133789,
+          "graduate": 76857,
+          "gap": 56932
+        },
+        "5": {
+          "faculty": 133789,
+          "graduate": 94562,
+          "gap": 39228
+        }
+      },
+      "facultyBox": {
+        "count": 11,
+        "low": 126171,
+        "q1": 131079,
+        "median": 133789,
+        "q3": 138368,
+        "high": 147242
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fresno",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 121204,
+          "graduate": 26069,
+          "gap": 95135
+        },
+        "5": {
+          "faculty": 121204,
+          "graduate": 49947,
+          "gap": 71257
+        }
+      },
+      "facultyBox": {
+        "count": 37,
+        "low": 95955,
+        "q1": 109174,
+        "median": 121204,
+        "q3": 127700,
+        "high": 137308
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fresno",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 3,
+      "horizons": {
+        "1": {
+          "faculty": 120946,
+          "graduate": 30071,
+          "gap": 90875
+        },
+        "5": {
+          "faculty": 120946,
+          "graduate": 58546,
+          "gap": 62400
+        }
+      },
+      "facultyBox": {
+        "count": 34,
+        "low": 87352,
+        "q1": 108506,
+        "median": 120946,
+        "q3": 134269,
+        "high": 147715
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fresno",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 8,
+      "horizons": {
+        "1": {
+          "faculty": 125780,
+          "graduate": 33995,
+          "gap": 91785
+        },
+        "5": {
+          "faculty": 125780,
+          "graduate": 56992,
+          "gap": 68788
+        }
+      },
+      "facultyBox": {
+        "count": 44,
+        "low": 79532,
+        "q1": 99830,
+        "median": 125780,
+        "q3": 143410,
+        "high": 164254
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fullerton",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 170476,
+          "graduate": 51216,
+          "gap": 119260
+        },
+        "5": {
+          "faculty": 170476,
+          "graduate": 78676,
+          "gap": 91800
+        }
+      },
+      "facultyBox": {
+        "count": 95,
+        "low": 117971,
+        "q1": 147247,
+        "median": 170476,
+        "q3": 195726,
+        "high": 215673
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fullerton",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 143054,
+          "graduate": 60101,
+          "gap": 82952
+        },
+        "5": {
+          "faculty": 143054,
+          "graduate": 87472,
+          "gap": 55582
+        }
+      },
+      "facultyBox": {
+        "count": 26,
+        "low": 115818,
+        "q1": 126706,
+        "median": 143054,
+        "q3": 170358,
+        "high": 223931
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fullerton",
+      "department": "Education",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 124108,
+          "graduate": 18965,
+          "gap": 105143
+        },
+        "5": {
+          "faculty": 124108,
+          "graduate": 71249,
+          "gap": 52859
+        }
+      },
+      "facultyBox": {
+        "count": 49,
+        "low": 93259,
+        "q1": 109078,
+        "median": 124108,
+        "q3": 149676,
+        "high": 162837
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fullerton",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 135288,
+          "graduate": 75325,
+          "gap": 59962
+        },
+        "5": {
+          "faculty": 135288,
+          "graduate": 103992,
+          "gap": 31296
+        }
+      },
+      "facultyBox": {
+        "count": 20,
+        "low": 109820,
+        "q1": 126264,
+        "median": 135288,
+        "q3": 150040,
+        "high": 161269
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fullerton",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 122391,
+          "graduate": 30955,
+          "gap": 91436
+        },
+        "5": {
+          "faculty": 122391,
+          "graduate": 53744,
+          "gap": 68647
+        }
+      },
+      "facultyBox": {
+        "count": 119,
+        "low": 91930,
+        "q1": 103143,
+        "median": 122391,
+        "q3": 133719,
+        "high": 146443
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fullerton",
+      "department": "Public Administration & Law",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 121963,
+          "graduate": 45282,
+          "gap": 76681
+        },
+        "5": {
+          "faculty": 121963,
+          "graduate": 68492,
+          "gap": 53471
+        }
+      },
+      "facultyBox": {
+        "count": 11,
+        "low": 87999,
+        "q1": 101824,
+        "median": 121963,
+        "q3": 135834,
+        "high": 146435
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fullerton",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 6,
+      "horizons": {
+        "1": {
+          "faculty": 119921,
+          "graduate": 35532,
+          "gap": 84389
+        },
+        "5": {
+          "faculty": 119921,
+          "graduate": 65869,
+          "gap": 54052
+        }
+      },
+      "facultyBox": {
+        "count": 84,
+        "low": 90263,
+        "q1": 108015,
+        "median": 119921,
+        "q3": 133599,
+        "high": 155319
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Fullerton",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 11,
+      "horizons": {
+        "1": {
+          "faculty": 120456,
+          "graduate": 34667,
+          "gap": 85790
+        },
+        "5": {
+          "faculty": 120456,
+          "graduate": 57729,
+          "gap": 62728
+        }
+      },
+      "facultyBox": {
+        "count": 154,
+        "low": 86734,
+        "q1": 105601,
+        "median": 120456,
+        "q3": 139858,
+        "high": 163994
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Long Beach",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 8,
+      "horizons": {
+        "1": {
+          "faculty": 124233,
+          "graduate": 78088,
+          "gap": 46145
+        },
+        "5": {
+          "faculty": 124233,
+          "graduate": 102432,
+          "gap": 21802
+        }
+      },
+      "facultyBox": {
+        "count": 19,
+        "low": 96387,
+        "q1": 110446,
+        "median": 124233,
+        "q3": 135694,
+        "high": 176557
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Long Beach",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 12,
+      "horizons": {
+        "1": {
+          "faculty": 110388,
+          "graduate": 30247,
+          "gap": 80140
+        },
+        "5": {
+          "faculty": 110388,
+          "graduate": 48100,
+          "gap": 62287
+        }
+      },
+      "facultyBox": {
+        "count": 48,
+        "low": 52385,
+        "q1": 89578,
+        "median": 110388,
+        "q3": 126042,
+        "high": 151772
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Long Beach",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 125828,
+          "graduate": 41538,
+          "gap": 84290
+        },
+        "5": {
+          "faculty": 125828,
+          "graduate": 73190,
+          "gap": 52638
+        }
+      },
+      "facultyBox": {
+        "count": 62,
+        "low": 97400,
+        "q1": 110897,
+        "median": 125828,
+        "q3": 137456,
+        "high": 155934
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Long Beach",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 14,
+      "horizons": {
+        "1": {
+          "faculty": 107689,
+          "graduate": 33724,
+          "gap": 73965
+        },
+        "5": {
+          "faculty": 107689,
+          "graduate": 57109,
+          "gap": 50580
+        }
+      },
+      "facultyBox": {
+        "count": 56,
+        "low": 55460,
+        "q1": 89854,
+        "median": 107689,
+        "q3": 137466,
+        "high": 161670
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Los Angeles",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 155821,
+          "graduate": 43307,
+          "gap": 112514
+        },
+        "5": {
+          "faculty": 155821,
+          "graduate": 78176,
+          "gap": 77644
+        }
+      },
+      "facultyBox": {
+        "count": 29,
+        "low": 66236,
+        "q1": 133150,
+        "median": 155821,
+        "q3": 173429,
+        "high": 185856
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Los Angeles",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 129102,
+          "graduate": 59309,
+          "gap": 69793
+        },
+        "5": {
+          "faculty": 129102,
+          "graduate": 93338,
+          "gap": 35764
+        }
+      },
+      "facultyBox": {
+        "count": 14,
+        "low": 113600,
+        "q1": 125964,
+        "median": 129102,
+        "q3": 135592,
+        "high": 154307
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Los Angeles",
+      "department": "Education",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 124380,
+          "graduate": 38753,
+          "gap": 85628
+        },
+        "5": {
+          "faculty": 124380,
+          "graduate": 48426,
+          "gap": 75954
+        }
+      },
+      "facultyBox": {
+        "count": 22,
+        "low": 93732,
+        "q1": 114523,
+        "median": 124380,
+        "q3": 142017,
+        "high": 153211
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Los Angeles",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 123056,
+          "graduate": 71229,
+          "gap": 51827
+        },
+        "5": {
+          "faculty": 123056,
+          "graduate": 98667,
+          "gap": 24389
+        }
+      },
+      "facultyBox": {
+        "count": 17,
+        "low": 90415,
+        "q1": 95321,
+        "median": 123056,
+        "q3": 129211,
+        "high": 144794
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Los Angeles",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 118922,
+          "graduate": 31392,
+          "gap": 87530
+        },
+        "5": {
+          "faculty": 118922,
+          "graduate": 50473,
+          "gap": 68449
+        }
+      },
+      "facultyBox": {
+        "count": 47,
+        "low": 62667,
+        "q1": 94224,
+        "median": 118922,
+        "q3": 135210,
+        "high": 146515
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Los Angeles",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 122546,
+          "graduate": 41161,
+          "gap": 81385
+        },
+        "5": {
+          "faculty": 122546,
+          "graduate": 69814,
+          "gap": 52732
+        }
+      },
+      "facultyBox": {
+        "count": 35,
+        "low": 64474,
+        "q1": 98968,
+        "median": 122546,
+        "q3": 128348,
+        "high": 155985
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Los Angeles",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 126062,
+          "graduate": 36742,
+          "gap": 89320
+        },
+        "5": {
+          "faculty": 126062,
+          "graduate": 54907,
+          "gap": 71155
+        }
+      },
+      "facultyBox": {
+        "count": 55,
+        "low": 62544,
+        "q1": 110843,
+        "median": 126062,
+        "q3": 139807,
+        "high": 158241
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Monterey Bay",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 166444,
+          "graduate": 54633,
+          "gap": 111811
+        },
+        "5": {
+          "faculty": 166444,
+          "graduate": 65426,
+          "gap": 101018
+        }
+      },
+      "facultyBox": {
+        "count": 19,
+        "low": 136181,
+        "q1": 150674,
+        "median": 166444,
+        "q3": 186674,
+        "high": 204056
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Monterey Bay",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 140541,
+          "graduate": 69341,
+          "gap": 71200
+        },
+        "5": {
+          "faculty": 140541,
+          "graduate": 100498,
+          "gap": 40043
+        }
+      },
+      "facultyBox": {
+        "count": 9,
+        "low": 127570,
+        "q1": 134040,
+        "median": 140541,
+        "q3": 152756,
+        "high": 173439
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Monterey Bay",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 3,
+      "horizons": {
+        "1": {
+          "faculty": 102226,
+          "graduate": 29831,
+          "gap": 72395
+        },
+        "5": {
+          "faculty": 102226,
+          "graduate": 50185,
+          "gap": 52041
+        }
+      },
+      "facultyBox": {
+        "count": 26,
+        "low": 63965,
+        "q1": 90283,
+        "median": 102226,
+        "q3": 124805,
+        "high": 181038
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Monterey Bay",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 112874,
+          "graduate": 35941,
+          "gap": 76933
+        },
+        "5": {
+          "faculty": 112874,
+          "graduate": 57409,
+          "gap": 55465
+        }
+      },
+      "facultyBox": {
+        "count": 19,
+        "low": 88208,
+        "q1": 103482,
+        "median": 112874,
+        "q3": 131694,
+        "high": 141664
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Monterey Bay",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 117754,
+          "graduate": 36927,
+          "gap": 80827
+        },
+        "5": {
+          "faculty": 117754,
+          "graduate": 60104,
+          "gap": 57650
+        }
+      },
+      "facultyBox": {
+        "count": 20,
+        "low": 96203,
+        "q1": 107596,
+        "median": 117754,
+        "q3": 127419,
+        "high": 134044
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Northridge",
+      "department": "Architecture & Environmental Design",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 116518,
+          "graduate": 40172,
+          "gap": 76346
+        },
+        "5": {
+          "faculty": 116518,
+          "graduate": 77786,
+          "gap": 38732
+        }
+      },
+      "facultyBox": {
+        "count": 16,
+        "low": 63698,
+        "q1": 87439,
+        "median": 116518,
+        "q3": 127586,
+        "high": 141699
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Northridge",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 157956,
+          "graduate": 49380,
+          "gap": 108576
+        },
+        "5": {
+          "faculty": 157956,
+          "graduate": 78939,
+          "gap": 79017
+        }
+      },
+      "facultyBox": {
+        "count": 41,
+        "low": 116690,
+        "q1": 131488,
+        "median": 157956,
+        "q3": 168038,
+        "high": 186549
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Northridge",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 129504,
+          "graduate": 72057,
+          "gap": 57447
+        },
+        "5": {
+          "faculty": 129504,
+          "graduate": 109960,
+          "gap": 19544
+        }
+      },
+      "facultyBox": {
+        "count": 23,
+        "low": 110737,
+        "q1": 117050,
+        "median": 129504,
+        "q3": 144532,
+        "high": 169186
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Northridge",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 129832,
+          "graduate": 78224,
+          "gap": 51608
+        },
+        "5": {
+          "faculty": 129832,
+          "graduate": 107134,
+          "gap": 22698
+        }
+      },
+      "facultyBox": {
+        "count": 23,
+        "low": 87035,
+        "q1": 111782,
+        "median": 129832,
+        "q3": 147732,
+        "high": 187843
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Northridge",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 12,
+      "horizons": {
+        "1": {
+          "faculty": 111123,
+          "graduate": 33271,
+          "gap": 77852
+        },
+        "5": {
+          "faculty": 111123,
+          "graduate": 53845,
+          "gap": 57278
+        }
+      },
+      "facultyBox": {
+        "count": 89,
+        "low": 64846,
+        "q1": 96528,
+        "median": 111123,
+        "q3": 132282,
+        "high": 147129
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Northridge",
+      "department": "Public Administration & Law",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 129521,
+          "graduate": 79078,
+          "gap": 50443
+        },
+        "5": {
+          "faculty": 129521,
+          "graduate": 87894,
+          "gap": 41627
+        }
+      },
+      "facultyBox": {
+        "count": 6,
+        "low": 44480,
+        "q1": 75239,
+        "median": 129521,
+        "q3": 142944,
+        "high": 153285
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Northridge",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 125404,
+          "graduate": 38508,
+          "gap": 86896
+        },
+        "5": {
+          "faculty": 125404,
+          "graduate": 66779,
+          "gap": 58625
+        }
+      },
+      "facultyBox": {
+        "count": 67,
+        "low": 50656,
+        "q1": 110287,
+        "median": 125404,
+        "q3": 138376,
+        "high": 159641
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Northridge",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 12,
+      "horizons": {
+        "1": {
+          "faculty": 122381,
+          "graduate": 35580,
+          "gap": 86801
+        },
+        "5": {
+          "faculty": 122381,
+          "graduate": 56764,
+          "gap": 65618
+        }
+      },
+      "facultyBox": {
+        "count": 123,
+        "low": 89272,
+        "q1": 105660,
+        "median": 122381,
+        "q3": 145078,
+        "high": 155968
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Sacramento",
+      "department": "Agriculture, Food & Animal",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 131734,
+          "graduate": 47550,
+          "gap": 84184
+        },
+        "5": {
+          "faculty": 131734,
+          "graduate": 75252,
+          "gap": 56482
+        }
+      },
+      "facultyBox": {
+        "count": 7,
+        "low": 115544,
+        "q1": 120474,
+        "median": 131734,
+        "q3": 153316,
+        "high": 177519
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Sacramento",
+      "department": "Architecture & Environmental Design",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 92730,
+          "graduate": 53745,
+          "gap": 38985
+        },
+        "5": {
+          "faculty": 92730,
+          "graduate": 75247,
+          "gap": 17483
+        }
+      },
+      "facultyBox": {
+        "count": 9,
+        "low": 59727,
+        "q1": 84512,
+        "median": 92730,
+        "q3": 96326,
+        "high": 142126
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Sacramento",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 164820,
+          "graduate": 51818,
+          "gap": 113002
+        },
+        "5": {
+          "faculty": 164820,
+          "graduate": 72332,
+          "gap": 92488
+        }
+      },
+      "facultyBox": {
+        "count": 45,
+        "low": 107119,
+        "q1": 141692,
+        "median": 164820,
+        "q3": 190635,
+        "high": 211922
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Sacramento",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 132141,
+          "graduate": 75765,
+          "gap": 56376
+        },
+        "5": {
+          "faculty": 132141,
+          "graduate": 100845,
+          "gap": 31296
+        }
+      },
+      "facultyBox": {
+        "count": 11,
+        "low": 75936,
+        "q1": 115958,
+        "median": 132141,
+        "q3": 155368,
+        "high": 156658
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Sacramento",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 129120,
+          "graduate": 84783,
+          "gap": 44337
+        },
+        "5": {
+          "faculty": 129120,
+          "graduate": 105471,
+          "gap": 23649
+        }
+      },
+      "facultyBox": {
+        "count": 36,
+        "low": 100379,
+        "q1": 110100,
+        "median": 129120,
+        "q3": 152089,
+        "high": 177592
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Sacramento",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 11,
+      "horizons": {
+        "1": {
+          "faculty": 114384,
+          "graduate": 29054,
+          "gap": 85330
+        },
+        "5": {
+          "faculty": 114384,
+          "graduate": 52661,
+          "gap": 61723
+        }
+      },
+      "facultyBox": {
+        "count": 78,
+        "low": 86434,
+        "q1": 101121,
+        "median": 114384,
+        "q3": 128622,
+        "high": 142486
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Sacramento",
+      "department": "Public Administration & Law",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 97988,
+          "graduate": 40715,
+          "gap": 57273
+        },
+        "5": {
+          "faculty": 97988,
+          "graduate": 67134,
+          "gap": 30854
+        }
+      },
+      "facultyBox": {
+        "count": 12,
+        "low": 89286,
+        "q1": 91104,
+        "median": 97988,
+        "q3": 133265,
+        "high": 150306
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Sacramento",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 6,
+      "horizons": {
+        "1": {
+          "faculty": 104511,
+          "graduate": 47001,
+          "gap": 57510
+        },
+        "5": {
+          "faculty": 104511,
+          "graduate": 72845,
+          "gap": 31666
+        }
+      },
+      "facultyBox": {
+        "count": 86,
+        "low": 86558,
+        "q1": 91708,
+        "median": 104511,
+        "q3": 121195,
+        "high": 144720
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Sacramento",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 12,
+      "horizons": {
+        "1": {
+          "faculty": 117758,
+          "graduate": 37362,
+          "gap": 80396
+        },
+        "5": {
+          "faculty": 117758,
+          "graduate": 61286,
+          "gap": 56472
+        }
+      },
+      "facultyBox": {
+        "count": 107,
+        "low": 90262,
+        "q1": 100212,
+        "median": 117758,
+        "q3": 134948,
+        "high": 157543
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU San Bernardino",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 179415,
+          "graduate": 43813,
+          "gap": 135602
+        },
+        "5": {
+          "faculty": 179415,
+          "graduate": 64024,
+          "gap": 115391
+        }
+      },
+      "facultyBox": {
+        "count": 42,
+        "low": 118230,
+        "q1": 149269,
+        "median": 179415,
+        "q3": 197700,
+        "high": 215131
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU San Bernardino",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 157382,
+          "graduate": 48242,
+          "gap": 109140
+        },
+        "5": {
+          "faculty": 157382,
+          "graduate": 80197,
+          "gap": 77185
+        }
+      },
+      "facultyBox": {
+        "count": 25,
+        "low": 75429,
+        "q1": 120530,
+        "median": 157382,
+        "q3": 177191,
+        "high": 199157
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU San Bernardino",
+      "department": "Education",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 117203,
+          "graduate": 29519,
+          "gap": 87684
+        },
+        "5": {
+          "faculty": 117203,
+          "graduate": 46845,
+          "gap": 70358
+        }
+      },
+      "facultyBox": {
+        "count": 34,
+        "low": 92536,
+        "q1": 98366,
+        "median": 117203,
+        "q3": 139962,
+        "high": 152359
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU San Bernardino",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 8,
+      "horizons": {
+        "1": {
+          "faculty": 115549,
+          "graduate": 26849,
+          "gap": 88700
+        },
+        "5": {
+          "faculty": 115549,
+          "graduate": 50222,
+          "gap": 65328
+        }
+      },
+      "facultyBox": {
+        "count": 77,
+        "low": 80572,
+        "q1": 94898,
+        "median": 115549,
+        "q3": 133142,
+        "high": 160039
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU San Bernardino",
+      "department": "Public Administration & Law",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 163212,
+          "graduate": 37486,
+          "gap": 125726
+        },
+        "5": {
+          "faculty": 163212,
+          "graduate": 58988,
+          "gap": 104224
+        }
+      },
+      "facultyBox": {
+        "count": 6,
+        "low": 121752,
+        "q1": 138711,
+        "median": 163212,
+        "q3": 194260,
+        "high": 207708
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU San Bernardino",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 121436,
+          "graduate": 34873,
+          "gap": 86563
+        },
+        "5": {
+          "faculty": 121436,
+          "graduate": 62574,
+          "gap": 58862
+        }
+      },
+      "facultyBox": {
+        "count": 47,
+        "low": 90632,
+        "q1": 97719,
+        "median": 121436,
+        "q3": 139867,
+        "high": 152675
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU San Bernardino",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 116598,
+          "graduate": 32370,
+          "gap": 84229
+        },
+        "5": {
+          "faculty": 116598,
+          "graduate": 51510,
+          "gap": 65088
+        }
+      },
+      "facultyBox": {
+        "count": 54,
+        "low": 86356,
+        "q1": 101384,
+        "median": 116598,
+        "q3": 142081,
+        "high": 160772
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Diego State",
+      "department": "Agriculture, Food & Animal",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 116252,
+          "graduate": 40326,
+          "gap": 75927
+        },
+        "5": {
+          "faculty": 116252,
+          "graduate": 65256,
+          "gap": 50996
+        }
+      },
+      "facultyBox": {
+        "count": 18,
+        "low": 106498,
+        "q1": 110761,
+        "median": 116252,
+        "q3": 146824,
+        "high": 170016
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Diego State",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 179308,
+          "graduate": 52817,
+          "gap": 126491
+        },
+        "5": {
+          "faculty": 179308,
+          "graduate": 78085,
+          "gap": 101223
+        }
+      },
+      "facultyBox": {
+        "count": 64,
+        "low": 130725,
+        "q1": 161905,
+        "median": 179308,
+        "q3": 202411,
+        "high": 246573
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Diego State",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 145007,
+          "graduate": 69906,
+          "gap": 75101
+        },
+        "5": {
+          "faculty": 145007,
+          "graduate": 104054,
+          "gap": 40953
+        }
+      },
+      "facultyBox": {
+        "count": 30,
+        "low": 107789,
+        "q1": 126546,
+        "median": 145007,
+        "q3": 175874,
+        "high": 199607
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Diego State",
+      "department": "Education",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 126979,
+          "graduate": 31591,
+          "gap": 95388
+        },
+        "5": {
+          "faculty": 126979,
+          "graduate": 56423,
+          "gap": 70556
+        }
+      },
+      "facultyBox": {
+        "count": 48,
+        "low": 90660,
+        "q1": 106811,
+        "median": 126979,
+        "q3": 150534,
+        "high": 166350
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Diego State",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 142826,
+          "graduate": 79952,
+          "gap": 62874
+        },
+        "5": {
+          "faculty": 142826,
+          "graduate": 102337,
+          "gap": 40490
+        }
+      },
+      "facultyBox": {
+        "count": 50,
+        "low": 108498,
+        "q1": 123052,
+        "median": 142826,
+        "q3": 165251,
+        "high": 185434
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Diego State",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 10,
+      "horizons": {
+        "1": {
+          "faculty": 115249,
+          "graduate": 31344,
+          "gap": 83905
+        },
+        "5": {
+          "faculty": 115249,
+          "graduate": 56125,
+          "gap": 59124
+        }
+      },
+      "facultyBox": {
+        "count": 127,
+        "low": 80610,
+        "q1": 96090,
+        "median": 115249,
+        "q3": 134897,
+        "high": 148682
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Diego State",
+      "department": "Public Administration & Law",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 122582,
+          "graduate": 40315,
+          "gap": 82267
+        },
+        "5": {
+          "faculty": 122582,
+          "graduate": 62378,
+          "gap": 60204
+        }
+      },
+      "facultyBox": {
+        "count": 26,
+        "low": 63561,
+        "q1": 103234,
+        "median": 122582,
+        "q3": 141558,
+        "high": 154653
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Diego State",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 127219,
+          "graduate": 45930,
+          "gap": 81289
+        },
+        "5": {
+          "faculty": 127219,
+          "graduate": 75057,
+          "gap": 52162
+        }
+      },
+      "facultyBox": {
+        "count": 96,
+        "low": 104240,
+        "q1": 115236,
+        "median": 127219,
+        "q3": 140428,
+        "high": 168904
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Diego State",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 12,
+      "horizons": {
+        "1": {
+          "faculty": 121359,
+          "graduate": 35560,
+          "gap": 85799
+        },
+        "5": {
+          "faculty": 121359,
+          "graduate": 60008,
+          "gap": 61350
+        }
+      },
+      "facultyBox": {
+        "count": 155,
+        "low": 79595,
+        "q1": 102088,
+        "median": 121359,
+        "q3": 149350,
+        "high": 173162
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Francisco State",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 8,
+      "horizons": {
+        "1": {
+          "faculty": 160819,
+          "graduate": 55854,
+          "gap": 104965
+        },
+        "5": {
+          "faculty": 160819,
+          "graduate": 81522,
+          "gap": 79296
+        }
+      },
+      "facultyBox": {
+        "count": 58,
+        "low": 130270,
+        "q1": 146727,
+        "median": 160819,
+        "q3": 188352,
+        "high": 212156
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Francisco State",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 109797,
+          "graduate": 61338,
+          "gap": 48459
+        },
+        "5": {
+          "faculty": 109797,
+          "graduate": 100674,
+          "gap": 9123
+        }
+      },
+      "facultyBox": {
+        "count": 11,
+        "low": 31390,
+        "q1": 94938,
+        "median": 109797,
+        "q3": 181173,
+        "high": 211452
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Francisco State",
+      "department": "Education",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 119124,
+          "graduate": 46742,
+          "gap": 72382
+        },
+        "5": {
+          "faculty": 119124,
+          "graduate": 59411,
+          "gap": 59713
+        }
+      },
+      "facultyBox": {
+        "count": 21,
+        "low": 93167,
+        "q1": 95933,
+        "median": 119124,
+        "q3": 146712,
+        "high": 159222
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Francisco State",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 131387,
+          "graduate": 75540,
+          "gap": 55847
+        },
+        "5": {
+          "faculty": 131387,
+          "graduate": 114074,
+          "gap": 17314
+        }
+      },
+      "facultyBox": {
+        "count": 15,
+        "low": 66527,
+        "q1": 120720,
+        "median": 131387,
+        "q3": 155232,
+        "high": 173762
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Francisco State",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 13,
+      "horizons": {
+        "1": {
+          "faculty": 121214,
+          "graduate": 41566,
+          "gap": 79648
+        },
+        "5": {
+          "faculty": 121214,
+          "graduate": 58899,
+          "gap": 62314
+        }
+      },
+      "facultyBox": {
+        "count": 100,
+        "low": 93218,
+        "q1": 109881,
+        "median": 121214,
+        "q3": 132866,
+        "high": 157162
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Francisco State",
+      "department": "Public Administration & Law",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 136754,
+          "graduate": 45244,
+          "gap": 91510
+        },
+        "5": {
+          "faculty": 136754,
+          "graduate": 71641,
+          "gap": 65113
+        }
+      },
+      "facultyBox": {
+        "count": 7,
+        "low": 82673,
+        "q1": 124520,
+        "median": 136754,
+        "q3": 146408,
+        "high": 150389
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Francisco State",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 6,
+      "horizons": {
+        "1": {
+          "faculty": 131020,
+          "graduate": 43736,
+          "gap": 87284
+        },
+        "5": {
+          "faculty": 131020,
+          "graduate": 82258,
+          "gap": 48762
+        }
+      },
+      "facultyBox": {
+        "count": 66,
+        "low": 97231,
+        "q1": 113027,
+        "median": 131020,
+        "q3": 153910,
+        "high": 183603
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San Francisco State",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 11,
+      "horizons": {
+        "1": {
+          "faculty": 127439,
+          "graduate": 42927,
+          "gap": 84512
+        },
+        "5": {
+          "faculty": 127439,
+          "graduate": 68651,
+          "gap": 58788
+        }
+      },
+      "facultyBox": {
+        "count": 107,
+        "low": 84144,
+        "q1": 105662,
+        "median": 127439,
+        "q3": 148120,
+        "high": 176166
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San José State",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 10,
+      "horizons": {
+        "1": {
+          "faculty": 161102,
+          "graduate": 65383,
+          "gap": 95719
+        },
+        "5": {
+          "faculty": 161102,
+          "graduate": 93216,
+          "gap": 67886
+        }
+      },
+      "facultyBox": {
+        "count": 46,
+        "low": 77476,
+        "q1": 140294,
+        "median": 161102,
+        "q3": 176830,
+        "high": 193983
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San José State",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 122498,
+          "graduate": 83720,
+          "gap": 38778
+        },
+        "5": {
+          "faculty": 122498,
+          "graduate": 148572,
+          "gap": -26074
+        }
+      },
+      "facultyBox": {
+        "count": 23,
+        "low": 70744,
+        "q1": 111292,
+        "median": 122498,
+        "q3": 140601,
+        "high": 149405
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San José State",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 140258,
+          "graduate": 80156,
+          "gap": 60102
+        },
+        "5": {
+          "faculty": 140258,
+          "graduate": 119007,
+          "gap": 21250
+        }
+      },
+      "facultyBox": {
+        "count": 30,
+        "low": 71792,
+        "q1": 116903,
+        "median": 140258,
+        "q3": 153024,
+        "high": 169072
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San José State",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 113890,
+          "graduate": 40659,
+          "gap": 73230
+        },
+        "5": {
+          "faculty": 113890,
+          "graduate": 63473,
+          "gap": 50416
+        }
+      },
+      "facultyBox": {
+        "count": 40,
+        "low": 61217,
+        "q1": 97950,
+        "median": 113890,
+        "q3": 135810,
+        "high": 147976
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San José State",
+      "department": "Public Administration & Law",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 127594,
+          "graduate": 41763,
+          "gap": 85831
+        },
+        "5": {
+          "faculty": 127594,
+          "graduate": 71160,
+          "gap": 56434
+        }
+      },
+      "facultyBox": {
+        "count": 9,
+        "low": 55288,
+        "q1": 61529,
+        "median": 127594,
+        "q3": 134524,
+        "high": 158648
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San José State",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 134150,
+          "graduate": 46425,
+          "gap": 87726
+        },
+        "5": {
+          "faculty": 134150,
+          "graduate": 86966,
+          "gap": 47185
+        }
+      },
+      "facultyBox": {
+        "count": 30,
+        "low": 99152,
+        "q1": 114183,
+        "median": 134150,
+        "q3": 144542,
+        "high": 185118
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "San José State",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 8,
+      "horizons": {
+        "1": {
+          "faculty": 128568,
+          "graduate": 45545,
+          "gap": 83024
+        },
+        "5": {
+          "faculty": 128568,
+          "graduate": 76798,
+          "gap": 51771
+        }
+      },
+      "facultyBox": {
+        "count": 46,
+        "low": 77514,
+        "q1": 102435,
+        "median": 128568,
+        "q3": 155392,
+        "high": 170712
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU San Marcos",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 158995,
+          "graduate": 54902,
+          "gap": 104093
+        },
+        "5": {
+          "faculty": 158995,
+          "graduate": 76504,
+          "gap": 82491
+        }
+      },
+      "facultyBox": {
+        "count": 21,
+        "low": 104517,
+        "q1": 143934,
+        "median": 158995,
+        "q3": 186551,
+        "high": 200101
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU San Marcos",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 131427,
+          "graduate": 70513,
+          "gap": 60914
+        },
+        "5": {
+          "faculty": 131427,
+          "graduate": 109568,
+          "gap": 21859
+        }
+      },
+      "facultyBox": {
+        "count": 13,
+        "low": 93870,
+        "q1": 116309,
+        "median": 131427,
+        "q3": 155083,
+        "high": 157340
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU San Marcos",
+      "department": "Education",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 143620,
+          "graduate": 35316,
+          "gap": 108304
+        },
+        "5": {
+          "faculty": 143620,
+          "graduate": 54808,
+          "gap": 88812
+        }
+      },
+      "facultyBox": {
+        "count": 17,
+        "low": 115063,
+        "q1": 127471,
+        "median": 143620,
+        "q3": 163417,
+        "high": 186286
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU San Marcos",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 127578,
+          "graduate": 30873,
+          "gap": 96705
+        },
+        "5": {
+          "faculty": 127578,
+          "graduate": 57227,
+          "gap": 70351
+        }
+      },
+      "facultyBox": {
+        "count": 35,
+        "low": 100586,
+        "q1": 114154,
+        "median": 127578,
+        "q3": 137529,
+        "high": 173578
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU San Marcos",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 127098,
+          "graduate": 42037,
+          "gap": 85062
+        },
+        "5": {
+          "faculty": 127098,
+          "graduate": 75486,
+          "gap": 51612
+        }
+      },
+      "facultyBox": {
+        "count": 36,
+        "low": 92893,
+        "q1": 100468,
+        "median": 127098,
+        "q3": 136290,
+        "high": 167796
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU San Marcos",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 127774,
+          "graduate": 37956,
+          "gap": 89818
+        },
+        "5": {
+          "faculty": 127774,
+          "graduate": 57993,
+          "gap": 69781
+        }
+      },
+      "facultyBox": {
+        "count": 51,
+        "low": 94966,
+        "q1": 108565,
+        "median": 127774,
+        "q3": 150452,
+        "high": 175266
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Sonoma State",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 160091,
+          "graduate": 56934,
+          "gap": 103157
+        },
+        "5": {
+          "faculty": 160091,
+          "graduate": 78747,
+          "gap": 81344
+        }
+      },
+      "facultyBox": {
+        "count": 19,
+        "low": 136825,
+        "q1": 147028,
+        "median": 160091,
+        "q3": 200099,
+        "high": 254104
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Sonoma State",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 134999,
+          "graduate": 75568,
+          "gap": 59431
+        },
+        "5": {
+          "faculty": 134999,
+          "graduate": 131075,
+          "gap": 3924
+        }
+      },
+      "facultyBox": {
+        "count": 11,
+        "low": 74364,
+        "q1": 116328,
+        "median": 134999,
+        "q3": 145122,
+        "high": 178958
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Sonoma State",
+      "department": "Education",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 134022,
+          "graduate": 39139,
+          "gap": 94882
+        },
+        "5": {
+          "faculty": 134022,
+          "graduate": 56564,
+          "gap": 77458
+        }
+      },
+      "facultyBox": {
+        "count": 16,
+        "low": 104066,
+        "q1": 122634,
+        "median": 134022,
+        "q3": 148896,
+        "high": 164344
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Sonoma State",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 123103,
+          "graduate": 37823,
+          "gap": 85280
+        },
+        "5": {
+          "faculty": 123103,
+          "graduate": 59300,
+          "gap": 63803
+        }
+      },
+      "facultyBox": {
+        "count": 29,
+        "low": 102535,
+        "q1": 113024,
+        "median": 123103,
+        "q3": 150129,
+        "high": 191647
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Sonoma State",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 127379,
+          "graduate": 35689,
+          "gap": 91690
+        },
+        "5": {
+          "faculty": 127379,
+          "graduate": 70074,
+          "gap": 57306
+        }
+      },
+      "facultyBox": {
+        "count": 28,
+        "low": 99802,
+        "q1": 118251,
+        "median": 127379,
+        "q3": 145978,
+        "high": 258508
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "Sonoma State",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 138331,
+          "graduate": 39554,
+          "gap": 98777
+        },
+        "5": {
+          "faculty": 138331,
+          "graduate": 59252,
+          "gap": 79079
+        }
+      },
+      "facultyBox": {
+        "count": 22,
+        "low": 95701,
+        "q1": 106856,
+        "median": 138331,
+        "q3": 157010,
+        "high": 238767
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Stanislaus",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 87192,
+          "graduate": 30508,
+          "gap": 56684
+        },
+        "5": {
+          "faculty": 87192,
+          "graduate": 54275,
+          "gap": 32917
+        }
+      },
+      "facultyBox": {
+        "count": 5,
+        "low": 27042,
+        "q1": 27497,
+        "median": 87192,
+        "q3": 123722,
+        "high": 134821
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "CSU",
+      "campus": "CSU Stanislaus",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 102804,
+          "graduate": 32855,
+          "gap": 69950
+        },
+        "5": {
+          "faculty": 102804,
+          "graduate": 55319,
+          "gap": 47486
+        }
+      },
+      "facultyBox": {
+        "count": 6,
+        "low": 83726,
+        "q1": 87891,
+        "median": 102804,
+        "q3": 124621,
+        "high": 144948
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Berkeley",
+      "department": "Agriculture, Food & Animal",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 196593,
+          "graduate": 42338,
+          "gap": 154255
+        },
+        "5": {
+          "faculty": 196593,
+          "graduate": 84407,
+          "gap": 112186
+        }
+      },
+      "facultyBox": {
+        "count": 19,
+        "low": 62388,
+        "q1": 128412,
+        "median": 196593,
+        "q3": 240232,
+        "high": 264512
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Berkeley",
+      "department": "Architecture & Environmental Design",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 158900,
+          "graduate": 62149,
+          "gap": 96751
+        },
+        "5": {
+          "faculty": 158900,
+          "graduate": 86139,
+          "gap": 72761
+        }
+      },
+      "facultyBox": {
+        "count": 65,
+        "low": 23200,
+        "q1": 113708,
+        "median": 158900,
+        "q3": 209431,
+        "high": 244802
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Berkeley",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 349167,
+          "graduate": 88093,
+          "gap": 261074
+        },
+        "5": {
+          "faculty": 349167,
+          "graduate": 154162,
+          "gap": 195006
+        }
+      },
+      "facultyBox": {
+        "count": 151,
+        "low": 134967,
+        "q1": 267994,
+        "median": 349167,
+        "q3": 450162,
+        "high": 525786
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Berkeley",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 205365,
+          "graduate": 151808,
+          "gap": 53557
+        },
+        "5": {
+          "faculty": 205365,
+          "graduate": 228465,
+          "gap": -23100
+        }
+      },
+      "facultyBox": {
+        "count": 69,
+        "low": 93717,
+        "q1": 143854,
+        "median": 205365,
+        "q3": 279303,
+        "high": 329396
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Berkeley",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 225825,
+          "graduate": 85772,
+          "gap": 140053
+        },
+        "5": {
+          "faculty": 225825,
+          "graduate": 122455,
+          "gap": 103370
+        }
+      },
+      "facultyBox": {
+        "count": 147,
+        "low": 127113,
+        "q1": 183813,
+        "median": 225825,
+        "q3": 291446,
+        "high": 369189
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Berkeley",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 161863,
+          "graduate": 38320,
+          "gap": 123543
+        },
+        "5": {
+          "faculty": 161863,
+          "graduate": 67764,
+          "gap": 94099
+        }
+      },
+      "facultyBox": {
+        "count": 333,
+        "low": 87535,
+        "q1": 125788,
+        "median": 161863,
+        "q3": 208417,
+        "high": 265542
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Berkeley",
+      "department": "Public Administration & Law",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 385244,
+          "graduate": 47899,
+          "gap": 337345
+        },
+        "5": {
+          "faculty": 385244,
+          "graduate": 81284,
+          "gap": 303960
+        }
+      },
+      "facultyBox": {
+        "count": 83,
+        "low": 252066,
+        "q1": 312847,
+        "median": 385244,
+        "q3": 449177,
+        "high": 517156
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Berkeley",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 218124,
+          "graduate": 57510,
+          "gap": 160614
+        },
+        "5": {
+          "faculty": 218124,
+          "graduate": 101998,
+          "gap": 116126
+        }
+      },
+      "facultyBox": {
+        "count": 348,
+        "low": 86771,
+        "q1": 168179,
+        "median": 218124,
+        "q3": 293538,
+        "high": 374699
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Berkeley",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 13,
+      "horizons": {
+        "1": {
+          "faculty": 198401,
+          "graduate": 48934,
+          "gap": 149467
+        },
+        "5": {
+          "faculty": 198401,
+          "graduate": 75822,
+          "gap": 122579
+        }
+      },
+      "facultyBox": {
+        "count": 222,
+        "low": 108955,
+        "q1": 152329,
+        "median": 198401,
+        "q3": 257510,
+        "high": 323994
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Davis",
+      "department": "Agriculture, Food & Animal",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 160292,
+          "graduate": 39152,
+          "gap": 121139
+        },
+        "5": {
+          "faculty": 160292,
+          "graduate": 61736,
+          "gap": 98556
+        }
+      },
+      "facultyBox": {
+        "count": 76,
+        "low": 112504,
+        "q1": 130477,
+        "median": 160292,
+        "q3": 211277,
+        "high": 249308
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Davis",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 214500,
+          "graduate": 55573,
+          "gap": 158927
+        },
+        "5": {
+          "faculty": 214500,
+          "graduate": 90294,
+          "gap": 124206
+        }
+      },
+      "facultyBox": {
+        "count": 95,
+        "low": 137642,
+        "q1": 184746,
+        "median": 214500,
+        "q3": 309572,
+        "high": 373061
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Davis",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 196543,
+          "graduate": 92706,
+          "gap": 103837
+        },
+        "5": {
+          "faculty": 196543,
+          "graduate": 157048,
+          "gap": 39495
+        }
+      },
+      "facultyBox": {
+        "count": 44,
+        "low": 94397,
+        "q1": 165117,
+        "median": 196543,
+        "q3": 255640,
+        "high": 298326
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Davis",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 8,
+      "horizons": {
+        "1": {
+          "faculty": 203717,
+          "graduate": 75900,
+          "gap": 127817
+        },
+        "5": {
+          "faculty": 203717,
+          "graduate": 109795,
+          "gap": 93922
+        }
+      },
+      "facultyBox": {
+        "count": 167,
+        "low": 154023,
+        "q1": 170828,
+        "median": 203717,
+        "q3": 252572,
+        "high": 314138
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Davis",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 10,
+      "horizons": {
+        "1": {
+          "faculty": 144017,
+          "graduate": 34352,
+          "gap": 109665
+        },
+        "5": {
+          "faculty": 144017,
+          "graduate": 61344,
+          "gap": 82673
+        }
+      },
+      "facultyBox": {
+        "count": 211,
+        "low": 93767,
+        "q1": 118851,
+        "median": 144017,
+        "q3": 182550,
+        "high": 233211
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Davis",
+      "department": "Public Administration & Law",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 276866,
+          "graduate": 43335,
+          "gap": 233531
+        },
+        "5": {
+          "faculty": 276866,
+          "graduate": 74672,
+          "gap": 202194
+        }
+      },
+      "facultyBox": {
+        "count": 39,
+        "low": 180638,
+        "q1": 228850,
+        "median": 276866,
+        "q3": 313875,
+        "high": 346964
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Davis",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 15,
+      "horizons": {
+        "1": {
+          "faculty": 190875,
+          "graduate": 40043,
+          "gap": 150832
+        },
+        "5": {
+          "faculty": 190875,
+          "graduate": 78861,
+          "gap": 112014
+        }
+      },
+      "facultyBox": {
+        "count": 494,
+        "low": 91576,
+        "q1": 149300,
+        "median": 190875,
+        "q3": 248324,
+        "high": 299020
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Davis",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 10,
+      "horizons": {
+        "1": {
+          "faculty": 154817,
+          "graduate": 37648,
+          "gap": 117169
+        },
+        "5": {
+          "faculty": 154817,
+          "graduate": 68587,
+          "gap": 86230
+        }
+      },
+      "facultyBox": {
+        "count": 193,
+        "low": 88259,
+        "q1": 127800,
+        "median": 154817,
+        "q3": 200733,
+        "high": 259913
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Irvine",
+      "department": "Architecture & Environmental Design",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 151091,
+          "graduate": 35238,
+          "gap": 115853
+        },
+        "5": {
+          "faculty": 151091,
+          "graduate": 64892,
+          "gap": 86199
+        }
+      },
+      "facultyBox": {
+        "count": 21,
+        "low": 108867,
+        "q1": 125977,
+        "median": 151091,
+        "q3": 174705,
+        "high": 253494
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Irvine",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 237320,
+          "graduate": 53613,
+          "gap": 183707
+        },
+        "5": {
+          "faculty": 237320,
+          "graduate": 91334,
+          "gap": 145987
+        }
+      },
+      "facultyBox": {
+        "count": 36,
+        "low": 101146,
+        "q1": 190646,
+        "median": 237320,
+        "q3": 285254,
+        "high": 411258
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Irvine",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 3,
+      "horizons": {
+        "1": {
+          "faculty": 218525,
+          "graduate": 61197,
+          "gap": 157328
+        },
+        "5": {
+          "faculty": 218525,
+          "graduate": 109985,
+          "gap": 108540
+        }
+      },
+      "facultyBox": {
+        "count": 89,
+        "low": 155671,
+        "q1": 179646,
+        "median": 218525,
+        "q3": 278808,
+        "high": 346230
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Irvine",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 8,
+      "horizons": {
+        "1": {
+          "faculty": 204233,
+          "graduate": 69791,
+          "gap": 134442
+        },
+        "5": {
+          "faculty": 204233,
+          "graduate": 102778,
+          "gap": 101454
+        }
+      },
+      "facultyBox": {
+        "count": 53,
+        "low": 138597,
+        "q1": 173873,
+        "median": 204233,
+        "q3": 290471,
+        "high": 370720
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Irvine",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 136367,
+          "graduate": 29020,
+          "gap": 107347
+        },
+        "5": {
+          "faculty": 136367,
+          "graduate": 56480,
+          "gap": 79887
+        }
+      },
+      "facultyBox": {
+        "count": 257,
+        "low": 79282,
+        "q1": 108794,
+        "median": 136367,
+        "q3": 174675,
+        "high": 219713
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Irvine",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 189878,
+          "graduate": 40459,
+          "gap": 149419
+        },
+        "5": {
+          "faculty": 189878,
+          "graduate": 81231,
+          "gap": 108647
+        }
+      },
+      "facultyBox": {
+        "count": 413,
+        "low": 108909,
+        "q1": 150100,
+        "median": 189878,
+        "q3": 249950,
+        "high": 321410
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Irvine",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 156556,
+          "graduate": 35207,
+          "gap": 121349
+        },
+        "5": {
+          "faculty": 156556,
+          "graduate": 60983,
+          "gap": 95573
+        }
+      },
+      "facultyBox": {
+        "count": 189,
+        "low": 103482,
+        "q1": 123777,
+        "median": 156556,
+        "q3": 212883,
+        "high": 303117
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Los Angeles",
+      "department": "Agriculture, Food & Animal",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 239071,
+          "graduate": 44722,
+          "gap": 194349
+        },
+        "5": {
+          "faculty": 239071,
+          "graduate": 71963,
+          "gap": 167108
+        }
+      },
+      "facultyBox": {
+        "count": 12,
+        "low": 30811,
+        "q1": 83534,
+        "median": 239071,
+        "q3": 316945,
+        "high": 463304
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Los Angeles",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 351475,
+          "graduate": 71887,
+          "gap": 279588
+        },
+        "5": {
+          "faculty": 351475,
+          "graduate": 123106,
+          "gap": 228368
+        }
+      },
+      "facultyBox": {
+        "count": 186,
+        "low": 69762,
+        "q1": 221928,
+        "median": 351475,
+        "q3": 511421,
+        "high": 596379
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Los Angeles",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 189833,
+          "graduate": 141930,
+          "gap": 47903
+        },
+        "5": {
+          "faculty": 189833,
+          "graduate": 212814,
+          "gap": -22981
+        }
+      },
+      "facultyBox": {
+        "count": 65,
+        "low": 60013,
+        "q1": 126594,
+        "median": 189833,
+        "q3": 302500,
+        "high": 408922
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Los Angeles",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 6,
+      "horizons": {
+        "1": {
+          "faculty": 272367,
+          "graduate": 82165,
+          "gap": 190202
+        },
+        "5": {
+          "faculty": 272367,
+          "graduate": 118126,
+          "gap": 154241
+        }
+      },
+      "facultyBox": {
+        "count": 171,
+        "low": 110773,
+        "q1": 194710,
+        "median": 272367,
+        "q3": 374292,
+        "high": 437945
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Los Angeles",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 163750,
+          "graduate": 32526,
+          "gap": 131224
+        },
+        "5": {
+          "faculty": 163750,
+          "graduate": 62867,
+          "gap": 100883
+        }
+      },
+      "facultyBox": {
+        "count": 451,
+        "low": 38813,
+        "q1": 114871,
+        "median": 163750,
+        "q3": 250487,
+        "high": 324631
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Los Angeles",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 11,
+      "horizons": {
+        "1": {
+          "faculty": 221850,
+          "graduate": 36427,
+          "gap": 185423
+        },
+        "5": {
+          "faculty": 221850,
+          "graduate": 78703,
+          "gap": 143147
+        }
+      },
+      "facultyBox": {
+        "count": 531,
+        "low": 53098,
+        "q1": 123845,
+        "median": 221850,
+        "q3": 308960,
+        "high": 403721
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Los Angeles",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 11,
+      "horizons": {
+        "1": {
+          "faculty": 208611,
+          "graduate": 39603,
+          "gap": 169008
+        },
+        "5": {
+          "faculty": 208611,
+          "graduate": 69151,
+          "gap": 139460
+        }
+      },
+      "facultyBox": {
+        "count": 309,
+        "low": 105872,
+        "q1": 152061,
+        "median": 208611,
+        "q3": 287661,
+        "high": 373462
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Merced",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 209894,
+          "graduate": 43643,
+          "gap": 166251
+        },
+        "5": {
+          "faculty": 209894,
+          "graduate": 73629,
+          "gap": 136265
+        }
+      },
+      "facultyBox": {
+        "count": 16,
+        "low": 173544,
+        "q1": 185908,
+        "median": 209894,
+        "q3": 236211,
+        "high": 340606
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Merced",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 174267,
+          "graduate": 57931,
+          "gap": 116336
+        },
+        "5": {
+          "faculty": 174267,
+          "graduate": 94831,
+          "gap": 79436
+        }
+      },
+      "facultyBox": {
+        "count": 51,
+        "low": 140133,
+        "q1": 152693,
+        "median": 174267,
+        "q3": 210895,
+        "high": 256083
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Merced",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 147446,
+          "graduate": 42513,
+          "gap": 104932
+        },
+        "5": {
+          "faculty": 147446,
+          "graduate": 74944,
+          "gap": 72502
+        }
+      },
+      "facultyBox": {
+        "count": 100,
+        "low": 113760,
+        "q1": 128446,
+        "median": 147446,
+        "q3": 177326,
+        "high": 212445
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Merced",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 5,
+      "horizons": {
+        "1": {
+          "faculty": 144367,
+          "graduate": 33775,
+          "gap": 110592
+        },
+        "5": {
+          "faculty": 144367,
+          "graduate": 58877,
+          "gap": 85490
+        }
+      },
+      "facultyBox": {
+        "count": 67,
+        "low": 104368,
+        "q1": 119700,
+        "median": 144367,
+        "q3": 180703,
+        "high": 236864
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Riverside",
+      "department": "Agriculture, Food & Animal",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 171008,
+          "graduate": 40366,
+          "gap": 130642
+        },
+        "5": {
+          "faculty": 171008,
+          "graduate": 81961,
+          "gap": 89047
+        }
+      },
+      "facultyBox": {
+        "count": 11,
+        "low": 112867,
+        "q1": 130568,
+        "median": 171008,
+        "q3": 211960,
+        "high": 251767
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Riverside",
+      "department": "Architecture & Environmental Design",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 159220,
+          "graduate": 21083,
+          "gap": 138137
+        },
+        "5": {
+          "faculty": 159220,
+          "graduate": 64051,
+          "gap": 95170
+        }
+      },
+      "facultyBox": {
+        "count": 10,
+        "low": 126690,
+        "q1": 142526,
+        "median": 159220,
+        "q3": 189936,
+        "high": 233733
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Riverside",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 3,
+      "horizons": {
+        "1": {
+          "faculty": 242108,
+          "graduate": 43435,
+          "gap": 198673
+        },
+        "5": {
+          "faculty": 242108,
+          "graduate": 74373,
+          "gap": 167735
+        }
+      },
+      "facultyBox": {
+        "count": 63,
+        "low": 91058,
+        "q1": 149990,
+        "median": 242108,
+        "q3": 297538,
+        "high": 348100
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Riverside",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 209551,
+          "graduate": 68658,
+          "gap": 140893
+        },
+        "5": {
+          "faculty": 209551,
+          "graduate": 119813,
+          "gap": 89738
+        }
+      },
+      "facultyBox": {
+        "count": 73,
+        "low": 156779,
+        "q1": 176310,
+        "median": 209551,
+        "q3": 270297,
+        "high": 331421
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Riverside",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 6,
+      "horizons": {
+        "1": {
+          "faculty": 185221,
+          "graduate": 67545,
+          "gap": 117676
+        },
+        "5": {
+          "faculty": 185221,
+          "graduate": 100318,
+          "gap": 84903
+        }
+      },
+      "facultyBox": {
+        "count": 71,
+        "low": 115099,
+        "q1": 148266,
+        "median": 185221,
+        "q3": 248025,
+        "high": 305297
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Riverside",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 134450,
+          "graduate": 25921,
+          "gap": 108529
+        },
+        "5": {
+          "faculty": 134450,
+          "graduate": 52516,
+          "gap": 81934
+        }
+      },
+      "facultyBox": {
+        "count": 225,
+        "low": 44493,
+        "q1": 105044,
+        "median": 134450,
+        "q3": 165042,
+        "high": 219841
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Riverside",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 7,
+      "horizons": {
+        "1": {
+          "faculty": 155216,
+          "graduate": 28878,
+          "gap": 126338
+        },
+        "5": {
+          "faculty": 155216,
+          "graduate": 68584,
+          "gap": 86632
+        }
+      },
+      "facultyBox": {
+        "count": 271,
+        "low": 75217,
+        "q1": 125308,
+        "median": 155216,
+        "q3": 198797,
+        "high": 248675
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Riverside",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 10,
+      "horizons": {
+        "1": {
+          "faculty": 147546,
+          "graduate": 29971,
+          "gap": 117575
+        },
+        "5": {
+          "faculty": 147546,
+          "graduate": 59860,
+          "gap": 87686
+        }
+      },
+      "facultyBox": {
+        "count": 115,
+        "low": 100893,
+        "q1": 121405,
+        "median": 147546,
+        "q3": 173055,
+        "high": 214241
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC San Diego",
+      "department": "Architecture & Environmental Design",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 157867,
+          "graduate": 50170,
+          "gap": 107697
+        },
+        "5": {
+          "faculty": 157867,
+          "graduate": 79449,
+          "gap": 78418
+        }
+      },
+      "facultyBox": {
+        "count": 15,
+        "low": 85038,
+        "q1": 122745,
+        "median": 157867,
+        "q3": 185770,
+        "high": 222367
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC San Diego",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 291483,
+          "graduate": 54446,
+          "gap": 237037
+        },
+        "5": {
+          "faculty": 291483,
+          "graduate": 94225,
+          "gap": 197258
+        }
+      },
+      "facultyBox": {
+        "count": 101,
+        "low": 114042,
+        "q1": 218306,
+        "median": 291483,
+        "q3": 395436,
+        "high": 461817
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC San Diego",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 236850,
+          "graduate": 92479,
+          "gap": 144371
+        },
+        "5": {
+          "faculty": 236850,
+          "graduate": 152910,
+          "gap": 83940
+        }
+      },
+      "facultyBox": {
+        "count": 167,
+        "low": 107900,
+        "q1": 181436,
+        "median": 236850,
+        "q3": 299812,
+        "high": 405125
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC San Diego",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 236533,
+          "graduate": 73342,
+          "gap": 163191
+        },
+        "5": {
+          "faculty": 236533,
+          "graduate": 106878,
+          "gap": 129655
+        }
+      },
+      "facultyBox": {
+        "count": 143,
+        "low": 155895,
+        "q1": 184564,
+        "median": 236533,
+        "q3": 298143,
+        "high": 368290
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC San Diego",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 6,
+      "horizons": {
+        "1": {
+          "faculty": 142806,
+          "graduate": 28042,
+          "gap": 114764
+        },
+        "5": {
+          "faculty": 142806,
+          "graduate": 56788,
+          "gap": 86018
+        }
+      },
+      "facultyBox": {
+        "count": 217,
+        "low": 83047,
+        "q1": 110983,
+        "median": 142806,
+        "q3": 199825,
+        "high": 249151
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC San Diego",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 11,
+      "horizons": {
+        "1": {
+          "faculty": 199292,
+          "graduate": 46837,
+          "gap": 152455
+        },
+        "5": {
+          "faculty": 199292,
+          "graduate": 86521,
+          "gap": 112771
+        }
+      },
+      "facultyBox": {
+        "count": 517,
+        "low": 89119,
+        "q1": 151510,
+        "median": 199292,
+        "q3": 266861,
+        "high": 384767
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC San Diego",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 12,
+      "horizons": {
+        "1": {
+          "faculty": 168383,
+          "graduate": 35965,
+          "gap": 132418
+        },
+        "5": {
+          "faculty": 168383,
+          "graduate": 69004,
+          "gap": 99380
+        }
+      },
+      "facultyBox": {
+        "count": 201,
+        "low": 105867,
+        "q1": 131167,
+        "median": 168383,
+        "q3": 233617,
+        "high": 287467
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Santa Barbara",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 260244,
+          "graduate": 68880,
+          "gap": 191364
+        },
+        "5": {
+          "faculty": 260244,
+          "graduate": 107892,
+          "gap": 152352
+        }
+      },
+      "facultyBox": {
+        "count": 43,
+        "low": 53520,
+        "q1": 195194,
+        "median": 260244,
+        "q3": 366442,
+        "high": 496045
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Santa Barbara",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 1,
+      "horizons": {
+        "1": {
+          "faculty": 256444,
+          "graduate": 104570,
+          "gap": 151875
+        },
+        "5": {
+          "faculty": 256444,
+          "graduate": 172854,
+          "gap": 83590
+        }
+      },
+      "facultyBox": {
+        "count": 84,
+        "low": 169509,
+        "q1": 208500,
+        "median": 256444,
+        "q3": 325573,
+        "high": 409349
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Santa Barbara",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 4,
+      "horizons": {
+        "1": {
+          "faculty": 259623,
+          "graduate": 84311,
+          "gap": 175312
+        },
+        "5": {
+          "faculty": 259623,
+          "graduate": 129446,
+          "gap": 130177
+        }
+      },
+      "facultyBox": {
+        "count": 76,
+        "low": 176867,
+        "q1": 217627,
+        "median": 259623,
+        "q3": 397607,
+        "high": 496989
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Santa Barbara",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 160500,
+          "graduate": 30891,
+          "gap": 129608
+        },
+        "5": {
+          "faculty": 160500,
+          "graduate": 60675,
+          "gap": 99824
+        }
+      },
+      "facultyBox": {
+        "count": 236,
+        "low": 107186,
+        "q1": 127131,
+        "median": 160500,
+        "q3": 206194,
+        "high": 260578
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Santa Barbara",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 13,
+      "horizons": {
+        "1": {
+          "faculty": 186130,
+          "graduate": 45970,
+          "gap": 140160
+        },
+        "5": {
+          "faculty": 186130,
+          "graduate": 87748,
+          "gap": 98382
+        }
+      },
+      "facultyBox": {
+        "count": 253,
+        "low": 75216,
+        "q1": 137367,
+        "median": 186130,
+        "q3": 276267,
+        "high": 339376
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Santa Barbara",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 181295,
+          "graduate": 35122,
+          "gap": 146173
+        },
+        "5": {
+          "faculty": 181295,
+          "graduate": 72706,
+          "gap": 108589
+        }
+      },
+      "facultyBox": {
+        "count": 240,
+        "low": 111350,
+        "q1": 135248,
+        "median": 181295,
+        "q3": 243588,
+        "high": 295651
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Santa Cruz",
+      "department": "Business, Economics & Finance",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 190984,
+          "graduate": 53517,
+          "gap": 137468
+        },
+        "5": {
+          "faculty": 190984,
+          "graduate": 88480,
+          "gap": 102504
+        }
+      },
+      "facultyBox": {
+        "count": 30,
+        "low": 157828,
+        "q1": 173932,
+        "median": 190984,
+        "q3": 246220,
+        "high": 290363
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Santa Cruz",
+      "department": "Computer Science",
+      "cells": 1,
+      "programs": 2,
+      "horizons": {
+        "1": {
+          "faculty": 178069,
+          "graduate": 71368,
+          "gap": 106701
+        },
+        "5": {
+          "faculty": 178069,
+          "graduate": 118529,
+          "gap": 59540
+        }
+      },
+      "facultyBox": {
+        "count": 49,
+        "low": 72893,
+        "q1": 151567,
+        "median": 178069,
+        "q3": 216765,
+        "high": 273087
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Santa Cruz",
+      "department": "Engineering",
+      "cells": 1,
+      "programs": 3,
+      "horizons": {
+        "1": {
+          "faculty": 205813,
+          "graduate": 80453,
+          "gap": 125360
+        },
+        "5": {
+          "faculty": 205813,
+          "graduate": 127663,
+          "gap": 78150
+        }
+      },
+      "facultyBox": {
+        "count": 82,
+        "low": 131118,
+        "q1": 167880,
+        "median": 205813,
+        "q3": 253660,
+        "high": 301106
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Santa Cruz",
+      "department": "Humanities & Languages",
+      "cells": 1,
+      "programs": 6,
+      "horizons": {
+        "1": {
+          "faculty": 158050,
+          "graduate": 29522,
+          "gap": 128528
+        },
+        "5": {
+          "faculty": 158050,
+          "graduate": 52921,
+          "gap": 105129
+        }
+      },
+      "facultyBox": {
+        "count": 172,
+        "low": 104561,
+        "q1": 132202,
+        "median": 158050,
+        "q3": 197392,
+        "high": 244762
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Santa Cruz",
+      "department": "Science & Mathematics",
+      "cells": 1,
+      "programs": 9,
+      "horizons": {
+        "1": {
+          "faculty": 190167,
+          "graduate": 41537,
+          "gap": 148630
+        },
+        "5": {
+          "faculty": 190167,
+          "graduate": 77770,
+          "gap": 112397
+        }
+      },
+      "facultyBox": {
+        "count": 191,
+        "low": 114189,
+        "q1": 153486,
+        "median": 190167,
+        "q3": 258372,
+        "high": 318980
+      }
+    },
+    {
+      "level": "campus-department",
+      "system": "UC",
+      "campus": "UC Santa Cruz",
+      "department": "Social Sciences & Communication",
+      "cells": 1,
+      "programs": 8,
+      "horizons": {
+        "1": {
+          "faculty": 164233,
+          "graduate": 34572,
+          "gap": 129661
+        },
+        "5": {
+          "faculty": 164233,
+          "graduate": 61531,
+          "gap": 102702
+        }
+      },
+      "facultyBox": {
+        "count": 141,
+        "low": 113791,
+        "q1": 137622,
+        "median": 164233,
+        "q3": 209383,
+        "high": 258067
+      }
+    }
+  ]
+}
