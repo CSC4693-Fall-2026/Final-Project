@@ -354,6 +354,21 @@ a { color: var(--ink); text-underline-offset: 0.2em; }
   display: none !important;
 }
 
+.lx .lecturer-intro {
+  width: min(40rem, 100%);
+  margin: 4.5rem auto 2rem;
+  text-align: center;
+  font-size: 1.25rem;
+}
+
+.lx .lecturer-intro h2 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
 .lx h1, .lx h2 {
   font-family: inherit;
   font-weight: 500;
@@ -602,8 +617,11 @@ a { color: var(--ink); text-underline-offset: 0.2em; }
 .lx .analysis {
   margin: 24px 0 0;
   padding: 20px;
-  border: 1px dashed var(--rule);
+  border-top: 1px solid var(--rule);
 }
+
+.lx .analysis ul { margin: 0; padding-left: 1.25rem; }
+.lx .analysis li + li { margin-top: 1rem; }
 
 /* Stack the lecturer panel below its chart on small screens. */
 @media (max-width: 760px) {

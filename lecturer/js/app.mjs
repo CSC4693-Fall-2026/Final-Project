@@ -17,11 +17,9 @@ function addOptions(select, options) {
 }
 
 function defaultAssumptions(year) {
-  // The CSV supplies share recommendations; observed lecturer pay supplies a reference.
+  // The CSV supplies share recommendations; lecturer pay defaults to $65,000.
   // These defaults are replaced by reader edits until the Reset button is used.
-  const cells = data.faculty.csu.filter(cell => cell.year === year);
-  const lecturerCount = sum(cells, 'lecturerCount');
-  const pay = lecturerCount ? Math.round(sum(cells, 'lecturerSum') / lecturerCount) : 0;
+  const pay = 65000;
   const totalLadder = sum(data.headcounts, 'tenure_track_total');
   const totalLecturers = sum(data.headcounts, 'lecturer_total');
   return {
@@ -60,7 +58,7 @@ function setupScenario(view) {
 
   controls.querySelector('.scenario-mode').addEventListener('change', event => {
     view.state.mode = event.target.value;
-    controls.querySelector('.campus-picker').hidden = view.state.mode !== 'campus';
+    controls.querySelector('.campus-picker').hidden = view.state.mode === 'uniform';
     syncScenarioInputs(view);
     updateAll();
   });
@@ -86,6 +84,18 @@ function setupScenario(view) {
   }
   controls.querySelector('.share').addEventListener('input', updateInputs);
   controls.querySelector('.pay').addEventListener('input', updateInputs);
+  controls.querySelector('.headcount-button').addEventListener('click', () => {
+    const defaults = defaultAssumptions(view.state.year);
+    for (const [campus, inputs] of Object.entries(view.assumptions.campuses)) {
+      inputs.share = defaults.campuses[campus].share;
+    }
+    view.state.mode = 'campus';
+    controls.querySelector('.scenario-mode').value = 'campus';
+    controls.querySelector('.campus-picker').hidden = false;
+    view.assumptionsEdited = true;
+    syncScenarioInputs(view);
+    updateAll();
+  });
   controls.querySelector('.reset-button').addEventListener('click', () => {
     view.assumptions = defaultAssumptions(view.state.year);
     view.assumptionsEdited = false;
@@ -122,6 +132,20 @@ function createView(system) {
   root.setAttribute('aria-labelledby', heading.id);
   root.querySelector('.count-label').textContent = system === 'uc' ? 'Lecturer pay records' : 'Modeled lecturers';
   root.querySelector('.pay-label').textContent = system === 'uc' ? 'Observed lecturer mean pay' : 'Estimated lecturer mean pay';
+  const analysis = system === 'uc' ? [
+    'At UC Berkeley, the departments where students out-earn faculty (Computer Science & Public Administration) also have the highest percentages of lecturers (61% lecturers & 77% lecturers)',
+    'The higher the percentage of lecturers in a department, the smaller the gap is between faculty and graduate pay, and some departments rely more heavily on lecturers ',
+    'Some universities rely much more heavily on lecturers (Berkeley 49% vs. UCSB 26.7%), and this is also directly related to gaps',
+  ] : [
+    'At the CSU level, we were not able to robustly collect lecturer data for each campus. Thus, we created this tool that allows you to see how gaps change when the percentages of lecturers and their mean vary. ',
+  ];
+  const list = document.createElement('ul');
+  for (const text of analysis) {
+    const item = document.createElement('li');
+    item.textContent = text;
+    list.append(item);
+  }
+  root.querySelector('.analysis').append(list);
   document.querySelector('#charts').append(root);
 
   const view = {
@@ -278,6 +302,9 @@ async function init() {
     });
     if (!response.ok) throw new Error(`Data request failed (${response.status}).`);
     data = await response.json();
+    // Exclude UCSF from rows, filters, and aggregates without changing source data.
+    data.faculty.uc = data.faculty.uc.filter(cell => cell.campus !== 'san francisco');
+    data.students = data.students.filter(cell => cell.system !== 'uc' || cell.campus !== 'san francisco');
     views.push(createView('uc'), createView('csu'));
     updateAll();
     document.querySelector('#load-status').hidden = true;
