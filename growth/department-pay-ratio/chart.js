@@ -13,8 +13,8 @@
   const ratio = d3.format(".3f");
   const years = ["2019", "2023"];
   const systems = ["CSU", "UC"];
-  const palette = ["#59a14f", "#4e9994", "#ffbe7d", "#a0cbe8", "#f1ce63", "#8cd17d", "#b69d2b", "#f28e2b", "#e15759", "#4e79a7", "#86bcb6"];
-  const preferredOrder = ["Education", "Public Administration & Law", "Computer Science", "Architecture & Environmental Design", "Other", "Engineering", "Humanities & Languages", "Business, Economics & Finance", "Social Sciences & Communication", "Agriculture, Food & Animal", "Science & Mathematics"];
+  const palette = ["#59a14f", "#4e9994", "#ffbe7d", "#a0cbe8", "#8cd17d", "#b69d2b", "#f28e2b", "#e15759", "#4e79a7", "#86bcb6"];
+  const preferredOrder = ["Education", "Public Administration & Law", "Computer Science", "Architecture & Environmental Design", "Engineering", "Humanities & Languages", "Business, Economics & Finance", "Social Sciences & Communication", "Agriculture, Food & Animal", "Science & Mathematics"];
   let rows = [];
 
   function showDetails(d, bar) {
@@ -105,7 +105,7 @@
     try {
       const input = await d3.csv(dataUrl.href);
       const joined = new Map();
-      input.filter(d => years.includes(d.year) && systems.includes(d.system)).forEach(d => {
+      input.filter(d => years.includes(d.year) && systems.includes(d.system) && d.department.trim().toLowerCase() !== "other").forEach(d => {
         const key = JSON.stringify([d.system, d.year, d.department]);
         if (!joined.has(key)) joined.set(key, { system: d.system, year: d.year, department: d.department });
         const row = joined.get(key);

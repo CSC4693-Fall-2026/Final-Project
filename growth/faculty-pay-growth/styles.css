@@ -1,0 +1,52 @@
+body { margin: 0; background: #fff; }
+.growth-story { color: #111; font: 1.15rem/1.45 "Newsreader", Georgia, serif; }
+.growth-story *, .growth-story *::before, .growth-story *::after { box-sizing: border-box; }
+.growth-story .fg-intro, .growth-story .fg-notes { width: min(42rem, calc(100% - 2.5rem)); margin: 4.5rem auto; }
+.growth-story .fg-intro { text-align: center; }
+.growth-story h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 500; line-height: 1.05; margin: .6rem 0 1.4rem; }
+.growth-story h2 { font-size: 1.6rem; font-weight: 500; line-height: 1.1; margin: .3rem 0; }
+.growth-story .fg-kicker, .growth-story .fg-card span { font-size: .72rem; letter-spacing: .13em; text-transform: uppercase; }
+.growth-story .fg-scrolly { display: flex; gap: 2rem; max-width: 1500px; margin: auto; padding: 0 1.5rem; }
+.growth-story .fg-steps { flex: 0 0 23%; padding-bottom: 30vh; }
+.growth-story .fg-step { min-height: 80vh; display: flex; align-items: center; }
+.growth-story .fg-card { background: white; border: 1px solid #aaa; padding: 1.15rem; opacity: .5; transition: opacity .2s, border-color .2s; }
+.growth-story .fg-step.is-active .fg-card { opacity: 1; border-color: #111; }
+.growth-story .fg-card p { margin-bottom: 0; }
+.growth-story .fg-graphic { position: sticky; top: 0; height: 100vh; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.growth-story .fg-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #111; padding-bottom: .5rem; }
+.growth-story .fg-heading p { margin: 0; }
+.growth-story .fg-heading span { color: #555; font-size: .85rem; white-space: nowrap; }
+.growth-story .fg-controls { display: flex; flex-wrap: wrap; gap: 1rem; padding: .6rem 0; }
+.growth-story label { font-size: .82rem; display: flex; flex-direction: column; gap: .2rem; }
+.growth-story select { font: inherit; font-size: .9rem; padding: .35rem; max-width: 18rem; border: 1px solid #999; background: #fff; }
+.growth-story .fg-status, .growth-story .fg-caption { margin: 0; font-size: .84rem; color: #555; }
+.growth-story .fg-chart-scroll { overflow: auto; max-height: 58vh; }
+.growth-story svg { display: block; width: 100%; min-width: 650px; height: auto; font-family: inherit; }
+.growth-story .fg-line { fill: none; stroke-width: 2.5; }
+.growth-story .fg-hit { fill: none; stroke: transparent; stroke-width: 16; cursor: crosshair; }
+.growth-story .fg-point { cursor: pointer; }
+.growth-story .fg-point:focus { outline: none; stroke: #111; stroke-width: 2; }
+.growth-story .fg-legend { display: flex; flex-wrap: wrap; gap: .2rem .8rem; font-size: .72rem; line-height: 1.2; padding: .35rem 0; }
+.growth-story .fg-legend span { display: inline-flex; align-items: center; gap: .3rem; }
+.growth-story .fg-legend i { width: .8rem; height: .25rem; display: inline-block; }
+.growth-story .fg-caption { min-height: 1.5em; }
+.growth-story .fg-tooltip { position: fixed; z-index: 10; pointer-events: none; max-width: min(20rem, calc(100vw - 16px)); padding: .6rem .8rem; border: 1px solid #333; background: #fff; box-shadow: 0 3px 12px #0002; font-size: .85rem; }
+.growth-story .fg-tooltip[hidden] { display: none; }
+.growth-story .fg-tooltip strong { display: block; margin-bottom: .2rem; }
+.growth-story .fg-notes { font-size: .95rem; color: #444; }
+.growth-story .fg-table-wrap { overflow: auto; max-height: 50vh; }
+.growth-story table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.growth-story th, .growth-story td { text-align: left; border-bottom: 1px solid #ddd; padding: .4rem; }
+.growth-story summary { cursor: pointer; }
+@media (max-width: 760px) {
+  .growth-story .fg-scrolly { flex-direction: column; gap: 0; padding: 0 .75rem; }
+  .growth-story .fg-graphic { order: -1; height: 72vh; background: white; z-index: 2; justify-content: start; padding-top: .5rem; }
+  .growth-story .fg-steps { padding-bottom: 10vh; }
+  .growth-story .fg-step { min-height: 75vh; align-items: start; }
+  .growth-story .fg-card { position: sticky; top: calc(72vh + .5rem); box-shadow: 0 3px 12px #0002; }
+  .growth-story .fg-chart-scroll { max-height: 40vh; }
+  .growth-story .fg-controls { gap: .4rem; padding: .35rem 0; }
+  .growth-story select { max-width: 11rem; }
+  .growth-story h2 { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .growth-story .fg-card { transition: none; } }

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faculty pay growth by department</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="growth-story" id="faculty-growth">
+    <header class="fg-intro">
+      <p class="fg-kicker">Faculty compensation · 2013–2024</p>
+      <h1>How has faculty base pay grown by department?</h1>
+      <p>Follow the path of faculty pay across California’s public university systems, and compare growth with the salaries behind it.</p>
+    </header>
+    <section class="fg-scrolly" aria-label="Faculty pay growth story">
+      <div class="fg-steps">
+        <div class="fg-step"><div class="fg-card"><span>01 / A common starting point</span><p>Each line starts at zero in 2013. The top chart shows how much base pay has changed since then for each department.</p></div></div>
+        <div class="fg-step"><div class="fg-card"><span>02 / Pay in dollars</span><p>The lower chart shows the base pay values behind those percentages. Departments can grow at different rates even when their pay levels are similar.</p></div></div>
+        <div class="fg-step"><div class="fg-card"><span>03 / Explore the trends</span><p>Choose a system or department. Hover over a line or focus on a data point to see the year, pay, and change since 2013.</p></div></div>
+      </div>
+      <div class="fg-graphic">
+        <div class="fg-heading"><div><p class="fg-kicker">Faculty base pay</p><h2>Growth by department</h2></div><span>2013 = 0%</span></div>
+        <div class="fg-controls">
+          <label>System <select id="fg-system"><option value="all">UC and CSU average</option><option value="CSU">CSU</option><option value="UC">UC</option></select></label>
+          <label>Department <select id="fg-department"><option value="all">All departments</option></select></label>
+        </div>
+        <p class="fg-status" id="fg-status" role="status">Loading data…</p>
+        <div class="fg-chart-scroll"><div id="fg-chart"></div></div>
+        <div id="fg-legend" class="fg-legend" aria-label="Department colors"></div>
+        <p id="fg-caption" class="fg-caption" aria-live="polite">Hover over a line or focus on a point for details.</p>
+        <div id="fg-tooltip" class="fg-tooltip" role="tooltip" hidden></div>
+      </div>
+    </section>
+    <footer class="fg-notes">
+      <p><strong>How to read this chart.</strong> Growth is the percentage change in faculty base pay from the department’s 2013 value. The dashed line marks no change.</p>
+      <p>When both systems are selected, the pay value is the simple average of the available UC and CSU department values in the source file, giving each system equal weight. Individual system views use their own values and 2013 baselines. Values are shown as supplied; the source does not specify an inflation adjustment. “Other” is excluded.</p>
+      <details><summary>View chart data</summary><div class="fg-table-wrap"><table><thead><tr><th>Department</th><th>Year</th><th>Base pay</th><th>Change since 2013</th></tr></thead><tbody id="fg-table"></tbody></table></div></details>
+    </footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0"></script>
+  <script src="chart.js"></script>
+</body>
+</html>
