@@ -1,0 +1,48 @@
+.pay-ratio { color: #111; font-family: "Newsreader", Georgia, serif; font-size: 1.15rem; line-height: 1.45; }
+body { margin: 0; background: #fff; }
+.pay-ratio *, .pay-ratio *::before, .pay-ratio *::after { box-sizing: border-box; }
+.pay-ratio .pr-intro, .pay-ratio .pr-notes { width: min(42rem, calc(100% - 2.5rem)); margin: 4.5rem auto; }
+.pay-ratio .pr-intro { text-align: center; }
+.pay-ratio .pr-kicker, .pay-ratio .pr-card span { font-size: .72rem; letter-spacing: .13em; text-transform: uppercase; }
+.pay-ratio .pr-intro h1, .pay-ratio .pr-intro h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 500; line-height: 1.05; margin: .6rem 0 1.4rem; }
+.pay-ratio h2 { font-size: 1.6rem; font-weight: 500; line-height: 1.1; margin: .3rem 0; }
+.pay-ratio .pr-scrolly { display: flex; gap: 2rem; max-width: 1500px; margin: auto; padding: 0 1.5rem; }
+.pay-ratio .pr-steps { flex: 0 0 23%; padding-bottom: 30vh; }
+.pay-ratio .pr-step { min-height: 75vh; display: flex; align-items: center; }
+.pay-ratio .pr-card { background: white; border: 1px solid #aaa; padding: 1.15rem; opacity: .5; transition: opacity .2s, border-color .2s; }
+.pay-ratio .pr-step.is-active .pr-card { opacity: 1; border-color: #111; }
+.pay-ratio .pr-card p { margin-bottom: 0; }
+.pay-ratio .pr-graphic { position: sticky; top: 0; height: 100vh; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.pay-ratio .pr-chart-header { display: flex; align-items: end; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #111; padding-bottom: .65rem; }
+.pay-ratio .pr-chart-header p { margin: 0; }
+.pay-ratio .pr-reference { color: #555; font-size: .85rem; white-space: nowrap; }
+.pay-ratio .pr-controls { display: flex; flex-wrap: wrap; gap: .75rem 1rem; padding: .8rem 0; }
+.pay-ratio label { font-size: .82rem; display: flex; flex-direction: column; gap: .2rem; }
+.pay-ratio select { font: inherit; font-size: .9rem; padding: .35rem; max-width: 18rem; border: 1px solid #999; background: white; }
+.pay-ratio .pr-status { margin: 0; font-size: .85rem; color: #555; }
+.pay-ratio .pr-chart-scroll { overflow: auto; max-height: 65vh; }
+.pay-ratio #pr-chart svg { display: block; width: 100%; min-width: 650px; height: auto; font-family: inherit; }
+.pay-ratio .pr-bar { cursor: pointer; }
+.pay-ratio .pr-bar:hover, .pay-ratio .pr-bar:focus { filter: brightness(.7); outline: none; stroke: #111; stroke-width: 2; }
+.pay-ratio .pr-value { pointer-events: none; }
+.pay-ratio .pr-caption { min-height: 2.5em; margin: 0; padding: .45rem 0; font-size: .86rem; color: #444; }
+.pay-ratio .pr-tooltip { position: fixed; z-index: 10; pointer-events: none; max-width: min(19rem, calc(100vw - 16px)); padding: .65rem .8rem; border: 1px solid #333; background: #fff; box-shadow: 0 3px 12px #0002; font-size: .85rem; line-height: 1.4; color: #222; }
+.pay-ratio .pr-tooltip[hidden] { display: none; }
+.pay-ratio .pr-tooltip strong { display: block; margin-bottom: .25rem; }
+.pay-ratio .pr-notes { font-size: .95rem; color: #444; }
+.pay-ratio .pr-table-wrap { overflow: auto; max-height: 50vh; }
+.pay-ratio table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+.pay-ratio th, .pay-ratio td { text-align: left; border-bottom: 1px solid #ddd; padding: .4rem; }
+.pay-ratio summary { cursor: pointer; color: #111; }
+@media (max-width: 760px) {
+  .pay-ratio .pr-scrolly { display: flex; flex-direction: column; gap: 0; padding: 0 .75rem; }
+  .pay-ratio .pr-graphic { order: -1; height: 65vh; background: white; z-index: 2; justify-content: start; padding-top: .5rem; }
+  .pay-ratio .pr-steps { padding-bottom: 10vh; }
+  .pay-ratio .pr-step { min-height: 75vh; align-items: start; }
+  .pay-ratio .pr-card { position: sticky; top: calc(65vh + .5rem); background: white; box-shadow: 0 3px 12px #0002; }
+  .pay-ratio .pr-chart-scroll { max-height: 37vh; }
+  .pay-ratio .pr-controls { gap: .35rem; padding: .35rem 0; }
+  .pay-ratio select { max-width: 9rem; }
+  .pay-ratio h2 { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pay-ratio .pr-card { transition: none; } }

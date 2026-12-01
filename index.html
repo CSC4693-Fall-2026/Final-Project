@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="department-pay-ratio/styles.css">
 </head>
 <body>
   <main>
@@ -325,6 +326,39 @@
     <dl id="tooltip" class="tooltip" role="tooltip" hidden></dl>
   </div>
 
+  <section class="pay-ratio" id="pay-ratio" aria-labelledby="pr-title">
+    <header class="pr-intro">
+      <p class="pr-kicker">Faculty and graduate earnings</p>
+      <h2 id="pr-title">How does faculty pay compare across departments?</h2>
+      <p>Explore the ratio of faculty base pay to graduate earnings across California’s public university systems.</p>
+    </header>
+    <section class="pr-scrolly" aria-label="Pay ratio story">
+      <div class="pr-steps">
+        <div class="pr-step"><div class="pr-card"><span>01 / The comparison</span><p>Each bar compares faculty base pay with graduate earnings in the same system and department. A ratio of 1 means the two values are equal.</p></div></div>
+        <div class="pr-step"><div class="pr-card"><span>02 / The first year</span><p>In 2019, graduate earnings are measured one year after graduation. Compare how the ratios vary across departments.</p></div></div>
+        <div class="pr-step"><div class="pr-card"><span>03 / Five years out</span><p>In 2023, graduate earnings are measured five years after graduation. Both the year and the earnings period differ from 2019.</p></div></div>
+        <div class="pr-step"><div class="pr-card"><span>04 / Explore</span><p>Use the filters to focus on a system, year, or department. Hover over or focus on a bar for its underlying values.</p></div></div>
+      </div>
+      <div class="pr-graphic">
+        <div class="pr-chart-header"><div><p class="pr-kicker">Faculty base pay ÷ graduate earnings</p><h2>Pay ratio by department</h2></div><span class="pr-reference">— Equal pay = 1</span></div>
+        <div class="pr-controls">
+          <label>System <select id="pr-system"><option value="all">Both systems</option><option>CSU</option><option>UC</option></select></label>
+          <label>Year <select id="pr-year"><option value="all">Both years</option><option>2019</option><option>2023</option></select></label>
+          <label>Department <select id="pr-department"><option value="all">All departments</option></select></label>
+        </div>
+        <p class="pr-status" id="pr-status" role="status">Loading data…</p>
+        <div class="pr-chart-scroll"><div id="pr-chart"></div></div>
+        <p id="pr-caption" class="pr-caption" aria-live="polite">Hover over or focus on a bar for details.</p>
+        <div id="pr-tooltip" class="pr-tooltip" role="tooltip" hidden></div>
+      </div>
+    </section>
+    <footer class="pr-notes">
+      <p><strong>Reading the chart.</strong> A ratio above 1 means the faculty base pay value is higher; a ratio below 1 means the graduate earnings value is higher. The dashed line marks parity.</p>
+      <p>The 2019 student earnings measure is one year after graduation; the 2023 measure is five years after graduation. The source file does not describe the aggregation or inflation treatment, so those details are not inferred here.</p>
+      <details><summary>View the chart data</summary><div class="pr-table-wrap"><table><thead><tr><th>System</th><th>Year</th><th>Department</th><th>Faculty base pay</th><th>Graduate earnings</th><th>Ratio</th></tr></thead><tbody id="pr-table"></tbody></table></div></details>
+    </footer>
+  </section>
+
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0"></script>
   <script src="splits/data.js"></script>
@@ -335,5 +369,6 @@
   <script src="splits/explorer/story.js"></script>
   <script src="pay-gap-explorer/app.js"></script>
   <script src="lecturer/js/app.mjs" type="module"></script>
+  <script src="department-pay-ratio/chart.js"></script>
 </body>
 </html>
