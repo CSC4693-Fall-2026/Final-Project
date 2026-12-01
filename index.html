@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="growth/department-pay-ratio/styles.css">
+  <link rel="stylesheet" href="growth/faculty-pay-growth/styles.css">
 </head>
 <body>
   <main>
@@ -334,16 +335,16 @@
 
   <section class="pay-ratio" id="pay-ratio" aria-labelledby="pr-title">
     <header class="pr-intro">
-      <p class="pr-kicker">Faculty and graduate earnings</p>
-      <h2 id="pr-title">How does faculty pay compare across departments?</h2>
-      <p>Explore the ratio of faculty base pay to graduate earnings across California’s public university systems.</p>
+      <p class="pr-kicker">Department, system, and career stage</p>
+      <h2 id="pr-title">How does the pay gap change with the comparison?</h2>
+      <p>Faculty and graduates work in different fields and career stages. Explore how those circumstances shape the pay gap we see across California’s public universities.</p>
     </header>
     <section class="pr-scrolly" aria-label="Pay ratio story">
       <div class="pr-steps">
-        <div class="pr-step"><div class="pr-card"><span>01 / The comparison</span><p>Each bar compares faculty base pay with graduate earnings in the same system and department. A ratio of 1 means the two values are equal.</p></div></div>
-        <div class="pr-step"><div class="pr-card"><span>02 / The first year</span><p>In 2019, graduate earnings are measured one year after graduation. Compare how the ratios vary across departments.</p></div></div>
-        <div class="pr-step"><div class="pr-card"><span>03 / Five years out</span><p>In 2023, graduate earnings are measured five years after graduation. Both the year and the earnings period differ from 2019.</p></div></div>
-        <div class="pr-step"><div class="pr-card"><span>04 / Explore</span><p>Use the filters to focus on a system, year, or department. Hover over or focus on a bar for its underlying values.</p></div></div>
+        <div class="pr-step"><div class="pr-card"><span>01 / Where we compare</span><p>Each bar compares faculty base pay with graduate earnings in the same system and department. A ratio of 1 means the values are equal. Different fields and institutions can produce different gaps.</p></div></div>
+        <div class="pr-step"><div class="pr-card"><span>02 / Starting a career</span><p>The 2019 comparison uses earnings one year after graduation, when graduates are early in their careers. See how the ratio varies by department and system.</p></div></div>
+        <div class="pr-step"><div class="pr-card"><span>03 / A different point in time</span><p>The 2023 comparison uses earnings five years after graduation. Both the year and the time since graduation have changed, so this view cannot separate their effects.</p></div></div>
+        <div class="pr-step"><div class="pr-card"><span>04 / Change the perspective</span><p>Choose a system, year, or department to see how the comparison shifts. Hover over or focus on a bar to inspect the pay values behind the ratio.</p></div></div>
       </div>
       <div class="pr-graphic">
         <div class="pr-chart-header"><div><p class="pr-kicker">Faculty base pay ÷ graduate earnings</p><h2>Pay ratio by department</h2></div><span class="pr-reference">— Equal pay = 1</span></div>
@@ -361,8 +362,42 @@
     <footer class="pr-notes">
       <p><strong>Reading the chart.</strong> A ratio above 1 means the faculty base pay value is higher; a ratio below 1 means the graduate earnings value is higher. The dashed line marks parity.</p>
       <p>The 2019 student earnings measure is one year after graduation; the 2023 measure is five years after graduation. The source file does not describe the aggregation or inflation treatment, so those details are not inferred here.</p>
+      <p>Career stage, differences in the people represented, and how the data was collected may influence the comparison. These data do not establish the cause of a gap or measure bias directly.</p>
       <p>The “Other” department is excluded.</p>
       <details><summary>View the chart data</summary><div class="pr-table-wrap"><table><thead><tr><th>System</th><th>Year</th><th>Department</th><th>Faculty base pay</th><th>Graduate earnings</th><th>Ratio</th></tr></thead><tbody id="pr-table"></tbody></table></div></details>
+    </footer>
+  </section>
+
+  <section class="growth-story" id="faculty-growth" aria-labelledby="fg-title">
+    <header class="fg-intro">
+      <p class="fg-kicker">Faculty pay over time · 2013–2024</p>
+      <h2 id="fg-title">How might faculty pay growth shape the gap?</h2>
+      <p>Faculty pay is one side of the comparison. Explore how its level and growth vary across departments and university systems.</p>
+    </header>
+    <section class="fg-scrolly" aria-label="Faculty pay growth story">
+      <div class="fg-steps">
+        <div class="fg-step"><div class="fg-card"><span>01 / The starting point matters</span><p>Each line starts at zero in 2013. The top chart shows how faculty base pay has changed since that year, a choice that affects the growth rates we see.</p></div></div>
+        <div class="fg-step"><div class="fg-card"><span>02 / Growth and pay levels</span><p>A percentage change can look different depending on the starting salary. The lower chart shows the pay values behind each line and the differences between fields.</p></div></div>
+        <div class="fg-step"><div class="fg-card"><span>03 / Change the perspective</span><p>Choose a system and select a department in the legend. Hover over a line or focus on a point to see its pay and growth since 2013.</p></div></div>
+      </div>
+      <div class="fg-graphic">
+        <div class="fg-heading"><div><p class="fg-kicker">Faculty base pay</p><h2>Growth by department</h2></div><span>2013 = 0%</span></div>
+        <div class="fg-controls">
+          <label>System <select id="fg-system"><option value="all">UC and CSU average</option><option value="CSU">CSU</option><option value="UC">UC</option></select></label>
+        </div>
+        <p class="fg-status" id="fg-status" role="status">Loading data…</p>
+        <div class="fg-chart-scroll"><div id="fg-chart"></div></div>
+        <div class="fg-legend-heading"><strong>Departments</strong><span>Select a department to focus; select it again to show all.</span></div>
+        <div id="fg-legend" class="fg-legend" role="group" aria-label="Filter by department"></div>
+        <p id="fg-caption" class="fg-caption" aria-live="polite">Hover over a line or focus on a point for details.</p>
+        <div id="fg-tooltip" class="fg-tooltip" role="tooltip" hidden></div>
+      </div>
+    </section>
+    <footer class="fg-notes">
+      <p><strong>How to read this chart.</strong> Growth is the percentage change in faculty base pay from the department’s 2013 value. The dashed line marks no change.</p>
+      <p>When both systems are selected, the pay value is the simple average of the available UC and CSU department values in the source file, giving each system equal weight. Individual system views use their own values and 2013 baselines. Values are shown as supplied; the source does not specify an inflation adjustment. “Other” is excluded.</p>
+      <p>This chart shows faculty base pay alone. It can provide context for a pay gap, but cannot show how that gap changed without graduate earnings for the same comparisons.</p>
+      <details><summary>View chart data</summary><div class="fg-table-wrap"><table><thead><tr><th>Department</th><th>Year</th><th>Base pay</th><th>Change since 2013</th></tr></thead><tbody id="fg-table"></tbody></table></div></details>
     </footer>
   </section>
 
@@ -377,5 +412,6 @@
   <script src="pay-gap-explorer/app.js"></script>
   <script src="lecturer/js/app.mjs" type="module"></script>
   <script src="growth/department-pay-ratio/chart.js"></script>
+  <script src="growth/faculty-pay-growth/chart.js"></script>
 </body>
 </html>

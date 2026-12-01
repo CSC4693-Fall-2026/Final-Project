@@ -1,9 +1,9 @@
-body { margin: 0; background: #fff; }
+body.growth-page { margin: 0; background: #fff; }
 .growth-story { color: #111; font: 1.15rem/1.45 "Newsreader", Georgia, serif; }
 .growth-story *, .growth-story *::before, .growth-story *::after { box-sizing: border-box; }
 .growth-story .fg-intro, .growth-story .fg-notes { width: min(42rem, calc(100% - 2.5rem)); margin: 4.5rem auto; }
 .growth-story .fg-intro { text-align: center; }
-.growth-story h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 500; line-height: 1.05; margin: .6rem 0 1.4rem; }
+.growth-story .fg-intro h1, .growth-story .fg-intro h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 500; line-height: 1.05; margin: .6rem 0 1.4rem; }
 .growth-story h2 { font-size: 1.6rem; font-weight: 500; line-height: 1.1; margin: .3rem 0; }
 .growth-story .fg-kicker, .growth-story .fg-card span { font-size: .72rem; letter-spacing: .13em; text-transform: uppercase; }
 .growth-story .fg-scrolly { display: flex; gap: 2.5rem; max-width: 1600px; margin: auto; padding: 0 1.5rem; }

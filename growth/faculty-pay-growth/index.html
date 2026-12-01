@@ -9,18 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="growth-page">
   <main class="growth-story" id="faculty-growth">
     <header class="fg-intro">
-      <p class="fg-kicker">Faculty compensation · 2013–2024</p>
-      <h1>How has faculty base pay grown by department?</h1>
-      <p>Follow the path of faculty pay across California’s public university systems, and compare growth with the salaries behind it.</p>
+      <p class="fg-kicker">Faculty pay over time · 2013–2024</p>
+      <h1>How might faculty pay growth shape the gap?</h1>
+      <p>Faculty pay is one side of the comparison. Explore how its level and growth vary across departments and university systems.</p>
     </header>
     <section class="fg-scrolly" aria-label="Faculty pay growth story">
       <div class="fg-steps">
-        <div class="fg-step"><div class="fg-card"><span>01 / A common starting point</span><p>Each line starts at zero in 2013. The top chart shows how much base pay has changed since then for each department.</p></div></div>
-        <div class="fg-step"><div class="fg-card"><span>02 / Pay in dollars</span><p>The lower chart shows the base pay values behind those percentages. Departments can grow at different rates even when their pay levels are similar.</p></div></div>
-        <div class="fg-step"><div class="fg-card"><span>03 / Explore the trends</span><p>Choose a system, then select a department in the legend. Hover over a line or focus on a point to see its pay and change since 2013.</p></div></div>
+        <div class="fg-step"><div class="fg-card"><span>01 / The starting point matters</span><p>Each line starts at zero in 2013. The top chart shows how faculty base pay has changed since that year, a choice that affects the growth rates we see.</p></div></div>
+        <div class="fg-step"><div class="fg-card"><span>02 / Growth and pay levels</span><p>A percentage change can look different depending on the starting salary. The lower chart shows the pay values behind each line and the differences between fields.</p></div></div>
+        <div class="fg-step"><div class="fg-card"><span>03 / Change the perspective</span><p>Choose a system and select a department in the legend. Hover over a line or focus on a point to see its pay and growth since 2013.</p></div></div>
       </div>
       <div class="fg-graphic">
         <div class="fg-heading"><div><p class="fg-kicker">Faculty base pay</p><h2>Growth by department</h2></div><span>2013 = 0%</span></div>
@@ -38,6 +38,7 @@
     <footer class="fg-notes">
       <p><strong>How to read this chart.</strong> Growth is the percentage change in faculty base pay from the department’s 2013 value. The dashed line marks no change.</p>
       <p>When both systems are selected, the pay value is the simple average of the available UC and CSU department values in the source file, giving each system equal weight. Individual system views use their own values and 2013 baselines. Values are shown as supplied; the source does not specify an inflation adjustment. “Other” is excluded.</p>
+      <p>This chart shows faculty base pay alone. It can provide context for a pay gap, but cannot show how that gap changed without graduate earnings for the same comparisons.</p>
       <details><summary>View chart data</summary><div class="fg-table-wrap"><table><thead><tr><th>Department</th><th>Year</th><th>Base pay</th><th>Change since 2013</th></tr></thead><tbody id="fg-table"></tbody></table></div></details>
     </footer>
   </main>
