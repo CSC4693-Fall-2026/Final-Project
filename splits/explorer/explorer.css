@@ -1,0 +1,72 @@
+/* Earnings distribution story */
+
+#secD .step {
+  min-height: 65vh;
+}
+
+#secD .step:first-child {
+  min-height: 50vh;
+}
+
+#secD .steps {
+  padding-bottom: 30vh;
+}
+
+#ee-story-chart {
+  width: 100%;
+}
+
+#ee-story-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 82vh;
+}
+
+#ee-story-legend {
+  color: var(--ink2, #555);
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+#secD .ee-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+#secD .ee-picker label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#secD .ee-picker select {
+  width: 68%;
+  min-width: 0;
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+#secD .ee-picker .ee-picker-check {
+  justify-content: flex-start;
+}
+
+#secD input[type="checkbox"] {
+  accent-color: #6250d6;
+}
+
+#ee-caption-3 {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 760px) {
+  #secD .step {
+    min-height: 80vh;
+  }
+
+  #ee-story-chart svg {
+    max-height: 52vh;
+  }
+}
