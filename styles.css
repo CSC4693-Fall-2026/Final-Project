@@ -1,0 +1,634 @@
+/* Homepage. This is the page's type and color; later sections inherit it. */
+:root {
+  color-scheme: light;
+  --ink: #111;
+  --paper: #fff;
+  --rule: #111;
+  --muted: #555;
+  --axis: #767676;
+  --grid: #ececec;
+  --line: #d6d6d6;
+  --pale: #f5f5f5;
+  --font: "Newsreader", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.45;
+  font-optical-sizing: auto;
+}
+
+main:not(.explorer) {
+  width: min(40rem, calc(100% - 2.5rem));
+  margin: 4.5rem auto 0;
+  text-align: center;
+}
+
+.kicker {
+  margin: 0 0 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+hr {
+  width: 4.5rem;
+  margin: 2rem auto;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+main:not(.explorer) article p { margin: 0 0 1.15rem; }
+main:not(.explorer) article p:last-child { margin-bottom: 0; }
+
+button, select, input { font: inherit; color: inherit; }
+button, select, summary, label:has(input) { cursor: pointer; }
+a { color: var(--ink); text-underline-offset: 0.2em; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Splits story */
+/* Splits page. Everything is scoped under .sp so it can later be dropped into the homepage. */
+.sp {
+  --ink: #111;
+  --ink2: #555;
+  --ink3: #767676;
+  --paper: #fff;
+  --grid: #ececec;
+  --line: #d6d6d6;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Newsreader", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  font-optical-sizing: auto;
+}
+.sp *, .sp *::before, .sp *::after { box-sizing: border-box; }
+
+/* Text column, same as the homepage */
+.sp .sp-intro { width: min(40rem, calc(100% - 2.5rem)); margin: 4.5rem auto 2rem; text-align: center; }
+.sp .sp-sub { margin-top: 3.5rem; margin-bottom: 1rem; }
+.sp .kicker { margin: 0 0 1rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+.sp .sp-title { margin: 0; font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.sp hr { width: 4.5rem; margin: 2rem auto; border: 0; border-top: 1px solid var(--ink); }
+.sp .sp-intro p { margin: 0; }
+
+/* Scrollytelling layout */
+.sp .scrolly { position: relative; display: flex; gap: 2rem; max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+.sp .steps { position: relative; flex: 0 0 32%; z-index: 2; padding-bottom: 40vh; }
+.sp .step { min-height: 80vh; display: flex; align-items: center; }
+.sp .step:first-child { min-height: 60vh; }
+.sp .card { background: var(--paper); border: 1px solid var(--ink); padding: 1rem 1.15rem; font-size: 1.05rem; line-height: 1.45; }
+.sp .card > * { opacity: .35; transition: opacity 250ms; }
+.sp .step.is-active .card > * { opacity: 1; }
+.sp .card p { margin: 0; }
+.sp .card b { font-weight: 600; }
+.sp .num { font-variant-numeric: tabular-nums lining-nums; }
+.sp .graphic { position: sticky; top: 0; flex: 1 1 auto; min-width: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.sp .g-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.85rem; color: var(--ink2); margin: 0 0 6px; min-height: 20px; }
+.sp .g-legend span { display: inline-flex; align-items: center; gap: 6px; transition: opacity 300ms; }
+.sp .chart svg { display: block; width: 100%; height: auto; max-height: 84vh; overflow: visible; }
+.sp svg text { font-family: inherit; }
+.sp .tick { fill: var(--ink3); font-size: 12.5px; font-variant-numeric: tabular-nums lining-nums; }
+.sp .lab { fill: var(--ink); font-size: 14.5px; font-weight: 600; }
+.sp .lab2 { fill: var(--ink2); font-size: 13px; }
+.sp .val { fill: var(--ink); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
+.sp .colh { fill: var(--ink3); font-size: 12px; }
+.sp .note { fill: var(--ink); font-size: 13px; font-style: italic; }
+
+/* Campus picker */
+.sp .explore { margin-top: 0.75rem; font-size: 1rem; }
+.sp select { font: inherit; font-size: 1rem; padding: 4px 8px; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); max-width: 100%; }
+.sp select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sp .mini { margin-top: 0.6rem; font-size: 0.9rem; }
+.sp .mini table { border-collapse: collapse; width: 100%; }
+.sp .mini table + table { margin-top: 0.5rem; }
+.sp .mini p { margin: 0 0 0.5rem; }
+.sp .mini th, .sp .mini td { text-align: right; padding: 2px 0 2px 8px; font-variant-numeric: tabular-nums lining-nums; }
+.sp .mini th:first-child, .sp .mini td:first-child { text-align: left; padding-left: 0; white-space: nowrap; }
+.sp .mini th { white-space: nowrap; font-weight: 500; color: var(--ink2); border-bottom: 1px solid var(--line); }
+
+/* Tooltip */
+.sp .tooltip { position: fixed; pointer-events: none; z-index: 10; opacity: 0; transition: opacity 80ms; background: var(--paper);
+  border: 1px solid var(--ink); padding: 8px 10px; font-size: 0.85rem; min-width: 200px; max-width: 290px; line-height: 1.35; }
+.sp .tooltip .h { color: var(--ink2); margin-bottom: 3px; }
+.sp .tooltip .big { font-size: 1.15rem; font-weight: 600; margin-bottom: 3px; }
+.sp .tooltip .big small { font-size: 0.85rem; font-weight: 400; color: var(--ink2); }
+.sp .tooltip .row { display: flex; justify-content: space-between; gap: 14px; color: var(--ink2); font-variant-numeric: tabular-nums lining-nums; }
+.sp .tooltip .row b { color: var(--ink); font-weight: 600; }
+
+/* Notes */
+.sp .sp-notes { width: min(40rem, calc(100% - 2.5rem)); margin: 2rem auto 6rem; font-size: 0.95rem; color: var(--ink2); }
+.sp .sp-notes .kicker { color: var(--ink); text-align: center; }
+.sp .sp-notes ul { padding-left: 1.1rem; margin: 0 0 1rem; }
+.sp .sp-notes li { margin-bottom: 0.5rem; }
+.sp details summary { cursor: pointer; color: var(--ink); }
+.sp .table-wrap { max-height: 60vh; overflow: auto; margin-top: 0.5rem; border-top: 1px solid var(--line); }
+.sp #dataTable { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.sp #dataTable th, .sp #dataTable td { padding: 3px 6px; text-align: right; font-variant-numeric: tabular-nums lining-nums; border-bottom: 1px solid var(--grid); }
+.sp #dataTable th:nth-child(-n+3), .sp #dataTable td:nth-child(-n+3) { text-align: left; }
+.sp #dataTable th { position: sticky; top: 0; background: var(--paper); color: var(--ink); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .sp .scrolly { flex-direction: column; gap: 0; padding: 0 0.75rem; }
+  .sp .graphic {
+    order: -1; height: 48vh; top: 0; background: var(--paper); z-index: 1; padding-top: 0.5rem;
+    overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
+  }
+  .sp .chart svg { max-height: none; }
+  .sp .steps { flex: none; margin-top: 0; }
+  .sp .step { min-height: 85vh; align-items: flex-start; }
+  .sp .card {
+    position: sticky; top: calc(48vh + 0.6rem); margin-top: 1.1rem;
+    font-size: 1rem; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .sp .card > * { transition: none; } }
+/* Earnings distribution */
+/* Earnings distribution story */
+
+#secD .step {
+  min-height: 65vh;
+}
+
+#secD .step:first-child {
+  min-height: 50vh;
+}
+
+#secD .steps {
+  padding-bottom: 30vh;
+}
+
+#ee-story-chart {
+  width: 100%;
+}
+
+#ee-story-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 82vh;
+}
+
+#ee-story-legend {
+  color: var(--ink2, #555);
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+#secD .ee-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+#secD .ee-picker label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#secD .ee-picker select {
+  width: 68%;
+  min-width: 0;
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+#secD .ee-picker .ee-picker-check {
+  justify-content: flex-start;
+}
+
+#secD input[type="checkbox"] {
+  accent-color: #6250d6;
+}
+
+#ee-caption-3 {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 760px) {
+  #secD .step {
+    min-height: 80vh;
+  }
+
+  #ee-story-chart svg {
+    max-height: 52vh;
+  }
+}
+/* Pay-gap explorer. Scoped so it does not restyle the introduction. */
+.explorer *, .explorer *::before, .explorer *::after { box-sizing: border-box; }
+.explorer h1, .explorer h2, .explorer p, .explorer fieldset { margin: 0; }
+.explorer button, .explorer select, .explorer input { font: inherit; }
+.explorer button, .explorer select, .explorer summary, .explorer label:has(input) { cursor: pointer; }
+.explorer { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+.explorer .intro { width: min(40rem, 100%); margin: 4.5rem auto 2rem; text-align: center; }
+.explorer .scope { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; margin: 0 0 1rem; }
+.explorer .scope span { margin: 0 5px; color: var(--axis); }
+.explorer h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.explorer .intro hr { width: 4.5rem; margin: 2rem auto; border: 0; border-top: 1px solid var(--ink); }
+.explorer .workspace { display: grid; grid-template-columns: 215px minmax(0, 1fr); align-items: start; gap: 2rem; }
+.explorer .controls, .explorer .panel { min-width: 0; background: var(--paper); border-top: 1px solid var(--ink); }
+.explorer .controls { border: 1px solid var(--ink); padding: 1rem 1.15rem; }
+.explorer fieldset { padding: 0; border: 0; min-width: 0; }
+.explorer legend { padding: 0; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+.explorer .split-options { display: grid; gap: 4px; }
+.explorer .split-options label { display: flex; align-items: center; gap: 9px; padding: 6px 9px; border: 1px solid transparent; font-size: 0.88rem; }
+.explorer .split-options label:has(:checked) { background: var(--pale); color: var(--ink); border-color: var(--line); font-weight: 600; }
+.explorer .split-options input, .explorer .series-options input { margin: 0; accent-color: var(--ink); flex-shrink: 0; }
+.explorer .filters { display: grid; gap: 11px; margin-top: 15px; }
+.explorer .filters label, .explorer #horizon-filter { display: grid; gap: 5px; font-size: 0.79rem; font-weight: 600; color: var(--muted); }
+.explorer select { width: 100%; min-width: 0; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 0; padding: 4px 8px; font-size: 1rem; font-weight: 500; }
+.explorer #series-picker { border-top: 1px solid var(--line); margin-top: 16px; }
+.explorer #series-picker legend { float: left; width: 100%; margin-top: 12px; margin-bottom: 1px; }
+.explorer .hint { font-size: 0.77rem; color: var(--muted); }
+.explorer .series-options { max-height: 215px; overflow: auto; margin: 5px -4px 0; padding: 4px; }
+.explorer .series-options label { display: flex; align-items: start; gap: 7px; padding: 6px 0; font-size: 0.82rem; line-height: 1.35; }
+.explorer .series-options input { margin-top: 2px; }
+.explorer .series-options label:has(:disabled) { color: var(--muted); }
+.explorer .views { padding: 11px 18px; border-bottom: 1px solid var(--line); }
+.explorer .view-options { display: flex; flex-wrap: wrap; gap: 5px; }
+.explorer .view-options label { position: relative; }
+.explorer .view-options input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; margin: 0; }
+.explorer .view-options span { display: block; padding: 7px 12px; border-bottom: 2px solid transparent; font-size: 1rem; font-weight: 600; color: var(--muted); }
+.explorer .view-options input:hover + span { background: var(--pale); }
+.explorer .view-options input:checked + span { border-color: var(--ink); color: var(--ink); }
+.explorer .view-options input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.explorer .panel-body { padding: 19px 22px 16px; }
+.explorer .chart-header { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 12px; }
+.explorer .chart-header h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; }
+.explorer .chart-header p { margin-top: 4px; color: var(--muted); font-size: 0.86rem; }
+.explorer #horizon-filter { flex: 0 0 auto; }
+.explorer .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.explorer .chart svg text { font-family: var(--font); font-size: 12.5px; fill: var(--axis); font-variant-numeric: tabular-nums lining-nums; }
+.explorer .chart svg .axis-label { fill: var(--ink); font-weight: 600; }
+.explorer .chart svg .grid line { stroke: var(--grid); }
+.explorer .chart svg .grid .domain, .explorer .chart svg .chart-axis .domain { display: none; }
+.explorer .chart svg .zero-line { stroke: var(--axis); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.explorer .chart svg .mark:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.explorer .chart-status { display: grid; min-height: 220px; place-items: center; padding: 25px; font-size: 0.9rem; color: var(--muted); text-align: center; }
+.explorer .chart-legend { display: flex; flex-wrap: wrap; gap: 5px 16px; min-height: 23px; align-items: center; font-size: 0.78rem; color: var(--muted); margin: 3px 0 10px; }
+.explorer .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.explorer .chart-legend i { display: block; width: 10px; height: 10px; border-radius: 50%; }
+.explorer .chart-legend .box-key { border-radius: 2px; width: 14px; }
+.explorer .chart-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; padding: 8px 0; border-top: 1px solid var(--line); min-height: 41px; }
+.explorer .pagination { display: flex; gap: 5px; }
+.explorer .pagination button { padding: 4px 9px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: 0.75rem; }
+.explorer .pagination button:disabled { opacity: 0.48; cursor: default; }
+.explorer .data-details { color: var(--ink); font-size: 0.8rem; }
+.explorer .table-scroll { overflow-x: auto; }
+.explorer table { margin-top: 7px; text-align: left; width: 100%; border-collapse: collapse; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+.explorer th, .explorer td { padding: 6px 9px; border-bottom: 1px solid var(--line); }
+.explorer td, .explorer thead th:not(:first-child) { text-align: right; }
+.explorer .methods { width: min(40rem, 100%); margin: 2rem auto 0; padding-top: 0.75rem; border-top: 1px solid var(--line); font-size: 0.95rem; color: var(--ink); }
+.explorer .methods summary { font-weight: 600; }
+.explorer .methods-body { max-width: 79ch; color: var(--muted); margin-top: 10px; }
+.explorer .methods-body p + p { margin-top: 8px; }
+.explorer .methods-body code { overflow-wrap: anywhere; }
+.explorer .source-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.explorer .tooltip { z-index: 2; position: fixed; pointer-events: none; padding: 8px 11px; border: 1px solid var(--ink); background: var(--paper); max-width: min(290px, calc(100vw - 16px)); font-size: 0.78rem; white-space: pre-line; }
+.explorer .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+@media (max-width: 880px) {
+.explorer { padding-inline: 25px; }
+.explorer .workspace { grid-template-columns: 195px minmax(0, 1fr); gap: 13px; }
+.explorer .controls { padding: 13px; }
+.explorer .panel-body, .explorer .views { padding-inline: 15px; }
+}
+@media (max-width: 690px) {
+.explorer { padding: 28px 14px 36px; }
+.explorer .intro { margin: 1rem auto 1.5rem; }
+.explorer .intro hr { margin: 1.4rem auto; }
+.explorer .deck { font-size: 1.1rem; }
+.explorer .workspace { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.explorer .split-options { display: flex; flex-wrap: wrap; }
+.explorer .filters { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); margin-top: 8px; }
+.explorer #series-picker { margin-top: 10px; }
+.explorer #series-picker legend { margin-top: 8px; }
+.explorer .series-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); max-height: 125px; }
+.explorer .panel-body, .explorer .views { padding-inline: 11px; }
+.explorer .view-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.explorer .view-options span { display: grid; place-items: center; height: 100%; padding-inline: 4px; font-size: 0.9rem; text-align: center; }
+.explorer .chart-header { flex-wrap: wrap; margin-bottom: 8px; }
+}
+
+/* Lecturer comparisons, retuned to the homepage type and ink. */
+/* Generated with the support of codex */
+/* Shared colors for both charts. Scoped so the homepage introduction keeps its own type. */
+.lx {
+  --paper: #fff;
+  --ink: #111;
+  --muted: #555;
+  --rule: #d6d6d6;
+  --faculty: #111;
+  --student: #6250d6;
+  max-width: 1320px;
+  margin: 40px auto 6rem;
+  padding: 0 24px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.lx [hidden] {
+  display: none !important;
+}
+
+.lx h1, .lx h2 {
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.lx h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+.lx h2 {
+  font-size: 23px;
+  margin: 0 0 12px;
+}
+
+.lx button, .lx input, .lx select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #111;
+  border-radius: 0;
+  background: white;
+  padding: 8px;
+  min-height: 38px;
+}
+
+.lx button {
+  cursor: pointer;
+}
+
+.lx label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.lx :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Reusable component: controls above a chart and lecturer panel. */
+.lx .comparison {
+  border-top: 1px solid var(--ink);
+  padding-top: 24px;
+  margin-bottom: 56px;
+}
+
+.lx .controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.lx .controls label {
+  flex: 1;
+  min-width: 145px;
+}
+
+.lx .controls select {
+  width: 100%;
+}
+
+.lx .status, .lx .missing-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lx .comparison-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 28px;
+}
+
+.lx .chart-column {
+  min-width: 0;
+}
+
+/* Legend markers match the student and faculty dots drawn by D3. */
+.lx .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 12px 0;
+  font-size: 11px;
+}
+
+.lx .legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.lx .legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.lx .student-dot {
+  background: var(--student);
+}
+
+.lx .faculty-dot {
+  background: var(--faculty);
+}
+
+/* Preserve readable chart labels by scrolling on narrow screens. */
+.lx .chart-wrap {
+  overflow-x: auto;
+}
+
+.lx .chart {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+}
+
+.lx .chart text {
+  font-family: inherit;
+  font-size: 11px;
+  fill: var(--ink);
+}
+
+.lx .chart .tick text, .lx .chart .gap-label {
+  fill: var(--muted);
+  font-size: 10px;
+}
+
+.lx .chart .domain {
+  display: none;
+}
+
+.lx .chart .tick line {
+  stroke: #ececec;
+}
+
+/* Full-row backgrounds provide visible hover, focus, and selection feedback. */
+.lx .chart-row {
+  cursor: pointer;
+}
+
+.lx .chart-row .row-background {
+  fill: transparent;
+}
+
+.lx .chart-row:hover .row-background,
+.lx .chart-row:focus .row-background,
+.lx .chart-row.selected .row-background {
+  fill: #f5f5f5;
+}
+
+.lx .chart-row:focus {
+  outline: none;
+}
+
+.lx .chart-row:focus .row-background {
+  stroke: var(--ink);
+}
+
+/* Fixed UC statistics and editable CSU assumptions share the panel layout. */
+.lx .lecturer-panel {
+  border-left: 1px solid var(--rule);
+  padding-left: 24px;
+}
+
+.lx .panel-context {
+  font-size: 12px;
+  min-height: 36px;
+}
+
+.lx .metrics {
+  margin: 0 0 24px;
+}
+
+.lx .metrics div {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.lx .metrics dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.lx .metrics dd {
+  margin: 4px 0 0;
+  font-size: 25px;
+}
+
+.lx .scenario-controls {
+  display: grid;
+  gap: 15px;
+}
+
+.lx .scenario-controls input, .lx .scenario-controls select {
+  width: 100%;
+}
+
+.lx .input-error {
+  color: #9c2920;
+  font-size: 12px;
+  margin: 0;
+}
+
+.lx input[aria-invalid="true"] {
+  border-color: #9c2920;
+}
+
+/* Persistent selected-row details and the shared floating tooltip. */
+.lx .row-detail {
+  padding: 16px;
+  background: #f5f5f5;
+}
+
+.lx .row-detail, .lx .tooltip {
+  font-size: 12px;
+}
+
+.lx .row-detail div, .lx .tooltip div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.lx .row-detail dd, .lx .tooltip dd {
+  margin: 0;
+  text-align: right;
+}
+
+.lx .tooltip {
+  position: fixed;
+  z-index: 10;
+  max-width: min(380px, calc(100vw - 16px));
+  margin: 0;
+  padding: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  pointer-events: none;
+}
+
+.lx .analysis {
+  margin: 24px 0 0;
+  padding: 20px;
+  border: 1px dashed var(--rule);
+}
+
+/* Stack the lecturer panel below its chart on small screens. */
+@media (max-width: 760px) {
+  .lx {
+    padding: 0 16px;
+    margin-top: 24px;
+  }
+  .lx h1 {
+    font-size: 27px;
+  }
+  .lx .comparison-body {
+    grid-template-columns: 1fr;
+  }
+  .lx .lecturer-panel {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: 20px 0 0;
+  }
+  .lx .metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .lx .metrics div {
+    flex: 1;
+    min-width: 90px;
+  }
+}

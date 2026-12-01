@@ -127,7 +127,7 @@ export function drawChart(element, rows, maximum, selectedKey, handlers) {
   // Only connect complete pairs. Missing values must never become zero-dollar dots.
   groups.filter(row => row.gap !== null).append('line')
     .attr('x1', row => x(row.student)).attr('x2', row => x(row.faculty))
-    .attr('stroke', '#a4afa3').attr('stroke-width', 3);
+    .attr('stroke', '#d6d6d6').attr('stroke-width', 3);
   groups.filter(row => row.student !== null).append('circle')
     .attr('cx', row => x(row.student)).attr('r', 5)
     .attr('fill', 'var(--student)').attr('stroke', 'white');

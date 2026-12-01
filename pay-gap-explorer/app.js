@@ -4,7 +4,8 @@
 
 const el = (id) => document.getElementById(id);
 const chart = el('chart');
-const tooltip = el('tooltip');
+const dataUrl = new URL('pay-gap-data.json', document.currentScript.src);
+const tooltip = el('explorer-tooltip');
 const system = el('system');
 const campus = el('campus');
 const department = el('department');
@@ -321,7 +322,7 @@ function render(refreshControls = true) {
 async function start() {
   try {
     if (!window.d3) throw new Error('D3 could not load.');
-    const response = await fetch('pay-gap-data.json');
+    const response = await fetch(dataUrl);
     if (!response.ok) throw new Error(`Data request returned ${response.status}.`);
     const payload = await response.json();
     groups = payload.groups.map((group) => ({ ...group, label: group.department || group.campus || group.system }));
@@ -350,9 +351,7 @@ async function start() {
     render();
   } catch (error) {
     console.error(error);
-    el('chart-status').textContent = location.protocol === 'file:'
-      ? 'Open this folder through a local web server to load the charts.'
-      : 'The chart could not load. Check that the data file and D3 are available.';
+    el('chart-status').textContent = 'The chart could not load. Check that the data file and D3 are available.';
   }
 }
 
