@@ -13,3 +13,31 @@ The styling on the homepage right now is temporary. Fonts, spacing, and layout c
 ## Adding your work
 
 When you have a visualization, push the HTML and JavaScript onto a new branch and ping us. We'll merge it in, and we'll adjust the page if it needs a tweak to fit. The repo is `CSC4693-Fall-2026/Final-Project`. We can rename it later if we want.
+
+## Preview the comparison components
+
+Run `python -m http.server 8000`, then open
+`http://localhost:8000/comparisons.html`. JavaScript modules and data loading
+require HTTP. The components use D3 7.9.0 from its CDN; no package manager or
+site build is needed.
+
+## Refresh data and check calculations
+
+The export uses only the frozen UC/CSU faculty files, the frozen student
+program file, and `csu_faculty_count_by_campus.csv`. Department labels are
+preserved. Faculty and student values are aggregated independently.
+Student earnings use reported-count weights, with one- and five-year options.
+CSU estimates retain campus headcount weighting and the ladder department mix.
+
+With pandas, numpy, and a Parquet engine in the Python environment:
+
+```powershell
+.venv/Scripts/python.exe scripts/prepare_data.py
+node --test tests/model.test.mjs
+.venv/Scripts/python.exe tests/python_parity.py
+```
+
+The export contains anonymous counts and pay sums. Include `data/chart-data.json`
+in the site deployment; the Git ignore rules allow this generated asset while
+keeping the source datasets ignored.
+Python is needed to refresh the export, not to view the page.
