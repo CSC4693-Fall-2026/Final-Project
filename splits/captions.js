@@ -47,8 +47,11 @@ const CAPTIONS = {
     rank: (N, pct, k) => `Ranked by that share, campuses run from <b class="num">${pct(N.camTop.share)}</b> at ${N.camTop.c} down to <b class="num">${pct(N.camBot.share)}</b> at ${N.camBot.c}.`,
     system: (N, pct, k) => N.clean
       ? `Color by system and the ranking splits cleanly: all <b>${N.nUC}</b> UC campuses sit below every CSU campus.`
-      : `Color by system: UC campuses sit mostly at the bottom of the ranking.`,
-    edges: (N, pct, k) => `The best UC, ${N.ucBest.c} (<span class="num">${pct(N.ucBest.share)}</span>), is still below the lowest CSU, ${N.csuWorst.c} (<span class="num">${pct(N.csuWorst.share)}</span>). A campus's rank also depends on which fields it teaches; * marks campuses with fewer than 3 fields.`,
+      : `Color by system and UC campuses fill the bottom of the ranking: only <b>${N.csuBelowBestUC}</b> CSU campus${N.csuBelowBestUC === 1 ? "" : "es"} ranks below the best UC.`,
+    edges: (N, pct, k) => (N.clean
+      ? `The best UC, ${N.ucBest.c} (<span class="num">${pct(N.ucBest.share)}</span>), is still below the lowest CSU, ${N.csuWorst.c} (<span class="num">${pct(N.csuWorst.share)}</span>).`
+      : `The two systems barely overlap: the best UC, ${N.ucBest.c} (<span class="num">${(N.ucBest.share * 100).toFixed(1)}%</span>), only just passes the lowest CSU, ${N.csuWorst.c} (<span class="num">${(N.csuWorst.share * 100).toFixed(1)}%</span>).`)
+      + ` A campus's rank also depends on which fields it teaches; * marks campuses with fewer than 3 fields.`,
     dollars: (N, pct, k) => `The same campuses in dollars. UC campuses pay professors the most, led by ${N.topFac.c} at <b class="num">${k(N.topFac.fg)}</b>. The highest-paid grads come from ${N.topGrad.c} (<b class="num">${k(N.topGrad.g5)}</b> after five years).`,
     pick: (N, pct, k) => `<p>How does your campus compare?</p><div class="explore"><label for="campusPick">Campus </label><select id="campusPick"></select></div><div id="campusTable" class="mini"></div>`,
   },
@@ -61,7 +64,8 @@ const CAPTIONS = {
     "Professors: tenure-track faculty in the same field and campus, 2024 gross pay (Transparent California). CSU faculty records cover roughly 65% of official counts.",
     "Grads are measured early in their careers; professors are mid- or late-career. The share compares the two, it does not say who is better paid at the same stage.",
     "Shares are the median, across campus and field pairs, of grads' pay divided by professors' pay. A pair needs at least 5 faculty and 20 grads with earnings.",
-    "Computer Science includes electrical and computer engineering on both sides. Fields marked † may change: some programs are grouped differently on the student and faculty sides. Education, Architecture, Health and Public Administration & Law are not compared.",
+    "Fields follow the team's frozen department buckets (Nov 30). Fields marked † may change: electrical and computer engineering is in Computer Science for most faculty but in Engineering for students, and social work is in Public Administration & Law for faculty but in Social Sciences for students.",
+    "UC vs CSU uses only the fields with pairs in both systems. Education has CSU pairs only, so it appears in By field and By campus but not in UC vs CSU. Architecture, Public Administration & Law and Other are not compared (too few campuses or mixed programs), and health programs have no department in the frozen data.",
   ],
   tableSummary: "Show the data table",
 };

@@ -20,17 +20,17 @@
       <div class="fg-steps">
         <div class="fg-step"><div class="fg-card"><span>01 / A common starting point</span><p>Each line starts at zero in 2013. The top chart shows how much base pay has changed since then for each department.</p></div></div>
         <div class="fg-step"><div class="fg-card"><span>02 / Pay in dollars</span><p>The lower chart shows the base pay values behind those percentages. Departments can grow at different rates even when their pay levels are similar.</p></div></div>
-        <div class="fg-step"><div class="fg-card"><span>03 / Explore the trends</span><p>Choose a system or department. Hover over a line or focus on a data point to see the year, pay, and change since 2013.</p></div></div>
+        <div class="fg-step"><div class="fg-card"><span>03 / Explore the trends</span><p>Choose a system, then select a department in the legend. Hover over a line or focus on a point to see its pay and change since 2013.</p></div></div>
       </div>
       <div class="fg-graphic">
         <div class="fg-heading"><div><p class="fg-kicker">Faculty base pay</p><h2>Growth by department</h2></div><span>2013 = 0%</span></div>
         <div class="fg-controls">
           <label>System <select id="fg-system"><option value="all">UC and CSU average</option><option value="CSU">CSU</option><option value="UC">UC</option></select></label>
-          <label>Department <select id="fg-department"><option value="all">All departments</option></select></label>
         </div>
         <p class="fg-status" id="fg-status" role="status">Loading data…</p>
         <div class="fg-chart-scroll"><div id="fg-chart"></div></div>
-        <div id="fg-legend" class="fg-legend" aria-label="Department colors"></div>
+        <div class="fg-legend-heading"><strong>Departments</strong><span>Select a department to focus; select it again to show all.</span></div>
+        <div id="fg-legend" class="fg-legend" role="group" aria-label="Filter by department"></div>
         <p id="fg-caption" class="fg-caption" aria-live="polite">Hover over a line or focus on a point for details.</p>
         <div id="fg-tooltip" class="fg-tooltip" role="tooltip" hidden></div>
       </div>

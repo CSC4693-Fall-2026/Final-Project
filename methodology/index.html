@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology and Known Issues and Limitations</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+    <main>
+    <h1>Methodology</h1>
+    <article>
+    <h2>Data Sources</h2>
+    <p>
+        Our project combines faculty salary data from Transparent California
+        with faculty information collected from California State University
+        (CSU) websites. Transparent California provided salary records from
+        2013 through 2024, including employee names, years, base pay, gross
+        pay, and other pay.
+    </p>
+
+    <p>
+        To identify each faculty member's campus and department, our team
+        collected information from individual CSU faculty websites. These
+        websites generally reflected faculty employed in 2026.
+    </p>
+
+    <h2>Data Collection and Cleaning</h2>
+    <p>
+        Team members created web scrapers to collect faculty names, campuses,
+        departments, and, when available, job titles. Because CSU websites
+        have different layouts, the data collection process varied by campus.
+        The resulting datasets were cleaned and combined into a single CSU
+        faculty dataset.
+    </p>
+
+    <p>
+        To make the datasets easier to match, we standardized faculty names
+        by keeping first and last names and removing titles and other
+        additional name components. We also addressed duplicate records
+        before combining the datasets.
+    </p>
+
+    <h2>Combining the Datasets</h2>
+    <p>
+        We matched the cleaned CSU faculty dataset with the Transparent
+        California salary records using faculty names. Because the salary
+        records identified the CSU system but did not consistently identify
+        individual campuses, duplicate names could not always be matched
+        confidently. We removed ambiguous duplicate names to reduce the
+        risk of assigning salary information to the wrong person.
+    </p>
+
+    <p>
+        The resulting dataset contains 101,212 rows of matched faculty
+        information and salary records from 2013 through 2024. The number of
+        years available varies by faculty member. More information about
+        missing records and other constraints is provided in the Known
+        Limitations section below.
+    </p>
+
+    <p>
+        For more details about the project's data, visit the
+        <a href="https://github.com/CSC4693-Fall-2026/CSC4693/wiki/Data-Status">
+            Data Status documentation
+        </a>.
+    </p>
+</article>
+    <h1>Known Limitations</h1>
+    <article>
+        <p>Since the CSU’s didn’t give us a nice excel file with all the names, campuses, departments, pays, and years like the UC’s did, our project team had to do a lot of data scrapping and data cleaning to get somewhat of a dataset that we could use. Without the help from the CSUs, we had to get the pay from Transparent California, the state's largest public database that collects and publishes government employee salaries, benefits, and pension data across California. This database provided us with gross, base, and other pay, names, years, and system that they were in. It did not provide us with a campus or department, only the school system like CSU or UC. In lieu of this, we had to do our own data scrapping of each CSU’s faculty website to get the name, campus, and department that each CSU faculty worked in. This job was split amongst four people on a team which caused the scrappers to all be a little different. Out of the 22 schools, the team only has 13 readily available for reproducibility as a couple of team members left the project and took the data scrapers with them. This left us in a sort of predicament as some of the scraping was not done to the exact same schema that we all discussed. Some issues in the overall data scrapping pipeline included inconsistent name formatting (such as using only first and last names), missing job titles for certain campuses, and scrapers that appeared to omit individuals without a clear pattern. Not all of these could be fixed, but either during the strapping for the scrappers we had or after the scrapper straight on the parquet files, we made sure that the names were consistent and didn’t include any titles or trailing names. </p>
+	    <p>Combining the Transparent California dataset and our combined scrapped CSU dataset was the next big hurdle that we had to face. First, since the Transparent California dataset only contained names and school system, we ran into the issue of duplicates. If two different campuses had someone with the same name, we couldn’t differentiate which school that faculty belonged to because we could only match on name. This led us to removing all duplicate names as we didn’t want to give the wrong faculty the wrong pay which made our dataset smaller. Another naming issue we ran into was nicknames. Second, considering that this data was scrapped from each individual CSU faculty website, some professors and lecturers put their nick name instead of their full government name. A good example is “Jo Archibald” instead of “Josephine Archibald”. Another problem, as I mentioned earlier, some people were just missed by the scrappers. We investigated one from Cal Poly Humboldt where we found the website and the person was literally skipped over. They weren’t the first in the list or the last so we concluded that there was something in the HTML that made the data scrapper not get that person. For both of these issues, we decided to not fix them as they would take a lot more time manually to figure out which we didn’t have. Additionally, our scrapped data is only from current 2026 faculty websites meaning that people who are in the cumulative 2013-2024 Transparent California dataset who aren’t still working at their respective campuses were not in our golden dataset. So if someone worked from 2013-2024 and then retired in 2024, they are unfortunately not in the dataset because we could only get the current faculty lists. This posed some concerns, but upon reflection there was nothing more we could do to get the retired people into our dataset. Lastly, some of our scrappers didn’t scrap the lecturers for that particular campus so we couldn’t get all of the faculty for every CSU. This is partially because the websites we scrapped sometimes had the lecturers and sometimes didn’t on those particular faculty sites. For example, Cal Poly San Luis Obispo has a main faculty website that includes all of the tenure-track professors and faculty on one site, but not the lecturers while the specific Cal Poly SLO department sites do have the lecturers. This also led to sparse lecturer data as the data goes further back. </p>
+        <p>In the end, we combined the 2013-2024 Transparent California dataset with our 2026 combined CSU dataset and ended up with 101,212 rows across those 11 years. Some faculty have data for all 11 years and some are only a few years. These solutions were the best for our team in the time we had for our known issues. If we had more time, we would’ve manually gone through the dataset for the nicknames and missed scrapped faculty and even wayback machined the faculty websites. </p>
+    </article>
+    <h1>Team</h1>
+    <p>Rishan Baweja, Jillian Bogosian, Grace Boye-Willias, Nicholas Carboni, Kaitlyn Carrillo, Yahir FLores, Sean McCormick, Sid Meka, Pranav Nallaperumal, Weston Patrick, Sam Phan, McCay Ruddick, and Leila Torres</p>
+    </main>
+</body>
+</html>

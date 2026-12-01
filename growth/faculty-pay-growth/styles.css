@@ -6,13 +6,13 @@ body { margin: 0; background: #fff; }
 .growth-story h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 500; line-height: 1.05; margin: .6rem 0 1.4rem; }
 .growth-story h2 { font-size: 1.6rem; font-weight: 500; line-height: 1.1; margin: .3rem 0; }
 .growth-story .fg-kicker, .growth-story .fg-card span { font-size: .72rem; letter-spacing: .13em; text-transform: uppercase; }
-.growth-story .fg-scrolly { display: flex; gap: 2rem; max-width: 1500px; margin: auto; padding: 0 1.5rem; }
-.growth-story .fg-steps { flex: 0 0 23%; padding-bottom: 30vh; }
+.growth-story .fg-scrolly { display: flex; gap: 2.5rem; max-width: 1600px; margin: auto; padding: 0 1.5rem; }
+.growth-story .fg-steps { flex: 0 0 21%; padding-bottom: 30vh; }
 .growth-story .fg-step { min-height: 80vh; display: flex; align-items: center; }
 .growth-story .fg-card { background: white; border: 1px solid #aaa; padding: 1.15rem; opacity: .5; transition: opacity .2s, border-color .2s; }
 .growth-story .fg-step.is-active .fg-card { opacity: 1; border-color: #111; }
 .growth-story .fg-card p { margin-bottom: 0; }
-.growth-story .fg-graphic { position: sticky; top: 0; height: 100vh; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.growth-story .fg-graphic { position: sticky; top: 0; height: 100vh; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: .75rem 0; }
 .growth-story .fg-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #111; padding-bottom: .5rem; }
 .growth-story .fg-heading p { margin: 0; }
 .growth-story .fg-heading span { color: #555; font-size: .85rem; white-space: nowrap; }
@@ -20,15 +20,20 @@ body { margin: 0; background: #fff; }
 .growth-story label { font-size: .82rem; display: flex; flex-direction: column; gap: .2rem; }
 .growth-story select { font: inherit; font-size: .9rem; padding: .35rem; max-width: 18rem; border: 1px solid #999; background: #fff; }
 .growth-story .fg-status, .growth-story .fg-caption { margin: 0; font-size: .84rem; color: #555; }
-.growth-story .fg-chart-scroll { overflow: auto; max-height: 58vh; }
-.growth-story svg { display: block; width: 100%; min-width: 650px; height: auto; font-family: inherit; }
+.growth-story .fg-chart-scroll { overflow: auto; max-height: 50vh; min-height: 0; }
+.growth-story svg { display: block; width: 100%; min-width: 700px; height: auto; max-height: 50vh; font-family: inherit; }
 .growth-story .fg-line { fill: none; stroke-width: 2.5; }
 .growth-story .fg-hit { fill: none; stroke: transparent; stroke-width: 16; cursor: crosshair; }
 .growth-story .fg-point { cursor: pointer; }
 .growth-story .fg-point:focus { outline: none; stroke: #111; stroke-width: 2; }
-.growth-story .fg-legend { display: flex; flex-wrap: wrap; gap: .2rem .8rem; font-size: .72rem; line-height: 1.2; padding: .35rem 0; }
-.growth-story .fg-legend span { display: inline-flex; align-items: center; gap: .3rem; }
-.growth-story .fg-legend i { width: .8rem; height: .25rem; display: inline-block; }
+.growth-story .fg-legend-heading { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; margin-top: .55rem; font-size: .85rem; }
+.growth-story .fg-legend-heading span { color: #666; font-size: .78rem; }
+.growth-story .fg-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem .5rem; padding: .35rem 0 .5rem; }
+.growth-story .fg-legend button { display: flex; align-items: center; gap: .45rem; width: 100%; min-width: 0; padding: .3rem .4rem; border: 1px solid transparent; border-radius: 3px; background: #f5f5f5; color: #222; font: inherit; font-size: .8rem; line-height: 1.2; text-align: left; cursor: pointer; }
+.growth-story .fg-legend button:hover, .growth-story .fg-legend button[aria-pressed="true"] { border-color: #444; background: #fff; }
+.growth-story .fg-legend button:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+.growth-story .fg-legend button.is-muted { color: #777; }
+.growth-story .fg-legend i { flex: 0 0 1rem; height: .3rem; display: inline-block; }
 .growth-story .fg-caption { min-height: 1.5em; }
 .growth-story .fg-tooltip { position: fixed; z-index: 10; pointer-events: none; max-width: min(20rem, calc(100vw - 16px)); padding: .6rem .8rem; border: 1px solid #333; background: #fff; box-shadow: 0 3px 12px #0002; font-size: .85rem; }
 .growth-story .fg-tooltip[hidden] { display: none; }
@@ -40,11 +45,14 @@ body { margin: 0; background: #fff; }
 .growth-story summary { cursor: pointer; }
 @media (max-width: 760px) {
   .growth-story .fg-scrolly { flex-direction: column; gap: 0; padding: 0 .75rem; }
-  .growth-story .fg-graphic { order: -1; height: 72vh; background: white; z-index: 2; justify-content: start; padding-top: .5rem; }
+  .growth-story .fg-graphic { order: -1; height: 78vh; background: white; z-index: 2; justify-content: start; padding-top: .5rem; }
   .growth-story .fg-steps { padding-bottom: 10vh; }
   .growth-story .fg-step { min-height: 75vh; align-items: start; }
-  .growth-story .fg-card { position: sticky; top: calc(72vh + .5rem); box-shadow: 0 3px 12px #0002; }
-  .growth-story .fg-chart-scroll { max-height: 40vh; }
+  .growth-story .fg-card { position: sticky; top: calc(78vh + .5rem); box-shadow: 0 3px 12px #0002; }
+  .growth-story .fg-chart-scroll { flex: 1 1 auto; max-height: 40vh; }
+  .growth-story svg { max-height: none; }
+  .growth-story .fg-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 18vh; overflow-y: auto; }
+  .growth-story .fg-legend button { font-size: .75rem; }
   .growth-story .fg-controls { gap: .4rem; padding: .35rem 0; }
   .growth-story select { max-width: 11rem; }
   .growth-story h2 { font-size: 1.25rem; }

@@ -9,8 +9,12 @@ const SHORT = {
   "Science & Mathematics": "Science & Math", "Agriculture, Food & Animal": "Agriculture",
   "Humanities & Languages": "Humanities", "Business, Economics & Finance": "Business",
   "Social Sciences & Communication": "Social Sciences", "Computer Science": "Computer Science", "Engineering": "Engineering",
+  "Education": "Education",
 };
-const PROVISIONAL = new Set(["Humanities & Languages", "Social Sciences & Communication"]);
+// Fields where the frozen buckets still put the same subject in different fields on the two sides:
+// electrical & computer engineering (faculty mostly Computer Science, students Engineering) and
+// social work (faculty Public Administration & Law, students Social Sciences).
+const PROVISIONAL = new Set(["Computer Science", "Engineering", "Social Sciences & Communication"]);
 const THIN = new Set(["Agriculture, Food & Animal"]);
 const pct = d3.format(".0%"), k = v => "$" + Math.round(v / 1000) + "k";
 const short = d => SHORT[d] || d;
@@ -31,10 +35,14 @@ function summ(rs) {
   };
 }
 const N = { short };
-N.sys = Object.fromEntries(SYS.map(s => [s, summ(rows.filter(r => r.s === s))]));
 const depts = Array.from(new Set(rows.map(r => r.d)));
-N.byField = Object.fromEntries(depts.map(d => [d, Object.fromEntries(SYS.map(s => [s, summ(rows.filter(r => r.s === s && r.d === d))]))]));
-N.order = depts.slice().sort((a, b) => (N.byField[b].CSU.s5 - N.byField[b].UC.s5) - (N.byField[a].CSU.s5 - N.byField[a].UC.s5));
+// UC vs CSU only uses fields that have pairs in BOTH systems (Education has CSU pairs only),
+// so the two systems are compared on the same fields.
+const bothDepts = depts.filter(d => SYS.every(s => rows.some(r => r.s === s && r.d === d)));
+const rowsA = rows.filter(r => bothDepts.includes(r.d));
+N.sys = Object.fromEntries(SYS.map(s => [s, summ(rowsA.filter(r => r.s === s))]));
+N.byField = Object.fromEntries(bothDepts.map(d => [d, Object.fromEntries(SYS.map(s => [s, summ(rows.filter(r => r.s === s && r.d === d))]))]));
+N.order = bothDepts.slice().sort((a, b) => (N.byField[b].CSU.s5 - N.byField[b].UC.s5) - (N.byField[a].CSU.s5 - N.byField[a].UC.s5));
 N.first = N.order[0]; N.last = N.order[N.order.length - 1]; N.nFields = N.order.length;
 N.csuAhead = N.order.filter(d => N.byField[d].CSU.s5 > N.byField[d].UC.s5).length;
 
@@ -56,6 +64,7 @@ const ucC = N.campuses.filter(c => c.s === "UC"), csuC = N.campuses.filter(c => 
 N.nUC = ucC.length;
 N.ucBest = d3.greatest(ucC, c => c.share); N.csuWorst = d3.least(csuC, c => c.share);
 N.clean = N.ucBest.share < N.csuWorst.share;
+N.csuBelowBestUC = csuC.filter(c => c.share < N.ucBest.share).length;
 N.topFac = d3.greatest(N.campuses, c => c.fg); N.topGrad = d3.greatest(N.campuses, c => c.g5);
 N.lowGrad = d3.least(N.campuses, c => c.g5); N.lowFac = d3.least(N.campuses, c => c.fg);
 

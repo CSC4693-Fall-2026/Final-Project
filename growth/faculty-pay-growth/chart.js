@@ -7,7 +7,6 @@
   const tooltip = root.querySelector("#fg-tooltip");
   const caption = root.querySelector("#fg-caption");
   const system = root.querySelector("#fg-system");
-  const department = root.querySelector("#fg-department");
   const legend = root.querySelector("#fg-legend");
   const table = root.querySelector("#fg-table");
   const money = d3.format("$,.0f");
@@ -15,7 +14,7 @@
   const names = ["Business, Economics & Finance", "Engineering", "Computer Science", "Science & Mathematics", "Agriculture, Food & Animal", "Social Sciences & Communication", "Public Administration & Law", "Humanities & Languages", "Education", "Architecture & Environmental Design"];
   const colors = ["#f28e2b", "#8cd17d", "#ffbe7d", "#86bcb6", "#4e79a7", "#e15759", "#4e9994", "#b69d2b", "#59a14f", "#a0cbe8"];
   const color = d3.scaleOrdinal().domain(names).range(colors);
-  let input = [];
+  let input = [], selectedDepartment = null;
 
   function showDetails(d, target, event) {
     caption.textContent = `${d.department} · ${d.year} · ${money(d.pay)} · ${percent(d.change)} since 2013`;
@@ -38,7 +37,7 @@
   function draw() {
     tooltip.hidden = true;
     caption.textContent = "Hover over a line or focus on a point for details.";
-    chart.replaceChildren(); legend.replaceChildren(); table.replaceChildren();
+    chart.replaceChildren(); table.replaceChildren();
     const filtered = input.filter(d => system.value === "all" || d.system === system.value);
     const byDepartment = d3.groups(filtered, d => d.department).map(([name, records]) => {
       const values = d3.rollups(records, values => d3.mean(values, d => d.pay), d => d.year)
@@ -47,13 +46,18 @@
       if (!base) return null;
       values.forEach(d => { d.change = d.pay / base - 1; });
       return { name, values };
-    }).filter(d => d && (department.value === "all" || department.value === d.name))
+    }).filter(d => d && (!selectedDepartment || selectedDepartment === d.name))
       .sort((a, b) => d3.ascending(names.indexOf(a.name), names.indexOf(b.name)));
+    legend.querySelectorAll("button").forEach(button => {
+      const selected = button.dataset.department === selectedDepartment;
+      button.setAttribute("aria-pressed", String(selected));
+      button.classList.toggle("is-muted", !!selectedDepartment && !selected);
+    });
     if (!byDepartment.length) { status.textContent = "No matching pay records with a 2013 baseline."; return; }
-    status.textContent = `${byDepartment.length} departments · ${system.options[system.selectedIndex].text} · Change from 2013`;
+    status.textContent = `${byDepartment.length} ${byDepartment.length === 1 ? "department" : "departments"} · ${system.options[system.selectedIndex].text} · Change from 2013`;
     const allValues = byDepartment.flatMap(d => d.values);
-    const width = Math.max(650, chart.clientWidth), height = 430;
-    const left = 70, right = width - 20, top = 30, panelHeight = 150, bottomTop = 237;
+    const width = Math.max(700, chart.clientWidth), height = 520;
+    const left = 75, right = width - 24, top = 32, panelHeight = 185, bottomTop = 286;
     const x = d3.scaleLinear().domain([2013, 2024]).range([left, right]);
     const changeExtent = d3.extent(allValues, d => d.change);
     const yChange = d3.scaleLinear().domain([Math.min(-0.05, changeExtent[0]), Math.max(0.05, changeExtent[1])]).nice().range([top + panelHeight, top]);
@@ -63,12 +67,12 @@
       .attr("role", "group").attr("aria-label", "Two line charts show percentage change since 2013 and faculty base pay by department. Focus a data point for details.");
     const years = d3.range(2013, 2025);
     const xAxis = d3.axisBottom(x).tickValues(years).tickFormat(d3.format("d")).tickSizeOuter(0);
-    svg.append("g").attr("transform", `translate(0,${bottomTop + panelHeight})`).call(xAxis).selectAll("text").attr("fill", "#555");
+    svg.append("g").attr("transform", `translate(0,${bottomTop + panelHeight})`).call(xAxis).selectAll("text").attr("fill", "#555").attr("font-size", 12);
     [{ y: yChange, title: "Change since 2013", format: d3.format(".0%"), key: "change" },
       { y: yPay, title: "Faculty base pay", format: d => `$${Math.round(d / 1000)}k`, key: "pay" }].forEach(panel => {
       svg.append("text").attr("x", left).attr("y", panel.key === "change" ? 15 : bottomTop - 15).attr("font-size", 14).attr("font-weight", 600).text(panel.title);
       const axis = svg.append("g").attr("transform", `translate(${left},0)`).call(d3.axisLeft(panel.y).ticks(4).tickFormat(panel.format).tickSize(-(right - left)));
-      axis.select(".domain").remove(); axis.selectAll(".tick line").attr("stroke", "#e5e5e5"); axis.selectAll(".tick text").attr("fill", "#666");
+      axis.select(".domain").remove(); axis.selectAll(".tick line").attr("stroke", "#e5e5e5"); axis.selectAll(".tick text").attr("fill", "#555").attr("font-size", 12);
       if (panel.key === "change") svg.append("line").attr("x1", left).attr("x2", right).attr("y1", panel.y(0)).attr("y2", panel.y(0)).attr("stroke", "#777").attr("stroke-dasharray", "6,4");
       const line = d3.line().x(d => x(d.year)).y(d => panel.y(d[panel.key]));
       byDepartment.forEach(series => {
@@ -91,8 +95,6 @@
       });
     });
     byDepartment.forEach(series => {
-      const item = document.createElement("span"), swatch = document.createElement("i");
-      swatch.style.backgroundColor = color(series.name); item.append(swatch, document.createTextNode(series.name)); legend.append(item);
       series.values.forEach(d => {
         const tr = document.createElement("tr");
         [d.department, d.year, money(d.pay), percent(d.change)].forEach(value => { const td = document.createElement("td"); td.textContent = value; tr.append(td); });
@@ -109,8 +111,19 @@
         .filter(d => d.year >= 2013 && d.year <= 2024 && Number.isFinite(d.pay));
       const extra = [...new Set(input.map(d => d.department))].filter(d => !names.includes(d)).sort();
       names.push(...extra); color.domain(names);
-      names.filter(name => input.some(d => d.department === name)).forEach(name => department.add(new Option(name, name)));
-      [system, department].forEach(select => select.addEventListener("change", draw));
+      names.filter(name => input.some(d => d.department === name)).forEach(name => {
+        const button = document.createElement("button"), swatch = document.createElement("i");
+        button.type = "button"; button.dataset.department = name;
+        button.setAttribute("aria-pressed", "false");
+        swatch.style.backgroundColor = color(name);
+        button.append(swatch, document.createTextNode(name));
+        button.addEventListener("click", () => {
+          selectedDepartment = selectedDepartment === name ? null : name;
+          draw();
+        });
+        legend.append(button);
+      });
+      system.addEventListener("change", draw);
       draw();
       const scroller = scrollama();
       scroller.setup({ step: "#faculty-growth .fg-step", offset: .6 }).onStepEnter(({ element }) => {
