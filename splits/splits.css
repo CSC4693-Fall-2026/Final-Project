@@ -1,0 +1,92 @@
+/* Splits page. Everything is scoped under .sp so it can later be dropped into the homepage. */
+.sp {
+  --ink: #111;
+  --ink2: #555;
+  --ink3: #767676;
+  --paper: #fff;
+  --grid: #ececec;
+  --line: #d6d6d6;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Newsreader", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  font-optical-sizing: auto;
+}
+body { margin: 0; background: #fff; }
+.sp *, .sp *::before, .sp *::after { box-sizing: border-box; }
+
+/* Text column, same as the homepage */
+.sp .sp-intro { width: min(40rem, calc(100% - 2.5rem)); margin: 4.5rem auto 2rem; text-align: center; }
+.sp .sp-sub { margin-top: 3.5rem; margin-bottom: 1rem; }
+.sp .kicker { margin: 0 0 1rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+.sp .sp-title { margin: 0; font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.sp hr { width: 4.5rem; margin: 2rem auto; border: 0; border-top: 1px solid var(--ink); }
+.sp .sp-intro p { margin: 0; }
+
+/* Scrollytelling layout */
+.sp .scrolly { position: relative; display: flex; gap: 2rem; max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+.sp .steps { position: relative; flex: 0 0 32%; z-index: 2; padding-bottom: 40vh; }
+.sp .step { min-height: 80vh; display: flex; align-items: center; }
+.sp .step:first-child { min-height: 60vh; }
+.sp .card { background: var(--paper); border: 1px solid var(--ink); padding: 1rem 1.15rem; font-size: 1.05rem; line-height: 1.45; }
+.sp .card > * { opacity: .35; transition: opacity 250ms; }
+.sp .step.is-active .card > * { opacity: 1; }
+.sp .card p { margin: 0; }
+.sp .card b { font-weight: 600; }
+.sp .num { font-variant-numeric: tabular-nums lining-nums; }
+.sp .graphic { position: sticky; top: 0; flex: 1 1 auto; min-width: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.sp .g-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.85rem; color: var(--ink2); margin: 0 0 6px; min-height: 20px; }
+.sp .g-legend span { display: inline-flex; align-items: center; gap: 6px; transition: opacity 300ms; }
+.sp .chart svg { display: block; width: 100%; height: auto; max-height: 84vh; overflow: visible; }
+.sp svg text { font-family: inherit; }
+.sp .tick { fill: var(--ink3); font-size: 12.5px; font-variant-numeric: tabular-nums lining-nums; }
+.sp .lab { fill: var(--ink); font-size: 14.5px; font-weight: 600; }
+.sp .lab2 { fill: var(--ink2); font-size: 13px; }
+.sp .val { fill: var(--ink); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
+.sp .colh { fill: var(--ink3); font-size: 12px; }
+.sp .note { fill: var(--ink); font-size: 13px; font-style: italic; }
+
+/* Campus picker */
+.sp .explore { margin-top: 0.75rem; font-size: 1rem; }
+.sp select { font: inherit; font-size: 1rem; padding: 4px 8px; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); max-width: 100%; }
+.sp select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sp .mini { margin-top: 0.6rem; font-size: 0.9rem; }
+.sp .mini table { border-collapse: collapse; width: 100%; }
+.sp .mini table + table { margin-top: 0.5rem; }
+.sp .mini p { margin: 0 0 0.5rem; }
+.sp .mini th, .sp .mini td { text-align: right; padding: 2px 0 2px 8px; font-variant-numeric: tabular-nums lining-nums; }
+.sp .mini th:first-child, .sp .mini td:first-child { text-align: left; padding-left: 0; white-space: nowrap; }
+.sp .mini th { white-space: nowrap; font-weight: 500; color: var(--ink2); border-bottom: 1px solid var(--line); }
+
+/* Tooltip */
+.sp .tooltip { position: fixed; pointer-events: none; z-index: 10; opacity: 0; transition: opacity 80ms; background: var(--paper);
+  border: 1px solid var(--ink); padding: 8px 10px; font-size: 0.85rem; min-width: 200px; max-width: 290px; line-height: 1.35; }
+.sp .tooltip .h { color: var(--ink2); margin-bottom: 3px; }
+.sp .tooltip .big { font-size: 1.15rem; font-weight: 600; margin-bottom: 3px; }
+.sp .tooltip .big small { font-size: 0.85rem; font-weight: 400; color: var(--ink2); }
+.sp .tooltip .row { display: flex; justify-content: space-between; gap: 14px; color: var(--ink2); font-variant-numeric: tabular-nums lining-nums; }
+.sp .tooltip .row b { color: var(--ink); font-weight: 600; }
+
+/* Notes */
+.sp .sp-notes { width: min(40rem, calc(100% - 2.5rem)); margin: 2rem auto 6rem; font-size: 0.95rem; color: var(--ink2); }
+.sp .sp-notes .kicker { color: var(--ink); text-align: center; }
+.sp .sp-notes ul { padding-left: 1.1rem; margin: 0 0 1rem; }
+.sp .sp-notes li { margin-bottom: 0.5rem; }
+.sp details summary { cursor: pointer; color: var(--ink); }
+.sp .table-wrap { max-height: 60vh; overflow: auto; margin-top: 0.5rem; border-top: 1px solid var(--line); }
+.sp #dataTable { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.sp #dataTable th, .sp #dataTable td { padding: 3px 6px; text-align: right; font-variant-numeric: tabular-nums lining-nums; border-bottom: 1px solid var(--grid); }
+.sp #dataTable th:nth-child(-n+3), .sp #dataTable td:nth-child(-n+3) { text-align: left; }
+.sp #dataTable th { position: sticky; top: 0; background: var(--paper); color: var(--ink); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .sp .scrolly { flex-direction: column; gap: 0; padding: 0 0.75rem; }
+  .sp .graphic { order: -1; height: 66vh; top: 0; background: var(--paper); z-index: 1; padding-top: 0.5rem; }
+  .sp .chart svg { max-height: 58vh; }
+  .sp .steps { flex: none; margin-top: -22vh; }
+  .sp .step { min-height: 80vh; align-items: flex-end; }
+  .sp .card { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sp .card > * { transition: none; } }
