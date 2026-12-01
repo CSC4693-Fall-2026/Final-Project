@@ -79,13 +79,20 @@
     const min = d3.min(endpoints);
     const max = d3.max(endpoints);
 
+    const upperLimit = options.upperLimit ?? Infinity;
+    const upperWhisker = d3.max(rows, (r) => r.stats.high);
+
+    const displayMax = Math.max(upperWhisker, Math.min(max, upperLimit));
+
     // A logarithmic axis cannot represent zero or negative pay.
     const logAllowed = min > 0;
     const useLog = options.scale === "log" && logAllowed;
 
     const x = useLog
       ? d3.scaleLog().domain([min * 0.95, max * 1.05])
-      : d3.scaleLinear().domain([Math.min(0, min), Math.max(1, max * 1.05)]);
+      : d3
+          .scaleLinear()
+          .domain([Math.min(0, min), Math.max(1, displayMax * 1.05)]);
 
     x.nice().range([M.left, W - M.right]);
 
@@ -202,17 +209,34 @@
 
       // Statistical outliers.
       if (options.outliers) {
+        const limit = x.domain()[1];
+
         g.selectAll("circle")
-          .data(s.outliers)
+          .data(s.outliers.filter((v) => v <= limit))
           .join("circle")
           .attr("class", "ee-box-outlier")
           .attr("cx", (d) => x(d))
           .attr("cy", yy)
-          .attr("r", 3.5)
+          .attr("r", 2)
           .attr("fill", color)
-          .attr("fill-opacity", 0.45)
+          .attr("fill-opacity", 0.25)
           .append("title")
           .text((d) => `Reported value: ${money(d)}`);
+
+        const beyond = s.outliers.filter((v) => v > limit);
+
+        if (beyond.length) {
+          g.append("path")
+            .attr("class", "ee-box-outlier")
+            .attr("d", "M-8,-6 L0,0 L-8,6 Z")
+            .attr("transform", `translate(${x(limit)},${yy})`)
+            .attr("fill", color)
+            .append("title")
+            .text(
+              `Off-scale outliers (${beyond.length}): ` +
+                beyond.map(money).join(", "),
+            );
+        }
       }
 
       // Median value.

@@ -158,8 +158,13 @@
       stage: 2,
       outliers: outliers.checked,
       scale: "linear",
+      upperLimit: metric.value === "faculty" ? 1000000 : Infinity,
       animate: false,
     });
+
+    if (metric.value === "faculty" && outliers.checked) {
+      legend.textContent += " · Triangle = off-scale outliers";
+    }
 
     const insight = $("ee-caption-3");
 
