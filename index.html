@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="splits/splits.css">
   <link rel="stylesheet" href="splits/explorer/explorer.css">
+  <link rel="stylesheet" href="styles.css">
   <style>
     :root {
       color-scheme: light;
@@ -212,6 +213,92 @@
     <div class="tooltip" id="tt" role="tooltip"></div>
   </div>
 
+  <div class="lx">
+    <p id="load-status" role="status">Loading data...</p>
+    <div id="charts"></div>
+    <noscript>Enable JavaScript to display the charts.</noscript>
+
+    <template id="comparison-template">
+      <section class="comparison">
+        <h1 class="system-title"></h1>
+        <div class="controls">
+          <label>Compare by
+            <select class="group">
+              <option value="university">University</option>
+              <option value="department">Department</option>
+            </select>
+          </label>
+          <label><span class="filter-label">Department filter</span>
+            <select class="filter"></select>
+          </label>
+          <label>Faculty pay year
+            <select class="year"></select>
+          </label>
+          <label>Graduate earnings
+            <select class="horizon">
+              <option value="1">1 year after graduation</option>
+              <option value="5">5 years after graduation</option>
+            </select>
+          </label>
+          <label>Order rows
+            <select class="sort">
+              <option value="gap">Largest faculty advantage</option>
+              <option value="reverse">Largest graduate advantage</option>
+              <option value="name">Alphabetical</option>
+            </select>
+          </label>
+        </div>
+        <p class="status" role="status" aria-live="polite"></p>
+        <div class="comparison-body">
+          <div class="chart-column">
+            <div class="legend">
+              <span><i class="student-dot" aria-hidden="true"></i>Student earnings: weighted program medians</span>
+              <span><i class="faculty-dot" aria-hidden="true"></i>Faculty mean gross pay</span>
+            </div>
+            <div class="chart-wrap">
+              <svg class="chart" role="group"></svg>
+            </div>
+            <p class="missing-status"></p>
+            <dl class="row-detail" aria-label="Selected row details" hidden></dl>
+          </div>
+          <aside class="lecturer-panel" aria-label="Lecturer count and pay">
+            <h2>Lecturer count</h2>
+            <p class="panel-context"></p>
+            <dl class="metrics">
+              <div><dt class="count-label">Lecturers</dt><dd class="lecturer-count"></dd></div>
+              <div><dt>Lecturer share</dt><dd class="lecturer-share"></dd></div>
+              <div><dt class="pay-label">Mean lecturer pay</dt><dd class="lecturer-pay"></dd></div>
+            </dl>
+            <div class="scenario-controls"></div>
+          </aside>
+        </div>
+        <p class="analysis">[insert text]</p>
+      </section>
+    </template>
+
+    <template id="scenario-template">
+      <label>Assumption mode
+        <select class="scenario-mode">
+          <option value="uniform">Uniform across campuses</option>
+          <option value="campus">Campus-specific</option>
+        </select>
+      </label>
+      <label class="campus-picker" hidden>Edit campus
+        <select class="edit-campus"></select>
+      </label>
+      <label>Lecturer share (%)
+        <input class="share" type="number" min="0" max="99.9" step="any">
+      </label>
+      <label>Estimated annual lecturer pay ($)
+        <input class="pay" type="number" min="0" step="any">
+      </label>
+      <p class="input-error" role="alert"></p>
+      <button class="reset-button" type="button">Reset assumptions</button>
+    </template>
+
+    <dl id="tooltip" class="tooltip" role="tooltip" hidden></dl>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0"></script>
   <script src="splits/data.js"></script>
@@ -220,5 +307,6 @@
   <script src="splits/explorer/data.js"></script>
   <script src="splits/explorer/boxplot.js"></script>
   <script src="splits/explorer/story.js"></script>
+  <script src="js/app.mjs" type="module"></script>
 </body>
 </html>
