@@ -1,3 +1,4 @@
+// Generated with the support of codex
 // Dependency-free smoke test using installed Chrome and its DevTools protocol.
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
@@ -7,6 +8,7 @@ import { resolve, extname, join } from 'node:path';
 import assert from 'node:assert/strict';
 
 const root=resolve(import.meta.dirname,'..');
+// Serve actual modules and the JSON export over HTTP, just as the page expects.
 const server=createServer(async(req,res)=>{
   try {
     const url=new URL(req.url,'http://localhost');
@@ -20,6 +22,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const port=server.address().port;
 const profile=await mkdtemp(join(tmpdir(),'uc-csu-chrome-'));
+// An isolated temporary profile keeps the test separate from the user's browser.
 const chrome=spawn(process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',[
   '--headless','--disable-gpu','--no-first-run','--no-default-browser-check',
   '--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'
@@ -44,12 +47,14 @@ try {
     if(message.id){const p=pending.get(message.id);pending.delete(message.id);message.error?p.reject(Error(message.error.message)):p.resolve(message.result);}
     if(message.method==='Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.text+': '+JSON.stringify(message.params.exceptionDetails.exception));
   };
+  // Match asynchronous DevTools responses to requests, with a bounded timeout.
   const send=(method,params={},sessionId)=>new Promise((resolve,reject)=>{
     const current=++id;
     const timeout=setTimeout(()=>{pending.delete(current);reject(Error(`DevTools timed out: ${method}`));},30000);
     pending.set(current,{resolve:value=>{clearTimeout(timeout);resolve(value);},reject:error=>{clearTimeout(timeout);reject(error);}});
     ws.send(JSON.stringify({id:current,method,params,...(sessionId?{sessionId}:{})}));
   });
+  // Attach to one page target so commands affect the test tab rather than the browser.
   const {targetId}=await send('Target.createTarget',{url:'about:blank'});
   const {sessionId}=await send('Target.attachToTarget',{targetId,flatten:true});
   const cdp=(method,params)=>send(method,params,sessionId);
@@ -70,6 +75,7 @@ try {
   assert.equal(await evaluate("document.querySelectorAll('.comparison').length"),2);
   assert.ok(await evaluate("document.querySelectorAll('#uc .chart-row').length >= 9"));
   assert.equal(await evaluate("document.querySelectorAll('#csu .chart-row').length"),23);
+  // Change values through their normal DOM events to exercise the page controller.
   const set=async(selector,value)=>evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('change',{bubbles:true}));})()`);
   await set('#uc .group','department');
   assert.ok(await evaluate("document.querySelectorAll('#uc .chart-row').length >= 9"));

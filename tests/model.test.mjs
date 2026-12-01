@@ -1,3 +1,6 @@
+// Generated with the support of codex
+// Run with node --test tests/model.test.mjs. Synthetic examples check formulas;
+// exported-data cases check real coverage and invariance across years/horizons.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -120,6 +123,26 @@ test('all real faculty means and lecturer totals are independent of student hori
         const five = buildComparisonRows(faculty, students, group, 'all', 5);
         assert.deepEqual(one.map(row => [row.key, row.faculty, row.count, row.lecturerCount, row.lecturerPaySum]),
           five.map(row => [row.key, row.faculty, row.count, row.lecturerCount, row.lecturerPaySum]));
+      }
+    }
+  }
+});
+
+test('updated education and law buckets have both comparison values across each system', () => {
+  for (const system of ['uc', 'csu']) {
+    const cells = data.faculty[system].filter(cell => cell.year === 2024);
+    const faculty = system === 'uc'
+      ? observedFaculty(cells) : estimateCsuFaculty(cells, data.headcounts, 50000);
+    const students = data.students.filter(cell => cell.system === system);
+    assert.ok(students.every(cell => cell.department !== 'Education & Public Administration'));
+    for (const horizon of [1, 5]) {
+      const rows = buildComparisonRows(faculty, students, 'department', 'all', horizon);
+      for (const department of ['Education', 'Public Administration & Law']) {
+        const row = rows.find(item => item.key === department);
+        assert.ok(row, `${system}: missing ${department}`);
+        assert.ok(Number.isFinite(row.faculty), `${system}: missing faculty ${department}`);
+        assert.ok(Number.isFinite(row.student), `${system}: missing earnings ${department}`);
+        assert.ok(Number.isFinite(row.gap), `${system}: missing gap ${department}`);
       }
     }
   }

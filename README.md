@@ -27,6 +27,8 @@ The export uses only the frozen UC/CSU faculty files, the frozen student
 program file, and `csu_faculty_count_by_campus.csv`. Department labels are
 preserved. Faculty and student values are aggregated independently.
 Student earnings use reported-count weights, with one- and five-year options.
+UC SF Law, CSU Maritime, and records without a department are excluded from
+the charts, filters, and aggregate values.
 CSU estimates retain campus headcount weighting and the ladder department mix.
 
 With pandas, numpy, and a Parquet engine in the Python environment:

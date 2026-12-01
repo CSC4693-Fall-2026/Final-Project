@@ -1,8 +1,12 @@
+// Generated with the support of codex
+// Pure calculations shared by the page and tests; this module does not access the DOM.
+// A cell represents one campus/department (and one year for faculty).
 export function sum(rows, field) {
   return rows.reduce((total, row) => total + row[field], 0);
 }
 
 export function observedFaculty(cells) {
+  // Convert UC export fields into the same shape returned by the CSU model.
   return cells.map(cell => ({
     campus: cell.campus,
     department: cell.department,
@@ -14,6 +18,7 @@ export function observedFaculty(cells) {
   }));
 }
 
+// Replace observed CSU lecturer pay with modeled lecturers and an estimated mean pay.
 // Use a complete faculty year before chart filtering so campus weights stay fixed.
 export function estimateCsuFaculty(cells, headcounts, estimatedPay) {
   if (!cells.length || new Set(cells.map(cell => cell.year)).size !== 1) {
@@ -43,7 +48,8 @@ export function estimateCsuFaculty(cells, headcounts, estimatedPay) {
       throw new Error('Invalid ladder faculty totals.');
     }
 
-    // Each observed ladder record represents an equal share of campus headcount.
+    // Scale observed ladder pay to the CSV tenure-track headcount. Allocate lecturers
+    // using the same department proportions, rather than the observed lecturer mix.
     const ladderWeight = headcount.tenure_track_total / campusSize;
     const departmentShare = cell.ladderCount / campusSize;
     const lecturers = headcount.lecturer_total * departmentShare;
@@ -54,12 +60,16 @@ export function estimateCsuFaculty(cells, headcounts, estimatedPay) {
       paySum: cell.ladderSum * ladderWeight + lecturers * pay,
       lecturerCount: lecturers,
       lecturerPaySum: lecturers * pay,
+      // Without ladder records, this department has no basis for allocating headcount.
       unavailable: cell.ladderCount === 0,
     };
   });
 }
 
 export function studentBenchmark(cells, horizon) {
+  // The export stores sum(program median * count) and sum(count), not student salaries.
+  // Combine these totals before dividing so small and large departments retain their weights.
+  // Null distinguishes missing earnings from a valid zero-dollar benchmark.
   const values = cells.map(cell => cell[String(horizon)]);
   const count = sum(values, 'count');
   return {
@@ -86,6 +96,8 @@ export function buildComparisonRows(faculty, students, group, filter, horizon) {
   addCells(faculty, 'facultyCells');
   addCells(students, 'studentCells');
 
+  // Use the union of groups: a missing side produces a null mean and no gap,
+  // while its available counterpart still appears as a single chart point.
   return [...groups.values()].map(row => {
     const count = sum(row.facultyCells, 'count');
     const facultyMean = count > 0 ? sum(row.facultyCells, 'paySum') / count : null;
@@ -106,6 +118,7 @@ export function buildComparisonRows(faculty, students, group, filter, horizon) {
 }
 
 export function sortRows(rows, order) {
+  // Return a sorted copy so changing presentation does not mutate the calculated input.
   return [...rows].sort((a, b) => {
     if (order === 'name') return a.label.localeCompare(b.label);
     // Missing comparisons stay below calculated gaps in either numeric ordering.

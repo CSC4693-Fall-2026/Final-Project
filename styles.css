@@ -1,3 +1,5 @@
+/* Generated with the support of codex */
+/* Shared colors for both charts. */
 :root {
   color-scheme: light;
   --paper: #fff;
@@ -8,19 +10,48 @@
   --student: #bd552f;
 }
 
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
+/* Base page and form styling. */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font: 14px/1.5 Arial, sans-serif;
 }
-main { max-width: 1320px; margin: 40px auto; padding: 0 24px; }
-h1, h2 { font-family: Georgia, serif; font-weight: normal; }
-h1 { font-size: 30px; margin: 0 0 24px; }
-h2 { font-size: 23px; margin: 0 0 12px; }
-button, input, select { font: inherit; color: inherit; }
+
+main {
+  max-width: 1320px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+h1, h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+
+h1 {
+  font-size: 30px;
+  margin: 0 0 24px;
+}
+
+h2 {
+  font-size: 23px;
+  margin: 0 0 12px;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
 button, select, input {
   border: 1px solid #aab4a8;
   border-radius: 2px;
@@ -28,48 +59,212 @@ button, select, input {
   padding: 8px;
   min-height: 38px;
 }
-button { cursor: pointer; }
-label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
-:focus-visible { outline: 2px solid var(--faculty); outline-offset: 3px; }
-.comparison { border-top: 1px solid var(--ink); padding-top: 24px; margin-bottom: 56px; }
-.controls { display: flex; flex-wrap: wrap; gap: 14px; }
-.controls label { flex: 1; min-width: 145px; }
-.controls select { width: 100%; }
-.status, .missing-status { font-size: 12px; color: var(--muted); }
-.comparison-body { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 28px; }
-.chart-column { min-width: 0; }
-.legend { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 12px 0; font-size: 11px; }
-.legend span { display: inline-flex; align-items: center; gap: 7px; }
-.legend i { width: 9px; height: 9px; border-radius: 50%; }
-.student-dot { background: var(--student); }
-.faculty-dot { background: var(--faculty); }
-.chart-wrap { overflow-x: auto; }
-.chart { display: block; width: 100%; min-width: 720px; }
-.chart text { font-family: Arial, sans-serif; font-size: 11px; fill: var(--ink); }
-.chart .tick text, .chart .gap-label { fill: var(--muted); font-size: 10px; }
-.chart .domain { display: none; }
-.chart .tick line { stroke: #e3e7df; }
-.chart-row { cursor: pointer; }
-.chart-row .row-background { fill: transparent; }
+
+button {
+  cursor: pointer;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--faculty);
+  outline-offset: 3px;
+}
+
+/* Reusable component: controls above a chart and lecturer panel. */
+.comparison {
+  border-top: 1px solid var(--ink);
+  padding-top: 24px;
+  margin-bottom: 56px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.controls label {
+  flex: 1;
+  min-width: 145px;
+}
+
+.controls select {
+  width: 100%;
+}
+
+.status, .missing-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.comparison-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 28px;
+}
+
+.chart-column {
+  min-width: 0;
+}
+
+/* Legend markers match the student and faculty dots drawn by D3. */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 12px 0;
+  font-size: 11px;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.student-dot {
+  background: var(--student);
+}
+
+.faculty-dot {
+  background: var(--faculty);
+}
+
+/* Preserve readable chart labels by scrolling on narrow screens. */
+.chart-wrap {
+  overflow-x: auto;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+}
+
+.chart text {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  fill: var(--ink);
+}
+
+.chart .tick text, .chart .gap-label {
+  fill: var(--muted);
+  font-size: 10px;
+}
+
+.chart .domain {
+  display: none;
+}
+
+.chart .tick line {
+  stroke: #e3e7df;
+}
+
+/* Full-row backgrounds provide visible hover, focus, and selection feedback. */
+.chart-row {
+  cursor: pointer;
+}
+
+.chart-row .row-background {
+  fill: transparent;
+}
+
 .chart-row:hover .row-background,
 .chart-row:focus .row-background,
-.chart-row.selected .row-background { fill: #f0f4ed; }
-.chart-row:focus { outline: none; }
-.chart-row:focus .row-background { stroke: var(--faculty); }
-.lecturer-panel { border-left: 1px solid var(--rule); padding-left: 24px; }
-.panel-context { font-size: 12px; min-height: 36px; }
-.metrics { margin: 0 0 24px; }
-.metrics div { padding: 12px 0; border-top: 1px solid var(--rule); }
-.metrics dt { color: var(--muted); font-size: 12px; }
-.metrics dd { margin: 4px 0 0; font-size: 25px; }
-.scenario-controls { display: grid; gap: 15px; }
-.scenario-controls input, .scenario-controls select { width: 100%; }
-.input-error { color: #9c2920; font-size: 12px; margin: 0; }
-input[aria-invalid="true"] { border-color: #9c2920; }
-.row-detail { padding: 16px; background: #f0f4ed; }
-.row-detail, .tooltip { font-size: 12px; }
-.row-detail div, .tooltip div { display: flex; justify-content: space-between; gap: 24px; }
-.row-detail dd, .tooltip dd { margin: 0; text-align: right; }
+.chart-row.selected .row-background {
+  fill: #f0f4ed;
+}
+
+.chart-row:focus {
+  outline: none;
+}
+
+.chart-row:focus .row-background {
+  stroke: var(--faculty);
+}
+
+/* Fixed UC statistics and editable CSU assumptions share the panel layout. */
+.lecturer-panel {
+  border-left: 1px solid var(--rule);
+  padding-left: 24px;
+}
+
+.panel-context {
+  font-size: 12px;
+  min-height: 36px;
+}
+
+.metrics {
+  margin: 0 0 24px;
+}
+
+.metrics div {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.metrics dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.metrics dd {
+  margin: 4px 0 0;
+  font-size: 25px;
+}
+
+.scenario-controls {
+  display: grid;
+  gap: 15px;
+}
+
+.scenario-controls input, .scenario-controls select {
+  width: 100%;
+}
+
+.input-error {
+  color: #9c2920;
+  font-size: 12px;
+  margin: 0;
+}
+
+input[aria-invalid="true"] {
+  border-color: #9c2920;
+}
+
+/* Persistent selected-row details and the shared floating tooltip. */
+.row-detail {
+  padding: 16px;
+  background: #f0f4ed;
+}
+
+.row-detail, .tooltip {
+  font-size: 12px;
+}
+
+.row-detail div, .tooltip div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.row-detail dd, .tooltip dd {
+  margin: 0;
+  text-align: right;
+}
+
 .tooltip {
   position: fixed;
   z-index: 10;
@@ -80,12 +275,37 @@ input[aria-invalid="true"] { border-color: #9c2920; }
   color: white;
   pointer-events: none;
 }
-.analysis { margin: 24px 0 0; padding: 20px; border: 1px dashed var(--rule); }
+
+.analysis {
+  margin: 24px 0 0;
+  padding: 20px;
+  border: 1px dashed var(--rule);
+}
+
+/* Stack the lecturer panel below its chart on small screens. */
 @media (max-width: 760px) {
-  main { padding: 0 16px; margin-top: 24px; }
-  h1 { font-size: 27px; }
-  .comparison-body { grid-template-columns: 1fr; }
-  .lecturer-panel { border-left: 0; border-top: 1px solid var(--rule); padding: 20px 0 0; }
-  .metrics { display: flex; flex-wrap: wrap; gap: 20px; }
-  .metrics div { flex: 1; min-width: 90px; }
+  main {
+    padding: 0 16px;
+    margin-top: 24px;
+  }
+  h1 {
+    font-size: 27px;
+  }
+  .comparison-body {
+    grid-template-columns: 1fr;
+  }
+  .lecturer-panel {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding: 20px 0 0;
+  }
+  .metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .metrics div {
+    flex: 1;
+    min-width: 90px;
+  }
 }

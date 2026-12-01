@@ -1,4 +1,9 @@
-"""Export anonymous chart totals from the frozen datasets."""
+# Generated with the support of codex
+"""Export anonymous chart totals from the frozen datasets.
+
+Run this after editing a frozen source file. The browser reads chart-data.json,
+not Parquet, and computes display groups from these campus/department totals.
+"""
 from pathlib import Path
 import json
 import re
@@ -12,6 +17,7 @@ FACULTY_FILES = {
     "csu": "frozen_golden_csu_2013-2024.parquet",
 }
 STUDENT_FILE = "frozen_golden-student-earnings-with-buckets.parquet"
+EXCLUDED_CAMPUSES = {"uc sf law", "maritime academy"}
 
 
 def campus_key(name):
@@ -28,12 +34,14 @@ def campus_key(name):
 
 
 def export_faculty(system):
+    """Preserve counts and gross-pay sums separately for ladder faculty and lecturers."""
     frame = pd.read_parquet(ROOT / "data" / FACULTY_FILES[system])
     if not frame.title.isin(["tenure_track", "lecturer"]).all():
         raise ValueError("Unexpected frozen faculty title")
     if not (np.isfinite(frame.gross_pay) & frame.gross_pay.ge(0)).all():
         raise ValueError("Faculty gross pay must be finite and nonnegative")
     frame["campus"] = frame.campus.map(campus_key)
+    frame = included_chart_records(frame)
     cells = []
     for (year, campus, department), part in frame.groupby(
         ["year", "campus", "department"], dropna=False
@@ -50,8 +58,10 @@ def export_faculty(system):
 
 
 def export_students():
+    """Keep weighted earnings totals for each system, campus, and department."""
     frame = pd.read_parquet(ROOT / "data" / STUDENT_FILE)
     frame["campus"] = frame.institution.map(campus_key)
+    frame = included_chart_records(frame)
     cells = []
     for (system, campus, department), part in frame.groupby(
         ["system", "campus", "department"], dropna=False
@@ -64,6 +74,8 @@ def export_students():
             pay = part[f"earn_mdn_{horizon}yr"]
             count = part[f"earn_count_{horizon}yr"]
             valid = np.isfinite(pay) & np.isfinite(count) & pay.ge(0) & count.gt(0)
+            # Store numerator and denominator separately so JavaScript can combine
+            # departments without averaging their averages or losing program weights.
             cell[str(horizon)] = dict(
                 sum=float((pay[valid] * count[valid]).sum()),
                 count=float(count[valid].sum()), programs=int(valid.sum()),
@@ -72,7 +84,14 @@ def export_students():
     return cells
 
 
+def included_chart_records(frame):
+    """Apply display exclusions before aggregation, including university totals."""
+    has_department = frame.department.notna() & frame.department.str.strip().ne("")
+    return frame.loc[has_department & ~frame.campus.isin(EXCLUDED_CAMPUSES)]
+
+
 def build():
+    """Validate campus coverage and write only the anonymous inputs the charts use."""
     faculty = {system: export_faculty(system) for system in FACULTY_FILES}
     counts = pd.read_csv(ROOT / "csu_faculty_count_by_campus.csv")
     headcounts = [dict(
@@ -92,6 +111,7 @@ def build():
         years=sorted({c["year"] for c in faculty["uc"]}),
     )
     target = ROOT / "data/chart-data.json"
+    # Strict JSON rejects accidental NaN/Infinity values instead of hiding data errors.
     target.write_text(json.dumps(result, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     print(f"Wrote {target.name}: {target.stat().st_size:,} bytes")
 

@@ -1,3 +1,5 @@
+// Generated with the support of codex
+// Page controller: load the export, manage each chart's controls, and redraw views.
 import {
   sum, observedFaculty, estimateCsuFaculty, buildComparisonRows, sortRows,
 } from './model.mjs';
@@ -6,6 +8,7 @@ import {
 } from './chart.mjs';
 
 const tooltip = document.querySelector('#tooltip');
+// UC and CSU keep separate control state but share the tooltip and dollar scale.
 const views = [];
 let data;
 
@@ -14,6 +17,8 @@ function addOptions(select, options) {
 }
 
 function defaultAssumptions(year) {
+  // The CSV supplies share recommendations; observed lecturer pay supplies a reference.
+  // These defaults are replaced by reader edits until the Reset button is used.
   const cells = data.faculty.csu.filter(cell => cell.year === year);
   const lecturerCount = sum(cells, 'lecturerCount');
   const pay = lecturerCount ? Math.round(sum(cells, 'lecturerSum') / lecturerCount) : 0;
@@ -29,11 +34,13 @@ function defaultAssumptions(year) {
 }
 
 function currentScenario(view) {
+  // Campus mode edits one campus at a time without discarding the uniform settings.
   if (view.state.mode === 'uniform') return view.assumptions.uniform;
   return view.assumptions.campuses[view.root.querySelector('.edit-campus').value];
 }
 
 function syncScenarioInputs(view) {
+  // Copy saved assumptions into the form when switching modes or edited campuses.
   const inputs = currentScenario(view);
   view.root.querySelector('.share').value = Number(inputs.share.toFixed(4));
   view.root.querySelector('.pay').value = inputs.pay;
@@ -42,6 +49,7 @@ function syncScenarioInputs(view) {
 }
 
 function setupScenario(view) {
+  // Only CSU receives this template. UC's panel displays observed values directly.
   const controls = view.root.querySelector('.scenario-controls');
   controls.append(document.querySelector('#scenario-template').content.cloneNode(true));
   addOptions(controls.querySelector('.edit-campus'), data.headcounts.map(row => [
@@ -65,6 +73,8 @@ function setupScenario(view) {
     const pay = payInput.valueAsNumber;
     const validShare = Number.isFinite(share) && share >= 0 && share <= 99.9;
     const validPay = Number.isFinite(pay) && pay >= 0;
+    // Invalid or unfinished input leaves the chart on its last valid assumptions.
+    // A 100% lecturer share is incompatible with a positive retained ladder count.
     shareInput.setAttribute('aria-invalid', String(!validShare));
     payInput.setAttribute('aria-invalid', String(!validPay));
     controls.querySelector('.input-error').textContent = validShare && validPay
@@ -86,6 +96,8 @@ function setupScenario(view) {
 }
 
 function fillFilters(view) {
+  // University rows can be filtered by department, and department rows by campus.
+  // Include labels from either dataset so groups with a missing side remain usable.
   const field = view.state.group === 'university' ? 'department' : 'campus';
   const cells = [...data.faculty[view.system], ...view.students];
   const values = [...new Set(cells.map(cell => cell[field]))];
@@ -101,6 +113,7 @@ function fillFilters(view) {
 }
 
 function createView(system) {
+  // Clone the same HTML component twice rather than maintaining separate chart markup.
   const root = document.querySelector('#comparison-template').content.firstElementChild.cloneNode(true);
   root.id = system;
   const heading = root.querySelector('.system-title');
@@ -115,7 +128,14 @@ function createView(system) {
     system,
     root,
     students: data.students.filter(cell => cell.system === system),
-    state: { year: 2024, horizon: 1, group: 'university', filter: 'all', order: 'gap', mode: 'uniform' },
+    state: {
+      year: 2024,
+      horizon: 1,
+      group: 'university',
+      filter: 'all',
+      order: 'gap',
+      mode: 'uniform',
+    },
     selectedKey: undefined,
     rows: [],
   };
@@ -136,6 +156,7 @@ function createView(system) {
         fillFilters(view);
       }
       if (field === 'year' && system === 'csu' && !view.assumptionsEdited) {
+        // Changing year refreshes the reference pay only if the reader has not edited it.
         view.assumptions = defaultAssumptions(view.state.year);
         syncScenarioInputs(view);
       }
@@ -146,22 +167,30 @@ function createView(system) {
 }
 
 function calculateRows(view) {
+  // First resolve faculty pay for a complete year; only then apply display filters.
   const cells = data.faculty[view.system].filter(cell => cell.year === view.state.year);
   let faculty;
   if (view.system === 'uc') {
     faculty = observedFaculty(cells);
   } else {
-    const inputs = campus => view.state.mode === 'uniform'
+    const inputsForCampus = campus => view.state.mode === 'uniform'
       ? view.assumptions.uniform : view.assumptions.campuses[campus];
     const headcounts = data.headcounts.map(row => ({
       ...row,
       // Changing share retains the supplied tenure-track headcount.
-      lecturer_total: row.tenure_track_total * inputs(row.campus).share / (100 - inputs(row.campus).share),
+      // Solving share = lecturers / (ladder + lecturers) gives this lecturer count.
+      lecturer_total: row.tenure_track_total * inputsForCampus(row.campus).share
+        / (100 - inputsForCampus(row.campus).share),
     }));
-    const pay = Object.fromEntries(data.headcounts.map(row => [row.campus, inputs(row.campus).pay]));
+    const pay = Object.fromEntries(data.headcounts.map(row => [
+      row.campus, inputsForCampus(row.campus).pay,
+    ]));
     faculty = estimateCsuFaculty(cells, headcounts, pay);
   }
-  const rows = buildComparisonRows(faculty, view.students, view.state.group, view.state.filter, view.state.horizon);
+  // The model aggregates each side independently; missing student data never drops pay.
+  const rows = buildComparisonRows(
+    faculty, view.students, view.state.group, view.state.filter, view.state.horizon,
+  );
   for (const row of rows) {
     row.label = view.state.group === 'university'
       ? campusLabel(row.key, view.system) : row.key ?? 'Unspecified department';
@@ -174,6 +203,7 @@ function selectedRow(view) {
 }
 
 function renderPanel(view, hoveredRow) {
+  // Hover/focus takes precedence over a pinned row; otherwise summarize all faculty rows.
   const row = hoveredRow ?? selectedRow(view);
   const rows = row ? [row] : view.rows;
   const count = sum(rows, 'count');
@@ -186,6 +216,7 @@ function renderPanel(view, hoveredRow) {
 }
 
 function renderSelection(view) {
+  // A clicked row stays selected after the pointer leaves the chart.
   const row = selectedRow(view);
   const details = view.root.querySelector('.row-detail');
   details.hidden = !row;
@@ -197,6 +228,7 @@ function showTooltip(view, event, row) {
   renderDetails(tooltip, rowDetails(row, view.system));
   tooltip.hidden = false;
   const bounds = event.currentTarget.getBoundingClientRect();
+  // Keyboard focus has no pointer coordinates, so fall back to the row's position.
   const x = event.clientX || bounds.left + bounds.width / 2;
   const y = event.clientY || bounds.top;
   tooltip.style.left = `${Math.max(8, Math.min(x + 12, innerWidth - tooltip.offsetWidth - 8))}px`;
@@ -205,11 +237,15 @@ function showTooltip(view, event, row) {
 }
 
 function renderView(view, maximum) {
+  // Rendering receives already-calculated rows and callbacks for page interactions.
   const svg = view.root.querySelector('.chart');
   svg.setAttribute('aria-label', `${view.system.toUpperCase()} faculty gross pay (${view.state.year}) and ${view.state.horizon}-year student earnings, US dollars`);
   drawChart(svg, view.rows, maximum, view.selectedKey, {
     hover: (event, row) => showTooltip(view, event, row),
-    leave: () => { tooltip.hidden = true; renderPanel(view); },
+    leave: () => {
+      tooltip.hidden = true;
+      renderPanel(view);
+    },
     select: row => {
       view.selectedKey = view.selectedKey === row.key ? undefined : row.key;
       renderSelection(view);
@@ -226,6 +262,7 @@ function renderView(view, maximum) {
 function updateAll() {
   tooltip.hidden = true;
   views.forEach(calculateRows);
+  // A common axis makes dollar distances comparable between the UC and CSU charts.
   const values = views.flatMap(view => view.rows.flatMap(row => [row.faculty, row.student]))
     .filter(value => value !== null);
   const maximum = d3.scaleLinear().domain([0, Math.max(100000, ...values) * 1.08]).nice(4).domain()[1];
@@ -235,7 +272,10 @@ function updateAll() {
 async function init() {
   try {
     if (!window.d3) throw new Error('D3 could not load. Check your internet connection.');
-    const response = await fetch(new URL('../data/chart-data.json', import.meta.url));
+    const response = await fetch(new URL('../data/chart-data.json', import.meta.url), {
+      // Re-exporting local source data should become visible on the next page reload.
+      cache: 'no-store',
+    });
     if (!response.ok) throw new Error(`Data request failed (${response.status}).`);
     data = await response.json();
     views.push(createView('uc'), createView('csu'));
@@ -245,12 +285,15 @@ async function init() {
     let previousWidth;
     new ResizeObserver(entries => {
       const width = entries[0].contentRect.width;
+      // Redrawing changes chart height; react only to width to avoid a resize loop.
       if (width === previousWidth) return;
       previousWidth = width;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(updateAll);
     }).observe(document.querySelector('#charts'));
-    window.addEventListener('scroll', () => { tooltip.hidden = true; }, { passive: true });
+    window.addEventListener('scroll', () => {
+      tooltip.hidden = true;
+    }, { passive: true });
   } catch (error) {
     document.querySelector('#load-status').textContent = `Unable to load charts. ${error.message} Use an HTTP server to open comparisons.html.`;
     console.error(error);
