@@ -1,58 +1,41 @@
 /* Generated with the support of codex */
-/* Shared colors for both charts. */
-:root {
-  color-scheme: light;
+/* Shared colors for both charts. Scoped so the homepage introduction keeps its own type. */
+.lx {
   --paper: #fff;
   --ink: #202622;
   --muted: #626861;
   --rule: #d8ddd5;
   --faculty: #23695f;
   --student: #bd552f;
-}
-
-/* Base page and form styling. */
-* {
-  box-sizing: border-box;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-body {
-  margin: 0;
-  background: var(--paper);
+  max-width: 1320px;
+  margin: 40px auto 6rem;
+  padding: 0 24px;
   color: var(--ink);
   font: 14px/1.5 Arial, sans-serif;
 }
 
-main {
-  max-width: 1320px;
-  margin: 40px auto;
-  padding: 0 24px;
+.lx [hidden] {
+  display: none !important;
 }
 
-h1, h2 {
+.lx h1, .lx h2 {
   font-family: Georgia, serif;
   font-weight: normal;
 }
 
-h1 {
+.lx h1 {
   font-size: 30px;
   margin: 0 0 24px;
 }
 
-h2 {
+.lx h2 {
   font-size: 23px;
   margin: 0 0 12px;
 }
 
-button, input, select {
+.lx button, .lx input, .lx select {
   font: inherit;
   color: inherit;
-}
-
-button, select, input {
   border: 1px solid #aab4a8;
   border-radius: 2px;
   background: white;
@@ -60,61 +43,61 @@ button, select, input {
   min-height: 38px;
 }
 
-button {
+.lx button {
   cursor: pointer;
 }
 
-label {
+.lx label {
   display: flex;
   flex-direction: column;
   gap: 6px;
   font-size: 12px;
 }
 
-:focus-visible {
+.lx :focus-visible {
   outline: 2px solid var(--faculty);
   outline-offset: 3px;
 }
 
 /* Reusable component: controls above a chart and lecturer panel. */
-.comparison {
+.lx .comparison {
   border-top: 1px solid var(--ink);
   padding-top: 24px;
   margin-bottom: 56px;
 }
 
-.controls {
+.lx .controls {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
 }
 
-.controls label {
+.lx .controls label {
   flex: 1;
   min-width: 145px;
 }
 
-.controls select {
+.lx .controls select {
   width: 100%;
 }
 
-.status, .missing-status {
+.lx .status, .lx .missing-status {
   font-size: 12px;
   color: var(--muted);
 }
 
-.comparison-body {
+.lx .comparison-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 250px;
   gap: 28px;
 }
 
-.chart-column {
+.lx .chart-column {
   min-width: 0;
 }
 
 /* Legend markers match the student and faculty dots drawn by D3. */
-.legend {
+.lx .legend {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 24px;
@@ -122,150 +105,150 @@ label {
   font-size: 11px;
 }
 
-.legend span {
+.lx .legend span {
   display: inline-flex;
   align-items: center;
   gap: 7px;
 }
 
-.legend i {
+.lx .legend i {
   width: 9px;
   height: 9px;
   border-radius: 50%;
 }
 
-.student-dot {
+.lx .student-dot {
   background: var(--student);
 }
 
-.faculty-dot {
+.lx .faculty-dot {
   background: var(--faculty);
 }
 
 /* Preserve readable chart labels by scrolling on narrow screens. */
-.chart-wrap {
+.lx .chart-wrap {
   overflow-x: auto;
 }
 
-.chart {
+.lx .chart {
   display: block;
   width: 100%;
   min-width: 720px;
 }
 
-.chart text {
+.lx .chart text {
   font-family: Arial, sans-serif;
   font-size: 11px;
   fill: var(--ink);
 }
 
-.chart .tick text, .chart .gap-label {
+.lx .chart .tick text, .lx .chart .gap-label {
   fill: var(--muted);
   font-size: 10px;
 }
 
-.chart .domain {
+.lx .chart .domain {
   display: none;
 }
 
-.chart .tick line {
+.lx .chart .tick line {
   stroke: #e3e7df;
 }
 
 /* Full-row backgrounds provide visible hover, focus, and selection feedback. */
-.chart-row {
+.lx .chart-row {
   cursor: pointer;
 }
 
-.chart-row .row-background {
+.lx .chart-row .row-background {
   fill: transparent;
 }
 
-.chart-row:hover .row-background,
-.chart-row:focus .row-background,
-.chart-row.selected .row-background {
+.lx .chart-row:hover .row-background,
+.lx .chart-row:focus .row-background,
+.lx .chart-row.selected .row-background {
   fill: #f0f4ed;
 }
 
-.chart-row:focus {
+.lx .chart-row:focus {
   outline: none;
 }
 
-.chart-row:focus .row-background {
+.lx .chart-row:focus .row-background {
   stroke: var(--faculty);
 }
 
 /* Fixed UC statistics and editable CSU assumptions share the panel layout. */
-.lecturer-panel {
+.lx .lecturer-panel {
   border-left: 1px solid var(--rule);
   padding-left: 24px;
 }
 
-.panel-context {
+.lx .panel-context {
   font-size: 12px;
   min-height: 36px;
 }
 
-.metrics {
+.lx .metrics {
   margin: 0 0 24px;
 }
 
-.metrics div {
+.lx .metrics div {
   padding: 12px 0;
   border-top: 1px solid var(--rule);
 }
 
-.metrics dt {
+.lx .metrics dt {
   color: var(--muted);
   font-size: 12px;
 }
 
-.metrics dd {
+.lx .metrics dd {
   margin: 4px 0 0;
   font-size: 25px;
 }
 
-.scenario-controls {
+.lx .scenario-controls {
   display: grid;
   gap: 15px;
 }
 
-.scenario-controls input, .scenario-controls select {
+.lx .scenario-controls input, .lx .scenario-controls select {
   width: 100%;
 }
 
-.input-error {
+.lx .input-error {
   color: #9c2920;
   font-size: 12px;
   margin: 0;
 }
 
-input[aria-invalid="true"] {
+.lx input[aria-invalid="true"] {
   border-color: #9c2920;
 }
 
 /* Persistent selected-row details and the shared floating tooltip. */
-.row-detail {
+.lx .row-detail {
   padding: 16px;
   background: #f0f4ed;
 }
 
-.row-detail, .tooltip {
+.lx .row-detail, .lx .tooltip {
   font-size: 12px;
 }
 
-.row-detail div, .tooltip div {
+.lx .row-detail div, .lx .tooltip div {
   display: flex;
   justify-content: space-between;
   gap: 24px;
 }
 
-.row-detail dd, .tooltip dd {
+.lx .row-detail dd, .lx .tooltip dd {
   margin: 0;
   text-align: right;
 }
 
-.tooltip {
+.lx .tooltip {
   position: fixed;
   z-index: 10;
   max-width: min(380px, calc(100vw - 16px));
@@ -276,7 +259,7 @@ input[aria-invalid="true"] {
   pointer-events: none;
 }
 
-.analysis {
+.lx .analysis {
   margin: 24px 0 0;
   padding: 20px;
   border: 1px dashed var(--rule);
@@ -284,27 +267,27 @@ input[aria-invalid="true"] {
 
 /* Stack the lecturer panel below its chart on small screens. */
 @media (max-width: 760px) {
-  main {
+  .lx {
     padding: 0 16px;
     margin-top: 24px;
   }
-  h1 {
+  .lx h1 {
     font-size: 27px;
   }
-  .comparison-body {
+  .lx .comparison-body {
     grid-template-columns: 1fr;
   }
-  .lecturer-panel {
+  .lx .lecturer-panel {
     border-left: 0;
     border-top: 1px solid var(--rule);
     padding: 20px 0 0;
   }
-  .metrics {
+  .lx .metrics {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
   }
-  .metrics div {
+  .lx .metrics div {
     flex: 1;
     min-width: 90px;
   }
