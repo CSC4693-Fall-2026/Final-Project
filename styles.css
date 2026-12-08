@@ -1,3 +1,4 @@
+/* AI assistance: OpenAI Codex helped add navigation and style the separate explorer page. */
 /* Homepage. This is the page's type and color; later sections inherit it. */
 :root {
   color-scheme: light;
@@ -26,6 +27,107 @@ body {
   font-weight: 400;
   line-height: 1.45;
   font-optical-sizing: auto;
+}
+
+.site-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  width: var(--site-nav-width);
+  padding: 0.9rem 0.4rem;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 0.83rem;
+  line-height: 1.25;
+}
+
+.site-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-height: 2rem;
+  padding-left: 0.55rem;
+}
+
+.site-nav-title {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-nav-toggle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.site-nav-toggle:hover { background: var(--pale); }
+.site-nav-expand-icon { display: none; font-size: 0.95rem; }
+
+.site-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.site-nav-links[hidden] { display: none; }
+
+.site-nav a {
+  display: block;
+  padding: 0.5rem 0.6rem;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  border-left-color: var(--ink);
+  background: var(--pale);
+  color: var(--ink);
+}
+
+body:has(.site-nav) {
+  --site-nav-width: 148px;
+  padding-left: var(--site-nav-width);
+}
+
+body.site-nav-collapsed { --site-nav-width: 48px; }
+body.site-nav-collapsed .site-nav-header { justify-content: center; padding-left: 0; }
+body.site-nav-collapsed .site-nav-title,
+body.site-nav-collapsed .site-nav-collapse-icon { display: none; }
+body.site-nav-collapsed .site-nav-expand-icon { display: inline; }
+
+@media (max-width: 1000px) {
+  body:has(.site-nav) { padding-left: 0; }
+  .site-nav {
+    position: static;
+    width: 100%;
+    padding: 0.45rem 0.75rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.85rem;
+  }
+  .site-nav-header { padding-left: 0; }
+  body.site-nav-collapsed .site-nav-header { justify-content: space-between; }
+  body.site-nav-collapsed .site-nav-title { display: inline; }
+  .site-nav-links { flex-direction: row; flex-wrap: wrap; }
+  .site-nav a { padding: 0.4rem 0.55rem; border-left: 0; border-bottom: 2px solid transparent; }
+  .site-nav a:hover, .site-nav a[aria-current="page"] { border-bottom-color: var(--ink); }
 }
 
 main:not(.explorer) {
@@ -238,6 +340,7 @@ a { color: var(--ink); text-underline-offset: 0.2em; }
 }
 /* Pay-gap explorer. Scoped so it does not restyle the introduction. */
 .explorer *, .explorer *::before, .explorer *::after { box-sizing: border-box; }
+.explorer [hidden] { display: none !important; }
 .explorer h1, .explorer h2, .explorer p, .explorer fieldset { margin: 0; }
 .explorer button, .explorer select, .explorer input { font: inherit; }
 .explorer button, .explorer select, .explorer summary, .explorer label:has(input) { cursor: pointer; }
