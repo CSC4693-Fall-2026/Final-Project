@@ -75,7 +75,7 @@
     const uc = comparisons.filter(d => Number.isFinite(d.UC)), csu = comparisons.filter(d => Number.isFinite(d.CSU));
     const both = comparisons.filter(d => d.UC > 0 && d.CSU > 0).map(d => d.department);
     const ucStat = `only ${uc.filter(d => d.UC > 0).length} of ${uc.length} comparable UC fields`, csuStat = `${csu.filter(d => d.CSU > 0).length} of ${csu.length} CSU fields`, bothStat = both.join(" and ");
-    highlight("et-story-out-earn", `In the 2023-labeled five-year comparison, graduates exceed faculty base pay in ${ucStat}, compared with ${csuStat}. ${bothStat} stand out: graduates earn more in both systems.${staticMode ? "" : " The chart shows Computer Science."}`, [ucStat, csuStat, bothStat]);
+    highlight("et-story-out-earn", `Back to the question from the pay share section: when do graduates reach more than 100% of their professors' pay? In this dataset's 2023-labeled five-year comparison, graduates exceed faculty base pay in ${ucStat}, compared with ${csuStat}. ${bothStat} stand out: graduates earn more in both systems.${staticMode ? "" : " The chart shows Computer Science."}`, [ucStat, csuStat, bothStat]);
     renderRanking(comparisons);
     if (!staticMode && rankedFields.length) {
       const signed = value => `${value >= 0 ? "+" : "−"}${money(Math.abs(value))}`;
