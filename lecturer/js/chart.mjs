@@ -81,12 +81,13 @@ function wrapLabel(element, label, x) {
 }
 
 export function drawChart(element, rows, maximum, selectedKey, handlers) {
-  // Keep label/number margins readable. Narrow screens scroll the SVG horizontally.
-  const width = Math.max(720, element.parentElement.clientWidth);
-  const left = 235;
-  const right = 140;
+  // Fit the available panel; long row labels wrap rather than widening the page.
+  const width = Math.max(280, element.parentElement.clientWidth);
+  const narrow = width < 560;
+  const left = narrow ? 126 : 200;
+  const right = narrow ? 82 : 124;
   const top = 58;
-  const rowHeight = 48;
+  const rowHeight = narrow ? 54 : 44;
   const height = Math.max(130, top + rows.length * rowHeight + 16);
   const svg = d3.select(element);
   // Rebuild a modest number of rows on each control change; no animation state is needed.
@@ -97,8 +98,8 @@ export function drawChart(element, rows, maximum, selectedKey, handlers) {
   const x = d3.scaleLinear().domain([0, maximum]).range([left, width - right]);
   // Long axis ticks double as vertical dollar grid lines across the chart.
   svg.append('g')
-    .attr('transform', 'translate(0,30)')
-    .call(d3.axisTop(x).ticks(4).tickFormat(value => `$${d3.format('~s')(value)}`)
+    .attr('transform', 'translate(0,38)')
+    .call(d3.axisTop(x).ticks(narrow ? 2 : 4).tickFormat(value => `$${d3.format('~s')(value)}`)
       .tickSize(-(height - top)));
   svg.append('text').attr('x', width - 8).attr('y', 16)
     .attr('text-anchor', 'end').attr('class', 'gap-label').text('Faculty - students');

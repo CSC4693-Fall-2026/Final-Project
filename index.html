@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Did your professors teach you to out-earn them?</title>
+  <title>Did professors teach their students to out-earn them?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -25,15 +25,20 @@
     <div class="site-nav-links" id="site-nav-links">
       <a href="./" aria-current="page">Report</a>
       <a href="pay-gap-explorer/">Pay Gap Explorer</a>
+      <a href="lecturer/comparisons.html">Lecturer Interactive</a>
       <a href="methodology/">Methodology</a>
     </div>
   </nav>
   <main>
     <p class="kicker">Introduction</p>
+    <!-- Original title and first paragraph:
     <h1>Did your professors teach you to out-earn them?</h1>
+      <p>Growing up, we all heard some version of the idea: academia is honorable, but industry is where the money is. Parents push their children toward the workforce, convinced that's the path to a higher-paying job. Our data says otherwise. On average students who received Title IV federal aid across all UC and CSU campuses make less than their teachers one and five years after graduation. </p>
+    -->
+    <h1>Did professors teach their students to out-earn them?</h1>
     <hr>
     <article>
-      <p>Growing up, we all heard some version of the idea: academia is honorable, but industry is where the money is. Parents push their children toward the workforce, convinced that's the path to a higher-paying job. Our data says otherwise. On average students who received Title IV federal aid across all UC and CSU campuses make less than their teachers one and five years after graduation. </p>
+      <p>Conventional wisdom says the answer is yes. Students are driven away from academia soon after earning their diploma, convinced by the narrative that while honorable, education is not where they will find high-paying jobs. Our analysis of students who received Title IV federal aid and faculty at UC and CSU campuses says otherwise. We find that, on average, students make less than their tenure-track professors both one and five years after graduation; however, this story goes much deeper than a single comparison.</p>
       <p>This project compares faculty pay with graduate earnings across California's two public university systems, broken down by discipline, campus, and time. The patterns that emerge are just as surprising. The higher the percentage of lecturers in a department, the smaller the gap is between faculty and graduate pay, and some departments rely more heavily on lecturers. Additionally, while UC faculty are paid far more than CSU faculty, UC graduates earn only slightly more than CSU graduates. Our goal isn't just to find out who earns more, but to ask what these gaps say about the value of a degree, how we pay educators, and what opportunities actually await graduates.</p>
     </article>
   </main>
@@ -101,6 +106,53 @@
         <div class="chart" id="chartC"></div>
       </div>
     </section>
+
+    <div class="lx sp lecturer-story">
+      <header class="sp-intro sp-sub lecturer-heading">
+        <p class="kicker">Lecturer percentage</p>
+        <p>How does percentage of lecturers impact these gaps?</p>
+      </header>
+      <p id="lecturer-load-status" role="status">Loading data...</p>
+      <section class="scrolly lecturer-scrolly" id="lecturer-story" aria-label="UC and CSU pay comparisons">
+        <article class="steps">
+          <div class="step is-active" data-scene="-1"><div class="card"><p>Lecturer percentage is also part of the pay gap story.</p></div></div>
+          <div class="step" data-scene="4"><div class="card"><p>The CSU has a higher lecturer percentage than the UC and also has a smaller pay gap between faculty and students at both one and five years.</p></div></div>
+          <div class="step" data-scene="5"><div class="card"><p>Further, this trend persists at the campus level, with lower lecturer campuses having larger pay gaps.</p></div></div>
+          <div class="step" data-scene="0"><div class="card"><p>Looking into the UCs, the higher the percentage of lecturers on a campus, the smaller the gap is between faculty and graduate pay. Zooming in, some campus departments rely more heavily on lecturers.</p></div></div>
+          <div class="step" data-scene="1"><div class="card"><p>At UC Berkeley, the departments where students out-earn faculty (Computer Science &amp; Public Administration) also have the highest percentages of lecturers (61% lecturers &amp; 77% lecturers).</p></div></div>
+          <div class="step" data-scene="2"><div class="card"><p>Some universities rely much more heavily on lecturers (Berkeley 49% vs. UCSB 26.7%), and this is also directly related to gaps.</p></div></div>
+          <div class="step" data-scene="3"><div class="card"><p>Explore these differences further <a href="lecturer/comparisons.html">here</a>.</p></div></div>
+        </article>
+        <div class="graphic">
+          <h3 id="lecturer-scene-title">UC / CSU</h3>
+          <div id="lecturer-estimate-note" class="lecturer-estimate-note" hidden><button type="button" aria-describedby="lecturer-estimate-disclaimer" aria-expanded="false">Disclaimer</button></div>
+          <fieldset id="lecturer-horizon" class="lecturer-horizon" aria-label="Graduate earnings" disabled>
+            <label><input type="radio" name="lecturer-horizon" value="1"><span>1 year</span></label>
+            <label><input type="radio" name="lecturer-horizon" value="5"><span>5 years</span></label>
+            <label><input type="radio" name="lecturer-horizon" value="both" checked><span>Both</span></label>
+          </fieldset>
+          <div class="lecturer-legend" id="lecturer-story-legend">
+            <span class="lecturer-measure-label"><i class="lecturer-faculty-key"></i><span>Faculty mean gross pay</span></span>
+            <span data-horizon="1"><i class="lecturer-year-one-key"></i>1 year after graduation</span>
+            <span data-horizon="5"><i class="lecturer-year-five-key"></i>5 years after graduation</span>
+          </div>
+          <div id="lecturer-story-chart" role="group" aria-labelledby="lecturer-scene-title"></div>
+          <div id="lecturer-chart-pages" class="lecturer-chart-pages" aria-label="Chart pages" hidden>
+            <button type="button" id="lecturer-chart-prev">Previous</button>
+            <span id="lecturer-chart-page" aria-live="polite"></span>
+            <button type="button" id="lecturer-chart-next">Next</button>
+          </div>
+          <div id="lecturer-system-legend" class="lecturer-system-legend" hidden>
+            <span><i class="uc-key"></i>UC</span><span><i class="csu-key"></i>CSU</span>
+          </div>
+          <p id="lecturer-share-source" class="lecturer-source" hidden>CSU lecturer percentages: <a href="https://www.calstate.edu/csu-system/faculty-staff/employee-profile/csu-faculty">CSU Faculty Headcount (2025)</a> / UC: 2024 lecturer pay records</p>
+          <p id="lecturer-model-source" class="lecturer-source" hidden>CSU lecturer percentages: <a href="https://www.calstate.edu/csu-system/faculty-staff/employee-profile/csu-faculty">CSU Faculty Headcount (2025)</a> / Lecturer pay assumption: $65,768 / <a href="https://calmatters.org/wp-content/uploads/2022/06/CSU-BOT-Presentation-FINAL.pdf#page=16">2023 Faculty Compensation Study</a></p>
+        </div>
+      </section>
+      <noscript>Enable JavaScript to display the charts.</noscript>
+      <dl id="lecturer-story-tooltip" class="tooltip" role="tooltip" hidden></dl>
+      <p id="lecturer-estimate-disclaimer" class="lecturer-disclaimer-tooltip" role="tooltip" hidden>Disclaimer: due to difficulties in sourcing complete lecturer data from the CSU, the following aggregates are estimated using the 2025 CSU Faculty Headcount and the 2023 CSU Faculty Compensation Study.</p>
+    </div>
 
     <section class="sp-intro sp-sub">
       <p class="kicker">Beyond the median</p>
@@ -175,99 +227,6 @@
     <div class="tooltip" id="tt" role="tooltip"></div>
   </div>
 
-  <div class="lx">
-    <header class="lecturer-intro">
-      <h2>How does percentage of lecturers impact these gaps?</h2>
-      <hr>
-      <p>This section explores how the percentage of lecturers changes student-faculty pay gaps across universities and departments in the UC and CSU systems.</p>
-    </header>
-    <p id="load-status" role="status">Loading data...</p>
-    <div id="charts"></div>
-    <noscript>Enable JavaScript to display the charts.</noscript>
-
-    <template id="comparison-template">
-      <section class="comparison">
-        <h1 class="system-title"></h1>
-        <div class="controls">
-          <label>Compare by
-            <select class="group">
-              <option value="university">University</option>
-              <option value="department">Department</option>
-            </select>
-          </label>
-          <label><span class="filter-label">Department filter</span>
-            <select class="filter"></select>
-          </label>
-          <label>Faculty pay year
-            <select class="year"></select>
-          </label>
-          <label>Graduate earnings
-            <select class="horizon">
-              <option value="1">1 year after graduation</option>
-              <option value="5">5 years after graduation</option>
-            </select>
-          </label>
-          <label>Order rows
-            <select class="sort">
-              <option value="gap">Largest faculty advantage</option>
-              <option value="reverse">Largest graduate advantage</option>
-              <option value="name">Alphabetical</option>
-              <option value="lecturer-share">Lecturer percentage (highest first)</option>
-            </select>
-          </label>
-        </div>
-        <p class="status" role="status" aria-live="polite"></p>
-        <div class="comparison-body">
-          <div class="chart-column">
-            <div class="legend">
-              <span><i class="student-dot" aria-hidden="true"></i>Student earnings: weighted program medians</span>
-              <span><i class="faculty-dot" aria-hidden="true"></i>Faculty mean gross pay</span>
-            </div>
-            <div class="chart-wrap">
-              <svg class="chart" role="group"></svg>
-            </div>
-            <p class="missing-status"></p>
-            <dl class="row-detail" aria-label="Selected row details" hidden></dl>
-          </div>
-          <aside class="lecturer-panel" aria-label="Lecturer count and pay">
-            <h2>Lecturer count</h2>
-            <p class="panel-context"></p>
-            <dl class="metrics">
-              <div><dt class="count-label">Lecturers</dt><dd class="lecturer-count"></dd></div>
-              <div><dt>Lecturer share</dt><dd class="lecturer-share"></dd></div>
-              <div><dt class="pay-label">Mean lecturer pay</dt><dd class="lecturer-pay"></dd></div>
-            </dl>
-            <div class="scenario-controls"></div>
-          </aside>
-        </div>
-        <div class="analysis"></div>
-      </section>
-    </template>
-
-    <template id="scenario-template">
-      <label>Assumption mode
-        <select class="scenario-mode">
-          <option value="uniform">Uniform across campuses</option>
-          <option value="campus">Campus-specific</option>
-        </select>
-      </label>
-      <label class="campus-picker" hidden>Edit campus
-        <select class="edit-campus"></select>
-      </label>
-      <label>Lecturer share (%)
-        <input class="share" type="number" min="0" max="99.9" step="any">
-      </label>
-      <label>Estimated annual lecturer pay ($)
-        <input class="pay" type="number" min="0" step="any">
-      </label>
-      <p class="input-error" role="alert"></p>
-      <button class="reset-button" type="button">Reset assumptions</button>
-      <button class="headcount-button" type="button">Set campus assumptions according to the CSU 2025 Faculty Headcount</button>
-      <p><a href="https://www.calstate.edu/csu-system/faculty-staff/employee-profile/csu-faculty" target="_blank" rel="noopener noreferrer">Source: CSU Faculty</a></p>
-    </template>
-
-    <dl id="tooltip" class="tooltip" role="tooltip" hidden></dl>
-  </div>
 
   <section class="pay-ratio" id="pay-ratio" aria-labelledby="pr-title">
     <header class="pr-intro">
@@ -345,7 +304,7 @@
   <script src="splits/explorer/data.js"></script>
   <script src="splits/explorer/boxplot.js"></script>
   <script src="splits/explorer/story.js"></script>
-  <script src="lecturer/js/app.mjs" type="module"></script>
+  <script src="lecturer/js/story.mjs" type="module"></script>
   <script src="growth/department-pay-ratio/chart.js"></script>
   <script src="growth/faculty-pay-growth/chart.js"></script>
 </body>

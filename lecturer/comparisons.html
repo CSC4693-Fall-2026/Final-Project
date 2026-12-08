@@ -5,11 +5,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UC and CSU pay comparisons</title>
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=csu-note-centered-20261207">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
-  <script src="js/app.mjs" type="module"></script>
+  <script src="js/app.mjs?v=csu-note-20261207" type="module"></script>
+  <script defer src="../navigation.js"></script>
 </head>
-<body>
+<body class="lecturer-interactive">
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="site-nav-header">
+      <span class="site-nav-title">Pages</span>
+      <button class="site-nav-toggle" type="button" aria-controls="site-nav-links" aria-expanded="true" aria-label="Collapse page navigation" title="Collapse page navigation">
+        <span class="site-nav-collapse-icon" aria-hidden="true">‹</span>
+        <span class="site-nav-expand-icon" aria-hidden="true">☰</span>
+      </button>
+    </div>
+    <div class="site-nav-links" id="site-nav-links">
+      <a href="../">Report</a>
+      <a href="../pay-gap-explorer/">Pay Gap Explorer</a>
+      <a href="comparisons.html" aria-current="page">Lecturer Interactive</a>
+      <a href="../methodology/">Methodology</a>
+    </div>
+  </nav>
   <div class="lx">
   <header class="lecturer-intro">
     <h2>How does percentage of lecturers impact these gaps?</h2>
@@ -80,7 +97,6 @@
           <div class="scenario-controls"></div>
         </aside>
       </div>
-      <div class="analysis"></div>
     </section>
   </template>
 
@@ -104,7 +120,7 @@
     <p class="input-error" role="alert"></p>
     <button class="reset-button" type="button">Reset assumptions</button>
     <button class="headcount-button" type="button">Set campus assumptions according to the CSU 2025 Faculty Headcount</button>
-    <p><a href="https://www.calstate.edu/csu-system/faculty-staff/employee-profile/csu-faculty" target="_blank" rel="noopener noreferrer">Source: CSU Faculty</a></p>
+    <p>Lecturer percentages: <a href="https://www.calstate.edu/csu-system/faculty-staff/employee-profile/csu-faculty" target="_blank" rel="noopener noreferrer">CSU Faculty Headcount</a></p>
   </template>
 
   <!-- Both charts share one temporary hover/focus tooltip. -->

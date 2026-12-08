@@ -434,7 +434,93 @@ a { color: var(--ink); text-underline-offset: 0.2em; }
 .explorer .chart-header { flex-wrap: wrap; margin-bottom: 8px; }
 }
 
+/* Lecturer story shares the preceding sections' cards and sticky layout. */
+.lecturer-story.lx { max-width: none; margin: 0 auto; padding: 0; }
+.lecturer-story > .lecturer-heading { font-size: 1.25rem; }
+.lecturer-story .lecturer-intro { padding-inline: 1.25rem; }
+.lecturer-story #lecturer-load-status { text-align: center; }
+.lecturer-story #lecturer-scene-title { margin: 0 0 0.5rem; min-height: 1.2em; font-size: 1.4rem; font-weight: 500; line-height: 1.15; }
+.lecturer-story .lecturer-estimate-note { flex: none; margin: 0 0 6px; }
+.lecturer-story .lecturer-estimate-note button { min-height: 24px; padding: 2px 0; border: 0; background: transparent; font-size: 0.75rem; text-decoration: underline dotted; text-underline-offset: 3px; }
+.lecturer-story .lecturer-disclaimer-tooltip { position: fixed; z-index: 30; width: min(360px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto; margin: 0; padding: 10px 12px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font-size: 13px; line-height: 1.45; box-shadow: 0 3px 12px #0002; }
+.lecturer-story .lecturer-horizon { display: flex; flex: none; width: fit-content; gap: 0; margin: 0 0 8px; padding: 0; border: 1px solid var(--ink); visibility: hidden; }
+.lecturer-story .lecturer-horizon label { position: relative; font-size: 0.9rem; line-height: 1.2; }
+.lecturer-story .lecturer-horizon label + label { border-left: 1px solid var(--ink); }
+.lecturer-story .lecturer-horizon input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.lecturer-story .lecturer-horizon span { display: block; padding: 6px 14px; }
+.lecturer-story .lecturer-horizon input:checked + span { background: var(--ink); color: var(--paper); }
+.lecturer-story .lecturer-horizon input:focus-visible + span { outline: 2px solid #6250d6; outline-offset: 3px; }
+.lecturer-story .lecturer-legend .is-muted { opacity: 0.25; }
+.lecturer-story .lecturer-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; font-size: 0.9rem; color: var(--muted); }
+.lecturer-story .lecturer-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.lecturer-story .lecturer-legend i { display: inline-block; width: 17px; height: 7px; flex: none; }
+.lecturer-story .lecturer-year-one-key { border: 1px solid #6250d6; }
+.lecturer-story .lecturer-year-five-key { background: #6250d6; }
+.lecturer-story .lecturer-measure-label .lecturer-faculty-key { display: none; }
+.lecturer-story .lecturer-dot-legend .lecturer-faculty-key { display: inline-block; background: var(--ink); }
+.lecturer-story .lecturer-dot-legend i { width: 9px; height: 9px; border-radius: 50%; }
+.lecturer-story .pay-track { stroke: #c5c5c5; stroke-width: 2; }
+.lecturer-story .faculty-dot { fill: var(--ink); stroke: white; }
+.lecturer-story .gap-value { fill: var(--ink); font-size: 13px; font-variant-numeric: tabular-nums; }
+.lecturer-story #lecturer-story-chart { height: min(70vh, var(--lecturer-chart-height, 70vh)); max-height: 70vh; overflow: hidden; scrollbar-gutter: stable; transition: height 900ms ease-in-out; }
+.lecturer-story .lecturer-chart-pages { display: flex; flex: none; align-items: center; justify-content: center; gap: 12px; margin-top: 6px; font-size: 0.8rem; }
+.lecturer-story .lecturer-chart-pages button { min-height: 28px; padding: 3px 9px; font-size: inherit; }
+.lecturer-story #lecturer-story-chart svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.lecturer-story .pay-axis .domain { display: none; }
+.lecturer-story .pay-axis line { stroke: var(--grid); }
+.lecturer-story .gap-zero { stroke: var(--axis); stroke-width: 1.25; stroke-dasharray: 4 4; }
+.lecturer-story .pay-axis text, .lecturer-story .share-heading, .lecturer-story .share-subheading { fill: var(--muted); font: 13px var(--font); }
+.lecturer-story .story-label, .lecturer-story .share-value { fill: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums; }
+.lecturer-story .lecturer-focused .story-label, .lecturer-story .lecturer-focused .share-value { font-size: 17px; }
+.lecturer-story .lecturer-focused .gap-value { font-size: 15px; }
+.lecturer-story .story-label, .lecturer-story .share-value, .lecturer-story .gap-value { transition: font-size 900ms ease-in-out; }
+.lecturer-story .share-value { font-weight: 600; }
+.lecturer-story .story-hit { fill: transparent; }
+.lecturer-story .story-row { cursor: pointer; }
+.lecturer-story .story-row:hover .story-hit, .lecturer-story .story-row:focus .story-hit, .lecturer-story .story-row[aria-pressed="true"] .story-hit { fill: #f0eefb; }
+.lecturer-story .story-highlight .story-label { font-weight: 600; }
+.lecturer-story .story-highlight .story-hit { fill: #f5f5f5; }
+.lecturer-story .one-bar { stroke-width: 1.5; }
+.lecturer-story .lecturer-blank-step .card { width: 100%; min-height: 6rem; }
+.lecturer-story .lecturer-system-legend { display: flex; flex: none; gap: 18px; margin-top: 8px; font-size: 0.85rem; }
+.lecturer-story .lecturer-system-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lecturer-story .lecturer-system-legend i { width: 10px; height: 10px; }
+.lecturer-story .uc-key { background: #eb6834; }
+.lecturer-story .csu-key { background: #6250d6; }
+.lecturer-story .lecturer-source { flex: none; margin: 6px 0 0; font-size: 0.75rem; color: var(--muted); line-height: 1.3; }
+.lecturer-story .lecturer-share-view #lecturer-story-chart { overflow: hidden; }
+.lecturer-story .lecturer-share-view #lecturer-horizon, .lecturer-story .lecturer-share-view #lecturer-story-legend { display: none; }
+.lecturer-story .lecturer-modeled-view .lecturer-year-one-key { border-color: currentColor; }
+.lecturer-story .lecturer-modeled-view .lecturer-year-five-key { background: currentColor; }
+.lecturer-story .extreme-heading { font-size: 13px; fill: var(--muted); }
+.lecturer-story .panel-title { font-size: 15px; font-weight: 500; }
+.lecturer-story .share-source { margin: 0 0 8px; font-size: 0.76rem; color: var(--muted); }
+.lecturer-story #lecturer-story-tooltip { max-width: min(360px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto; z-index: 20; opacity: 1; margin: 0; }
+.lecturer-story #lecturer-story-tooltip div { display: flex; gap: 15px; justify-content: space-between; }
+.lecturer-story #lecturer-story-tooltip dt { color: var(--muted); }
+.lecturer-story #lecturer-story-tooltip dd { margin: 0; text-align: right; }
+@media (max-width: 760px) {
+  .lecturer-story #lecturer-scene-title { font-size: 1.2rem; margin-bottom: 6px; min-height: 1.2em; }
+  .lecturer-story .lecturer-legend { font-size: 0.8rem; gap: 3px 10px; margin-bottom: 6px; }
+  .lecturer-story .lecturer-focused .story-label, .lecturer-story .lecturer-focused .share-value { font-size: 15px; }
+  .lecturer-story .lecturer-focused .gap-value { font-size: 14px; }
+  .lecturer-story #lecturer-story-chart { max-height: none; min-height: 0; flex: 1; overflow: hidden; scrollbar-gutter: stable; }
+  .lecturer-story .graphic { height: 56vh; justify-content: flex-start; z-index: 3; overflow: hidden; padding-bottom: 0.5rem; }
+  .lecturer-story .card { top: calc(56vh + 0.6rem); }
+  .lecturer-story .graphic > h3, .lecturer-story .lecturer-legend { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lecturer-story #lecturer-story-chart, .lecturer-story .story-label, .lecturer-story .share-value, .lecturer-story .gap-value { transition: none; }
+}
+
 /* Lecturer comparisons, retuned to the homepage type and ink. */
+.lecturer-interactive .lx { margin-top: 24px; }
+.lecturer-interactive main { width: 100%; margin: 0; text-align: left; }
+.lecturer-interactive .lx .lecturer-intro { margin: 1rem auto 1.5rem; }
+.lecturer-interactive .lx .lecturer-intro h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.lecturer-interactive .lx .comparison { padding-top: 16px; margin-bottom: 32px; }
+.lecturer-interactive .lx .controls { gap: 10px; }
+.lecturer-interactive .csu-tool-note { max-width: 65ch; margin: 0.65rem auto 1.25rem; text-align: center; color: var(--muted); font-size: 1rem; }
 /* Generated with the support of codex */
 /* Shared colors for both charts. Scoped so the homepage introduction keeps its own type. */
 .lx {
@@ -584,13 +670,14 @@ a { color: var(--ink); text-underline-offset: 0.2em; }
 
 /* Preserve readable chart labels by scrolling on narrow screens. */
 .lx .chart-wrap {
-  overflow-x: auto;
+  min-width: 0;
+  overflow: visible;
 }
 
 .lx .chart {
   display: block;
   width: 100%;
-  min-width: 720px;
+  min-width: 0;
 }
 
 .lx .chart text {

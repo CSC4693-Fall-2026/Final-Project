@@ -132,20 +132,12 @@ function createView(system) {
   root.setAttribute('aria-labelledby', heading.id);
   root.querySelector('.count-label').textContent = system === 'uc' ? 'Lecturer pay records' : 'Modeled lecturers';
   root.querySelector('.pay-label').textContent = system === 'uc' ? 'Observed lecturer mean pay' : 'Estimated lecturer mean pay';
-  const analysis = system === 'uc' ? [
-    'At UC Berkeley, the departments where students out-earn faculty (Computer Science & Public Administration) also have the highest percentages of lecturers (61% lecturers & 77% lecturers)',
-    'The higher the percentage of lecturers in a department, the smaller the gap is between faculty and graduate pay, and some departments rely more heavily on lecturers ',
-    'Some universities rely much more heavily on lecturers (Berkeley 49% vs. UCSB 26.7%), and this is also directly related to gaps',
-  ] : [
-    'At the CSU level, we were not able to robustly collect lecturer data for each campus. Thus, we created this tool that allows you to see how gaps change when the percentages of lecturers and their mean vary. ',
-  ];
-  const list = document.createElement('ul');
-  for (const text of analysis) {
-    const item = document.createElement('li');
-    item.textContent = text;
-    list.append(item);
+  if (system === 'csu') {
+    const note = document.createElement('p');
+    note.className = 'csu-tool-note';
+    note.textContent = 'At the CSU level, we were not able to robustly collect lecturer data for each campus. Thus, we created this tool that allows you to see how gaps change when the percentages of lecturers and their mean vary.';
+    heading.after(note);
   }
-  root.querySelector('.analysis').append(list);
   document.querySelector('#charts').append(root);
 
   const view = {
