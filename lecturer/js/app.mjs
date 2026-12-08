@@ -247,8 +247,18 @@ function showTooltip(view, event, row) {
   // Keyboard focus has no pointer coordinates, so fall back to the row's position.
   const x = event.clientX || bounds.left + bounds.width / 2;
   const y = event.clientY || bounds.top;
-  tooltip.style.left = `${Math.max(8, Math.min(x + 12, innerWidth - tooltip.offsetWidth - 8))}px`;
-  tooltip.style.top = `${Math.max(8, Math.min(y + 12, innerHeight - tooltip.offsetHeight - 8))}px`;
+  const gap = 16;
+  // Default to above-and-right of the pointer so the tooltip doesn't sit on top of
+  // the dot or row the reader is actually looking at; flip to below if there's no
+  // room above, and to the left if there's no room to the right.
+  const left = x + gap + tooltip.offsetWidth > innerWidth
+    ? x - gap - tooltip.offsetWidth
+    : x + gap;
+  const top = y - gap - tooltip.offsetHeight < 0
+    ? y + gap
+    : y - gap - tooltip.offsetHeight;
+  tooltip.style.left = `${Math.max(8, Math.min(left, innerWidth - tooltip.offsetWidth - 8))}px`;
+  tooltip.style.top = `${Math.max(8, Math.min(top, innerHeight - tooltip.offsetHeight - 8))}px`;
   renderPanel(view, row);
 }
 
