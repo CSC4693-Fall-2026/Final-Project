@@ -55,6 +55,14 @@ N.fields.forEach(f => { const rs = rows.filter(r => r.d === f.d); f.min = d3.min
 N.med1 = d3.median(rows.filter(r => r.r1 != null), r => r.r1); N.med5 = d3.median(rows, r => r.r5);
 N.out = rows.filter(r => r.r5 >= 1).sort((a, b) => b.r5 - a.r5);
 N.low = rows.slice().sort((a, b) => a.r5 - b.r5).slice(0, 2);
+// "How we measure the gap": one typical worked example and one above 100%.
+// Falls back to the pair closest to the median / the highest pair if a named one is missing after a data refresh.
+const findPair = (campus, field) => rows.find(r => r.c === campus && r.d === field);
+N.S = {
+  ex: findPair("San Diego State", "Social Sciences & Communication") || d3.least(rows, r => Math.abs(r.r5 - N.med5)),
+  ex2: findPair("Cal Poly San Luis Obispo", "Computer Science") || N.out[0] || d3.greatest(rows, r => r.r5),
+  pairs: rows.length,
+};
 
 N.campuses = d3.groups(rows, r => r.s + "|" + r.c).map(([, rs]) => ({
   s: rs[0].s, c: rs[0].c, share: d3.median(rs, r => r.r5), fg: d3.median(rs, r => r.fg), g5: d3.median(rs, r => r.g5), nf: rs.length, rows: rs,
@@ -498,8 +506,123 @@ const chartC = (function () {
   };
 })();
 
+// ================================================================ S: how we measure the gap
+// Steps: "dollars"  one pair, professors' and grads' pay as two bars in dollars
+//        "formula"  grads' bar moves inside the professors' bar; the division is written out
+//        "scale"    switch to percent of professors' pay; 100% line; a second pair above 100%
+//        "all"      every campus + field pair as a dot on the same scale, median marked
+const legendS = {
+  bars: `<span><svg width="16" height="12"><rect x="1" y="1" width="14" height="10" fill="#fff" stroke="#111" stroke-width="1.5"/></svg>Professors' median pay</span>
+         <span><svg width="16" height="12"><rect x="1" y="2" width="14" height="8" fill="#555"/></svg>Grads' median pay, 5 yrs</span>`,
+  all: `<span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="${DOT}"/></svg>One campus + field pair</span>
+        <span><svg width="4" height="14"><rect x="0.5" width="3" height="14" fill="#111"/></svg>Median pair</span>`,
+};
+const chartS = (function () {
+  let svg, W, xd, xp, gDollarAx, gPctAx, line100, lab100, ex1, ex2, formula, strip, dots, med, medLab, pts = [];
+  const BH = 26, GH = 14;
+  return {
+    build(box, w) {
+      W = w;
+      const narrow = W < 560;
+      const L = narrow ? 92 : 150, R = narrow ? 58 : 110, top = 46, H = narrow ? 250 : 300, FY = narrow ? 84 : 108, E2 = narrow ? 146 : 178;
+      const { ex, ex2: e2 } = N.S;
+      xd = d3.scaleLinear().domain([0, d3.max([ex.fg, ex.g5, e2.fg, e2.g5])]).nice().range([L, W - R]);
+      xp = d3.scaleLinear().domain([0, 1.3]).range([L, W - R]);
+      svg = d3.select(box).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+        .attr("aria-label", "How the pay share is calculated: graduates' median pay divided by their professors' median pay");
+
+      gDollarAx = svg.append("g");
+      xd.ticks(narrow ? 3 : 4).forEach(t => {
+        gDollarAx.append("line").attr("x1", xd(t)).attr("x2", xd(t)).attr("y1", top - 8).attr("y2", H - 20).attr("stroke", "#ececec");
+        gDollarAx.append("text").attr("class", "tick").attr("x", xd(t)).attr("y", top - 14).attr("text-anchor", "middle").text(t === 0 ? "$0" : k(t));
+      });
+      gPctAx = svg.append("g").style("opacity", 0);
+      [0, .25, .5, .75, 1, 1.25].forEach(t => {
+        gPctAx.append("line").attr("x1", xp(t)).attr("x2", xp(t)).attr("y1", top - 8).attr("y2", H - 20).attr("stroke", "#ececec");
+        gPctAx.append("text").attr("class", "tick").attr("x", xp(t)).attr("y", top - 14).attr("text-anchor", "middle").text(pct(t));
+      });
+      line100 = svg.append("line").attr("x1", xp(1)).attr("x2", xp(1)).attr("y1", top - 8).attr("y2", H - 20).attr("stroke", "#111").attr("stroke-width", 1.5).style("opacity", 0);
+      lab100 = svg.append("text").attr("class", "colh").attr("x", xp(1)).attr("y", top - 30).attr("text-anchor", "middle").text("100% = their professors' pay").style("opacity", 0);
+
+      // one bar group per worked example
+      const exGroup = (r, y0) => {
+        const g = svg.append("g");
+        g.append("text").attr("class", "lab").attr("x", 8).attr("y", y0 - 10).style("font-size", narrow ? "13px" : null).text(`${narrow ? r.c.replace("Cal Poly San Luis Obispo", "Cal Poly SLO") : r.c} · ${short(r.d)}`);
+        g.append("text").attr("class", "lab2 rl1").attr("x", L - 10).attr("y", y0 + BH / 2 + 4).attr("text-anchor", "end").text("Professors");
+        g.append("text").attr("class", "lab2 rl2").attr("x", L - 10).attr("y", y0 + BH + 14 + BH / 2 + 4).attr("text-anchor", "end").text("Grads, 5 yrs");
+        g.append("rect").attr("class", "pb").attr("x", L).attr("y", y0).attr("height", BH).attr("fill", "#fff").attr("stroke", "#111").attr("stroke-width", 1.5);
+        g.append("rect").attr("class", "gb").attr("x", L).attr("fill", "#555");
+        g.append("text").attr("class", "val pv").attr("y", y0 + BH / 2 + 5);
+        g.append("text").attr("class", "val gv");
+        return { g, r, y0 };
+      };
+      ex1 = exGroup(ex, top + 26);
+      ex2 = exGroup(e2, top + E2);
+      formula = svg.append("g").style("opacity", 0);
+      formula.append("text").attr("class", "colh").attr("x", L).attr("y", top + FY).text(narrow ? "Pay share = grads' pay ÷ professors' pay" : "Pay share = grads' median pay ÷ their professors' median pay");
+      formula.append("text").attr("class", "val").attr("x", L).attr("y", top + FY + 24).style("font-size", narrow ? "17px" : "20px")
+        .text(`${k(ex.g5)} ÷ ${k(ex.fg)} = ${pct(ex.r5)}`);
+
+      // every pair, as a dot strip
+      strip = svg.append("g").style("opacity", 0);
+      const sy = top + 96;
+      strip.append("text").attr("class", "lab").attr("x", 8).attr("y", sy - 34).text(`All ${N.S.pairs} campus + field pairs`);
+      strip.append("line").attr("x1", xp(0)).attr("x2", xp(1.3)).attr("y1", sy).attr("y2", sy).attr("stroke", "#e4e4e4");
+      dots = strip.selectAll("circle").data(rows).join("circle").attr("cx", r => xp(Math.min(r.r5, 1.3))).attr("cy", r => sy + jit(r) * 1.2)
+        .attr("r", 3.8).attr("fill", DOT).attr("stroke", "#fff").attr("stroke-width", 1);
+      dots.filter(r => r === ex || r === e2).attr("fill", "#111").attr("r", 5).raise();
+      med = strip.append("rect").attr("x", xp(N.med5) - 1.5).attr("y", sy - 22).attr("width", 3).attr("height", 44).attr("fill", "#111").attr("stroke", "#fff").attr("stroke-width", 1);
+      medLab = strip.append("text").attr("class", "note").attr("x", xp(N.med5)).attr("y", sy + 40).attr("text-anchor", "middle").style("font-style", "normal")
+        .text(`Median pair: ${pct(N.med5)}`);
+      const overlay = svg.append("rect").attr("width", W).attr("height", H).attr("fill", "transparent");
+      nearestHover(svg, overlay, () => pts, 10);
+      this._sy = sy;
+    },
+    render(st, animate) {
+      const t = () => d3.transition().duration(dur(animate)).ease(d3.easeCubicInOut);
+      const view = st.view;
+      document.querySelector("#secS .g-legend").innerHTML = view === "all" ? legendS.all : legendS.bars;
+      const pctView = view === "scale" || view === "all";
+      gDollarAx.transition(t()).style("opacity", pctView ? 0 : 1);
+      gPctAx.transition(t()).style("opacity", pctView ? 1 : 0);
+      line100.transition(t()).style("opacity", pctView ? 1 : 0);
+      lab100.transition(t()).style("opacity", pctView ? 1 : 0);
+      formula.transition(t()).style("opacity", view === "formula" || view === "scale" ? 1 : 0);
+      const place = (e, show) => {
+        const r = e.r, merged = view !== "dollars";
+        const pw = pctView ? xp(1) - xp(0) : xd(r.fg) - xd(0);
+        const gw = pctView ? xp(r.r5) - xp(0) : xd(r.g5) - xd(0);
+        const gy = merged ? e.y0 + (BH - GH) / 2 : e.y0 + BH + 14, gh = merged ? GH : BH;
+        e.g.transition(t()).style("opacity", show ? (view === "all" ? 0 : 1) : 0);
+        e.g.select(".pb").transition(t()).attr("width", pw);
+        e.g.select(".gb").transition(t()).attr("y", gy).attr("height", gh).attr("width", gw);
+        e.g.select(".rl2").transition(t()).style("opacity", merged ? 0 : 1);
+        e.g.select(".pv").transition(t()).attr("x", xd(0) + Math.max(pw, merged ? gw : 0) + 8)
+          .attr("y", merged ? e.y0 + BH / 2 + 5 : e.y0 + BH / 2 + 5);
+        e.g.select(".pv").text(pctView ? pct(r.r5) : merged ? `${k(r.g5)} of ${k(r.fg)}` : k(r.fg));
+        e.g.select(".gv").transition(t()).attr("x", xd(0) + gw + 8).attr("y", gy + gh / 2 + 5).style("opacity", merged ? 0 : 1);
+        e.g.select(".gv").text(k(r.g5));
+      };
+      place(ex1, true);
+      place(ex2, view === "scale");
+      strip.transition(t()).style("opacity", view === "all" ? 1 : 0);
+      pts = view !== "all" ? [] : rows.map(r => ({
+        x: xp(Math.min(r.r5, 1.3)), y: this._sy + jit(r) * 1.2, on: true,
+        show: ev => tip(ev, [el("div", "h", `${r.c} (${r.s}) · ${short(r.d)}`), big(pct(r.r5), "pay share at 5 yrs"),
+          trow("Grads at 5 yrs", k(r.g5)), trow("Professors", k(r.fg))]),
+      }));
+    },
+  };
+})();
+
 // ================================================================ steps
-const A = CAPTIONS.A, Bc = CAPTIONS.B, Cc = CAPTIONS.C;
+const A = CAPTIONS.A, Bc = CAPTIONS.B, Cc = CAPTIONS.C, Sc = CAPTIONS.S;
+scrolly("secS", [
+  { cap: Sc.onePair, st: { view: "dollars" } },
+  { cap: Sc.formula, st: { view: "formula" } },
+  { cap: Sc.scale, st: { view: "scale" } },
+  { cap: Sc.allPairs, st: { view: "all" } },
+], chartS);
 scrolly("secA", [
   { cap: A.profPay, st: { view: "dollars", grads: false } },
   { cap: A.gradPay, st: { view: "dollars", grads: true } },
