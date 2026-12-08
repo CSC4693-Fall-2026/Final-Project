@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- AI assistance: OpenAI Codex helped add this page to the site navigation. -->
+<!-- AI assistance: OpenAI Codex helped draft this methodology page. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -14,6 +14,16 @@
     />
     <link rel="stylesheet" href="../styles.css" />
     <script defer src="../navigation.js"></script>
+    <style>
+      .methodology article { text-align: left; }
+      .methodology h2 { margin: 2.5rem 0 1rem; }
+      .methodology h3 { margin: 1.75rem 0 0.75rem; }
+      .methodology li { margin-bottom: 0.65rem; }
+      .methodology .table-scroll { overflow-x: auto; margin: 1.25rem 0; }
+      .methodology table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+      .methodology th, .methodology td { padding: 0.6rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+      .methodology th { border-bottom-color: var(--ink); }
+    </style>
 </head>
 <body>
     <nav class="site-nav" aria-label="Main navigation">
@@ -30,73 +40,73 @@
         <a href="./" aria-current="page">Methodology</a>
       </div>
     </nav>
-    <main>
-    <h1>Methodology</h1>
-    <article>
-    <h2>Data Sources</h2>
-    <p>
-        Our project combines faculty salary data from Transparent California
-        with faculty information collected from California State University
-        (CSU) websites. Transparent California provided salary records from
-        2013 through 2024, including employee names, years, base pay, gross
-        pay, and other pay.
-    </p>
+    <main class="methodology">
+      <h1>Methodology and limitations</h1>
+      <article>
+        <p>This project compares faculty pay with earnings after graduation at California’s public universities. We combine faculty payroll data from the University of California (UC) and California State University (CSU) with graduate earnings data from the U.S. Department of Education’s College Scorecard.</p>
+        <p>The sources measure different groups in different ways. Our results describe the records available to us and should not be taken as the pay of every faculty member or every graduate.</p>
 
-    <p>
-        To identify each faculty member's campus and department, our team
-        collected information from individual CSU faculty websites. These
-        websites generally reflected faculty employed in 2026.
-    </p>
+        <h2>Data sources</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Data</th><th scope="col">Source</th><th scope="col">What it provides</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">UC faculty</th><td>UC payroll records obtained through a California Public Records Act request submitted to the University of California Office of the President’s Public Records Office</td><td>Pay, year, campus, job title and home department</td></tr>
+              <tr><th scope="row">CSU faculty pay</th><td><a href="https://transparentcalifornia.com/salaries/">Transparent California</a></td><td>Employee names, job titles and annual pay</td></tr>
+              <tr><th scope="row">CSU faculty departments</th><td>Faculty directories scraped from CSU websites</td><td>Names, campuses and departments used to match employees to payroll records</td></tr>
+              <tr><th scope="row">Graduate earnings</th><td><a href="https://collegescorecard.ed.gov/data/">U.S. Department of Education College Scorecard</a></td><td>Median earnings by institution, field of study and credential level</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-    <h2>Data Collection and Cleaning</h2>
-    <p>
-        Team members created web scrapers to collect faculty names, campuses,
-        departments, and, when available, job titles. Because CSU websites
-        have different layouts, the data collection process varied by campus.
-        The resulting datasets were cleaned and combined into a single CSU
-        faculty dataset.
-    </p>
+        <h2>Faculty data</h2>
+        <h3>University of California</h3>
+        <p>Our UC data came from a California Public Records Act request submitted by McCay Ruddick to the University of California Office of the President’s Public Records Office. The records include annual pay, campus, job title and home department for 2013 through 2024.</p>
+        <p>We used job titles and department names to identify faculty, group roles and assign broad subject areas. The data excludes clinical and other non-teaching records. These rules are based on text patterns, so some people may be included, excluded, or classified incorrectly.</p>
 
-    <p>
-        To make the datasets easier to match, we standardized faculty names
-        by keeping first and last names and removing titles and other
-        additional name components. We also addressed duplicate records
-        before combining the datasets.
-    </p>
+        <h3>California State University</h3>
+        <p>We obtained CSU payroll records for 2013 through 2024 from Transparent California. Those files do not identify the individual campus or academic department, so the team scraped faculty directories from CSU websites and matched directory entries to payroll records using first and last names.</p>
+        <p>This method has several limitations:</p>
+        <ul>
+          <li><strong>The matches are uncertain.</strong> People with the same first and last name may be assigned to the wrong campus or department. Nicknames, name changes and different spellings can also prevent a match.</li>
+          <li><strong>The directories are incomplete and have not been comprehensively verified.</strong> Scrapers and websites varied by campus, and some faculty—including lecturers—may be missing.</li>
+          <li><strong>The directories reflect a later snapshot.</strong> Faculty who appeared in earlier payroll records but had left before the directories were collected may be absent from our matched data. A listed department also may not reflect every year of a person’s career.</li>
+          <li><strong>Faculty roles are inferred from titles.</strong> Inconsistent or missing titles can lead to incorrect classifications.</li>
+        </ul>
+        <p>These limitations affect CSU coverage and may influence comparisons between campuses, departments and faculty roles.</p>
 
-    <h2>Combining the Datasets</h2>
-    <p>
-        We matched the cleaned CSU faculty dataset with the Transparent
-        California salary records using faculty names. Because the salary
-        records identified the CSU system but did not consistently identify
-        individual campuses, duplicate names could not always be matched
-        confidently. We removed ambiguous duplicate names to reduce the
-        risk of assigning salary information to the wrong person.
-    </p>
+        <h2>Graduate earnings</h2>
+        <p>Graduate earnings come from the U.S. Department of Education’s College Scorecard. The earnings data include only graduates who received <strong>Title IV federal financial aid</strong> and meet Scorecard’s reporting criteria. They do not represent all graduates.</p>
+        <p>The project uses published median earnings one and five years after completion. For the Pay Gap Explorer, we limit the comparison to bachelor’s programs. Some program values are suppressed for privacy, so smaller programs may be missing from the analysis.</p>
+        <p>The student pipeline uses two Scorecard files: one for the one-year measure and another for the five-year measure. It adjusts the one-year earnings figures to 2024 dollars using the Consumer Price Index; the five-year figures are already in 2024 dollars.</p>
 
-    <p>
-        The resulting dataset contains 101,212 rows of matched faculty
-        information and salary records from 2013 through 2024. The number of
-        years available varies by faculty member. More information about
-        missing records and other constraints is provided in the Known
-        Limitations section below.
-    </p>
+        <h2>Grouping fields of study</h2>
+        <p>Faculty departments and student programs use different names and classifications. To compare them, we assigned both to broad subject groups:</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Subject group</th><th scope="col">Subject group</th></tr></thead>
+            <tbody>
+              <tr><td>Agriculture, Food &amp; Animal</td><td>Architecture &amp; Environmental Design</td></tr>
+              <tr><td>Business, Economics &amp; Finance</td><td>Computer Science</td></tr>
+              <tr><td>Education</td><td>Engineering</td></tr>
+              <tr><td>Humanities &amp; Languages</td><td>Public Administration &amp; Law</td></tr>
+              <tr><td>Science &amp; Mathematics</td><td>Social Sciences &amp; Communication</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>These groups bring together many different departments and programs. Some classifications are ambiguous or differ between the faculty and student data, so a match within a broad group does not mean that the faculty taught the particular graduates being measured.</p>
 
-    <p>
-        For more details about the project's data, visit the
-        <a href="https://github.com/CSC4693-Fall-2026/CSC4693/wiki/Data-Status">
-            Data Status documentation
-        </a>.
-    </p>
-</article>
-    <h1>Known Limitations</h1>
-    <article>
-        <p>Since the CSU’s didn’t give us a nice excel file with all the names, campuses, departments, pays, and years like the UC’s did, our project team had to do a lot of data scrapping and data cleaning to get somewhat of a dataset that we could use. Without the help from the CSUs, we had to get the pay from Transparent California, the state's largest public database that collects and publishes government employee salaries, benefits, and pension data across California. This database provided us with gross, base, and other pay, names, years, and system that they were in. It did not provide us with a campus or department, only the school system like CSU or UC. In lieu of this, we had to do our own data scrapping of each CSU’s faculty website to get the name, campus, and department that each CSU faculty worked in. This job was split amongst four people on a team which caused the scrappers to all be a little different. Out of the 22 schools, the team only has 13 readily available for reproducibility as a couple of team members left the project and took the data scrapers with them. This left us in a sort of predicament as some of the scraping was not done to the exact same schema that we all discussed. Some issues in the overall data scrapping pipeline included inconsistent name formatting (such as using only first and last names), missing job titles for certain campuses, and scrapers that appeared to omit individuals without a clear pattern. Not all of these could be fixed, but either during the strapping for the scrappers we had or after the scrapper straight on the parquet files, we made sure that the names were consistent and didn’t include any titles or trailing names. </p>
-	    <p>Combining the Transparent California dataset and our combined scrapped CSU dataset was the next big hurdle that we had to face. First, since the Transparent California dataset only contained names and school system, we ran into the issue of duplicates. If two different campuses had someone with the same name, we couldn’t differentiate which school that faculty belonged to because we could only match on name. This led us to removing all duplicate names as we didn’t want to give the wrong faculty the wrong pay which made our dataset smaller. Another naming issue we ran into was nicknames. Second, considering that this data was scrapped from each individual CSU faculty website, some professors and lecturers put their nick name instead of their full government name. A good example is “Jo Archibald” instead of “Josephine Archibald”. Another problem, as I mentioned earlier, some people were just missed by the scrappers. We investigated one from Cal Poly Humboldt where we found the website and the person was literally skipped over. They weren’t the first in the list or the last so we concluded that there was something in the HTML that made the data scrapper not get that person. For both of these issues, we decided to not fix them as they would take a lot more time manually to figure out which we didn’t have. Additionally, our scrapped data is only from current 2026 faculty websites meaning that people who are in the cumulative 2013-2024 Transparent California dataset who aren’t still working at their respective campuses were not in our golden dataset. So if someone worked from 2013-2024 and then retired in 2024, they are unfortunately not in the dataset because we could only get the current faculty lists. This posed some concerns, but upon reflection there was nothing more we could do to get the retired people into our dataset. Lastly, some of our scrappers didn’t scrap the lecturers for that particular campus so we couldn’t get all of the faculty for every CSU. This is partially because the websites we scrapped sometimes had the lecturers and sometimes didn’t on those particular faculty sites. For example, Cal Poly San Luis Obispo has a main faculty website that includes all of the tenure-track professors and faculty on one site, but not the lecturers while the specific Cal Poly SLO department sites do have the lecturers. This also led to sparse lecturer data as the data goes further back. </p>
-        <p>In the end, we combined the 2013-2024 Transparent California dataset with our 2026 combined CSU dataset and ended up with 101,212 rows across those 11 years. Some faculty have data for all 11 years and some are only a few years. These solutions were the best for our team in the time we had for our known issues. If we had more time, we would’ve manually gone through the dataset for the nicknames and missed scrapped faculty and even wayback machined the faculty websites. </p>
-    </article>
-    <h1>Team</h1>
-    <p>Rishan Baweja, Jillian Bogosian, Grace Boye-Willias, Nicholas Carboni, Kaitlyn Carrillo, Yahir FLores, Sean McCormick, Sid Meka, Pranav Nallaperumal, Weston Patrick, Sam Phan, McCay Ruddick, and Leila Torres</p>
+        <h2>Further information</h2>
+        <ul>
+          <li><a href="https://github.com/CSC4693-Fall-2026/CSC4693/wiki">Project wiki</a></li>
+          <li><a href="https://github.com/CSC4693-Fall-2026/CSC4693/wiki/Data-Status">Project data status and collection notes</a></li>
+          <li><a href="https://collegescorecard.ed.gov/assets/FieldOfStudyDataDocumentation.pdf#page=4">College Scorecard field of study documentation</a></li>
+          <li><a href="https://transparentcalifornia.com/salaries/">Transparent California salaries</a></li>
+        </ul>
+
+        <h2>Team</h2>
+        <p>Rishan Baweja, Jillian Bogosian, Grace Boye-Willias, Nicholas Carboni, Kaitlyn Carrillo, Yahir Flores, Sean McCormick, Sid Meka, Pranav Nallaperumal, Weston Patrick, Sam Phan, McCay Ruddick, and Leila Torres</p>
+      </article>
     </main>
 </body>
 </html>
