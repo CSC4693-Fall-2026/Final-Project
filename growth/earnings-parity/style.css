@@ -1,0 +1,20 @@
+.parity-section { max-width: 1200px; margin: 5rem auto; padding: 0 1.5rem; }
+.parity-intro { text-align: center; max-width: 42rem; margin: 0 auto 2rem; }
+.parity-intro h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; line-height: 1.1; }
+.parity-controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+.parity-controls label { display: grid; gap: .25rem; font-size: .85rem; }
+.parity-controls select { font: inherit; padding: .35rem; border: 1px solid #999; background: white; }
+.parity-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .85rem; margin: .8rem 0 .2rem; }
+.parity-legend span { display: inline-flex; gap: .35rem; align-items: center; }
+.parity-legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; }
+.parity-legend .parity-equal { width: 1.4rem; height: 0; border-radius: 0; border-top: 2px dashed #333; }
+.parity-status, .parity-help { font-size: .85rem; color: #555; margin: .35rem 0; }
+.parity-scroll { overflow-x: auto; }
+#parity-chart svg { width: 100%; min-width: 520px; height: auto; display: block; font-family: inherit; }
+.parity-point { cursor: pointer; }
+.parity-point:hover, .parity-point:focus { stroke-width: 3; outline: none; }
+.parity-tooltip { position: fixed; z-index: 10; pointer-events: none; background: #fff; border: 1px solid #333; padding: .6rem .75rem; font-size: .85rem; box-shadow: 0 3px 12px #0002; }
+.parity-tooltip[hidden] { display: none; }
+.parity-tooltip strong { display: block; }
+.parity-section .gallery-stats { width: 100%; }
+.parity-notes { max-width: 42rem; margin: 2rem auto; color: #555; font-size: .95rem; }

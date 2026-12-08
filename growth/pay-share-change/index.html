@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How much closer do graduates get?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../navigation.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="site-nav-header"><span class="site-nav-title">Pages</span><button class="site-nav-toggle" type="button" aria-controls="site-nav-links" aria-expanded="true" aria-label="Collapse page navigation" title="Collapse page navigation"><span class="site-nav-collapse-icon" aria-hidden="true">‹</span><span class="site-nav-expand-icon" aria-hidden="true">☰</span></button></div>
+    <div class="site-nav-links" id="site-nav-links"><a href="../../">Report</a><a href="../../pay-gap-explorer/">Pay Gap Explorer</a><a href="../../lecturer/comparisons.html">Lecturer Interactive</a><a href="../../methodology/">Methodology</a><a href="../" aria-current="page">Growth visualizations</a></div>
+  </nav>
+  <main class="psc-intro">
+    <p class="psc-kicker">A closer look at early careers</p>
+    <h1>How much closer do graduates get?</h1>
+    <p>Between one and five years after graduation, how much does graduates’ pay rise relative to faculty pay—and does the change differ by field?</p>
+  </main>
+  <section id="psc-story" class="psc-story" aria-label="Change in graduate pay share">
+    <div class="psc-steps">
+      <div class="psc-step"><div class="psc-card"><p class="psc-kicker">01 / A shared measure</p><p>Pay share compares graduate earnings with the median pay of tenure-track faculty in the same campus and field. A 50% share means graduates earn half as much.</p></div></div>
+      <div class="psc-step"><div class="psc-card"><p class="psc-kicker">02 / The change</p><p>For each matched campus and field, subtract the one-year share from the five-year share. A change from 40% to 60% is a gain of 20 percentage points.</p></div></div>
+      <div class="psc-step"><div class="psc-card"><p class="psc-kicker">03 / Compare fields</p><p>Each bar is the median change among the available campus–field pairs. Select a system or field to see the comparisons behind it.</p></div></div>
+    </div>
+    <div class="psc-graphic">
+      <header><p class="psc-kicker">One year → five years</p><h2>Change in graduate pay share</h2><p>Median change across matched campuses, in percentage points</p></header>
+      <div class="psc-controls"><label>System <select id="psc-system"><option value="all">UC and CSU</option><option value="CSU">CSU</option><option value="UC">UC</option></select></label><label>Field <select id="psc-field"><option value="all">All fields</option></select></label></div>
+      <p class="psc-status" id="psc-status" role="status"></p>
+      <div id="psc-chart"></div>
+      <p class="psc-detail" id="psc-detail" aria-live="polite">Hover over or focus on a bar for the number of matched campuses.</p>
+    </div>
+  </section>
+  <footer class="psc-notes">
+    <p>Pay share is graduate program earnings divided by 2024 median tenure-track faculty gross pay for a matched campus and field. Each bar is the median of the individual pair changes, not the difference between two separately calculated medians. Pairs missing either graduate earnings measure are excluded.</p>
+    <p>The two earnings measures describe program-level medians; they do not track each individual graduate. These are two points after graduation, not a calendar-year trend. Source coverage and matching limitations are described in the report’s notes.</p>
+    <details><summary>View the field summary</summary><div class="psc-table-wrap"><table><thead><tr><th>Field</th><th>Matched campus–field pairs</th><th>Median change</th></tr></thead><tbody id="psc-table"></tbody></table></div></details>
+    <p><a href="../">Back to the preserved growth visualizations</a></p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0"></script>
+  <script src="../../splits/data.js"></script>
+  <script src="chart.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Growth visualizations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="department-pay-ratio/styles.css">
+  <link rel="stylesheet" href="faculty-pay-growth/styles.css">
+  <link rel="stylesheet" href="earnings-over-time/style.css?v=14">
+  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="earnings-parity/style.css">
+  <link rel="stylesheet" href="program-earnings-growth/style.css">
+  <script defer src="../navigation.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="site-nav-header">
+      <span class="site-nav-title">Pages</span>
+      <button class="site-nav-toggle" type="button" aria-controls="site-nav-links" aria-expanded="true" aria-label="Collapse page navigation" title="Collapse page navigation">
+        <span class="site-nav-collapse-icon" aria-hidden="true">‹</span>
+        <span class="site-nav-expand-icon" aria-hidden="true">☰</span>
+      </button>
+    </div>
+    <div class="site-nav-links" id="site-nav-links">
+      <a href="../">Report</a>
+      <a href="../pay-gap-explorer/">Pay Gap Explorer</a>
+      <a href="../lecturer/comparisons.html">Lecturer Interactive</a>
+      <a href="../methodology/">Methodology</a>
+      <a href="./" aria-current="page">Growth visualizations</a>
+    </div>
+  </nav>
+  <main>
+    <p class="kicker">Growth visualizations</p>
+    <h1>Exploring pay across time and fields</h1>
+    <p>Explore faculty base pay and graduate earnings by field and university system.</p>
+  </main>
+
+  <header class="et-intro">
+    <p class="et-kicker">Faculty and graduate earnings</p>
+    <h2>How do earnings compare over time?</h2>
+    <p>Follow faculty base pay across the years and compare it with the available graduate earnings snapshots for the same field.</p>
+  </header>
+  <section id="et-story" class="et-story" data-static="true" aria-label="Faculty and graduate earnings comparison">
+    <div class="et-graphic">
+      <header><p class="et-kicker">2013–2024</p><h2>Faculty and graduate earnings</h2><p>Faculty base pay and graduate earnings, by system</p></header>
+      <div class="et-controls"><div class="et-system-group" role="group" aria-label="Show university systems"><span>Show systems</span><button id="et-csu" type="button" aria-pressed="true" disabled><i></i>CSU</button><button id="et-uc" type="button" aria-pressed="true" disabled><i></i>UC</button></div></div>
+      <div class="et-legend"><span><i class="et-circle"></i>Faculty base pay</span><span id="et-graduate-key" hidden><i class="et-triangle"></i>Graduate earnings</span><span><i class="et-line"></i>Faculty observations</span></div>
+      <p class="et-status" id="et-status" role="status">Loading data…</p>
+      <div class="et-chart-row"><div class="et-chart-scroll"><div id="et-chart"></div></div><aside id="et-fields" class="et-fields" hidden><h3>Compare fields</h3><div id="et-field-buttons" role="group" aria-label="Select up to two fields to compare"></div></aside></div>
+      <p class="et-detail" id="et-detail" aria-live="polite">Hover over or focus on a point to see its details.</p>
+      <p class="et-explore-caption">Blue represents CSU and orange represents UC. The highlighted field is opaque; the other is translucent. Select a faded field to highlight it, or select the highlighted field to remove it. A third selection replaces the oldest. All fields shows the median of available department values.</p>
+      <div class="et-tooltip" id="et-tooltip" role="tooltip" hidden></div>
+    </div>
+  </section>
+  <section class="gallery-stats" aria-labelledby="et-stats-title">
+    <h2 id="et-stats-title">Some stats</h2>
+    <div class="gallery-stat-grid">
+      <article><h3>Faculty across systems</h3><p id="et-story-systems"></p></article>
+      <article><h3>Architecture &amp; Environmental Design</h3><p id="et-story-architecture"></p></article>
+      <article><h3>When graduates pull ahead</h3><p id="et-story-out-earn"></p></article>
+      <article><h3>Graduate earnings across systems</h3><p id="et-story-graduates"></p></article>
+    </div>
+    <aside id="et-ranking" class="et-ranking" hidden><h3>Graduate earnings compared with faculty pay</h3><p>2023 · five years after graduation</p><p>All fields ranked by the average difference across available CSU and UC comparisons. Negative differences count in the average.</p><div class="et-rank-axis" aria-hidden="true"><span>Below</span><span>$0</span><span>Above</span></div><ol id="et-ranking-list"></ol><p>Difference = graduate earnings − faculty base pay.</p></aside>
+  </section>
+  <section class="et-notes">
+    <h2>About this comparison</h2>
+    <p>For a single field, circles show the faculty base-pay values reported in the source file and triangles show its graduate earnings values. Lines connect observed faculty values within each system. In “All fields,” each point is the median of the available field-level values for that system, year and measure; each field receives equal weight. This is not the median pay of individual faculty or graduates, and the fields represented may vary by year. The source file does not specify its aggregation or inflation treatment, so these values should not be assumed to be comparable with the report’s median gross-pay measure.</p>
+    <p>The two graduate points represent different earnings horizons as well as different file-year labels. They do not form a continuous annual student earnings series, and changes between them cannot be attributed to calendar time alone. The original source file is preserved; the “Other” department is excluded.</p>
+    <p>The vertical scale stays fixed across the story and filters. It starts above zero to make differences easier to see, so the visible distance from the bottom of the chart is not the full salary.</p>
+    <details><summary>View the displayed data</summary><div class="et-table-wrap"><table><thead><tr><th>Department</th><th>System</th><th>Year label</th><th>Measure</th><th>Amount</th><th>Graduate horizon</th><th>Fields</th></tr></thead><tbody id="et-table"></tbody></table></div></details>
+  </section>
+
+  <section class="gallery-section-heading" aria-labelledby="other-visuals-title">
+    <p class="kicker">More to explore</p>
+    <h2 id="other-visuals-title">Other visualizations</h2>
+    <p>These additional views are not included in the report.</p>
+    <p><a href="pay-share-change/">Explore the pay-share change draft</a></p>
+  </section>
+
+  <section class="pg-section" id="program-growth" aria-labelledby="pg-title">
+    <header class="pg-intro"><p class="kicker">Graduate earnings</p><h2 id="pg-title">How do program earnings grow?</h2><p>Compare typical program earnings one and five years after graduation across campuses and departments.</p></header>
+    <div class="pg-controls"><div class="pg-tabs" role="tablist" aria-label="Compare earnings by"><button id="pg-campus" type="button" role="tab" aria-selected="true" aria-controls="pg-chart">By campus</button><button id="pg-department" type="button" role="tab" aria-selected="false" aria-controls="pg-chart" tabindex="-1">By department</button></div><label>University system<select id="pg-system"><option value="all">Both systems</option><option value="CSU">CSU</option><option value="UC">UC</option></select></label><label>Rank by<select id="pg-sort"><option value="growth">Percentage change</option><option value="endpoint">Five-year earnings</option></select></label></div>
+    <div class="pg-legend"><span><i></i>1 year after graduation</span><span><i class="pg-filled"></i>5 years after graduation</span></div>
+    <p id="pg-status" class="pg-status" role="status">Loading data…</p><div class="pg-scroll"><div id="pg-chart" role="tabpanel" aria-label="Program earnings growth"></div></div><p id="pg-detail" class="pg-detail" aria-live="polite">Hover over or focus on a row for details.</p><div id="pg-tooltip" class="pg-tooltip" role="tooltip" hidden></div>
+    <section class="gallery-stats" aria-labelledby="pg-stats-title"><h2 id="pg-stats-title">Some stats</h2><div class="gallery-stat-grid"><article><h3>Top-ranked</h3><p><strong id="pg-stat-top">—</strong></p><p id="pg-stat-top-note"></p></article><article><h3>Higher at five years</h3><p><strong id="pg-stat-count">—</strong> <span id="pg-stat-count-note"></span></p></article></div></section>
+    <section class="pg-notes"><p>Each endpoint is the median of available program-level median earnings for the selected campus or department. Each program record has equal weight; only records with both earnings values are included. Percentage change compares these two group medians. It is not the median of individual graduates’ or programs’ growth rates. The report data are expressed in 2024 dollars; “Other” is excluded.</p><details><summary>View the displayed data</summary><div class="pg-table-wrap"><table><thead><tr><th>Campus or department</th><th>1 year</th><th>5 years</th><th>Change between medians</th><th>Programs</th></tr></thead><tbody id="pg-table"></tbody></table></div></details></section>
+  </section>
+
+  <section class="parity-section" id="parity-chart-section" aria-labelledby="parity-title">
+    <header class="parity-intro"><p class="kicker">Faculty and graduate earnings</p><h2 id="parity-title">Where do graduates earn more?</h2><p>Compare department-level graduate earnings with faculty base pay in each university system.</p></header>
+    <div class="parity-controls"><label>University system<select id="parity-system"><option value="all">Both systems</option><option value="CSU">CSU</option><option value="UC">UC</option></select></label><label>Graduate earnings<select id="parity-horizon"><option value="2023">Five years after graduation · 2023 label</option><option value="2019">One year after graduation · 2019 label</option></select></label></div>
+    <div class="parity-legend"><span><i style="background:#4e79a7"></i>CSU</span><span><i style="background:#f28e2b"></i>UC</span><span><i class="parity-equal"></i>Equal earnings</span></div>
+    <p class="parity-status" id="parity-status" role="status">Loading data…</p><div class="parity-scroll"><div id="parity-chart"></div></div><p class="parity-help">Each point is one department in one system. Points above the dashed line show graduate earnings above faculty base pay. Hover over or focus on a point for details.</p><div id="parity-tooltip" class="parity-tooltip" role="tooltip" hidden></div>
+    <section class="gallery-stats" aria-labelledby="parity-stats-title"><h2 id="parity-stats-title">Some stats</h2><div class="gallery-stat-grid"><article><h3>Above faculty pay</h3><p><strong id="parity-count">—</strong> <span id="parity-count-note"></span></p></article><article><h3>Largest difference</h3><p><strong id="parity-largest">—</strong></p><p id="parity-largest-note"></p></article></div></section>
+    <p class="parity-notes">The two snapshots represent different graduate earnings horizons and year labels; they are not an annual earnings trend. Faculty values are base pay, and graduate values are as supplied in the department-level source. “Other” is excluded.</p>
+  </section>
+
+  <section class="pay-ratio" id="pay-ratio" data-static="true" aria-labelledby="pr-title">
+    <header class="pr-intro">
+      <p class="pr-kicker">Department, system, and career stage</p>
+      <h2 id="pr-title">How does the pay gap change with the comparison?</h2>
+      <p>Faculty and graduates work in different fields and career stages. Explore how those circumstances shape the pay gap we see across California’s public universities.</p>
+    </header>
+    <section class="pr-scrolly" aria-label="Pay ratio visualization">
+      <div class="pr-graphic">
+        <div class="pr-chart-header"><div><p class="pr-kicker">Faculty base pay ÷ graduate earnings</p><h2>Pay ratio by department</h2></div><span class="pr-reference">— Equal pay = 1</span></div>
+        <div class="pr-controls">
+          <label>System <select id="pr-system"><option value="all">Both systems</option><option>CSU</option><option>UC</option></select></label>
+          <label>Year <select id="pr-year"><option value="all">Both years</option><option>2019</option><option>2023</option></select></label>
+          <label>Department <select id="pr-department"><option value="all">All departments</option></select></label>
+        </div>
+        <p class="pr-status" id="pr-status" role="status">Loading data…</p>
+        <div class="pr-chart-scroll"><div id="pr-chart"></div></div>
+        <p id="pr-caption" class="pr-caption" aria-live="polite">Hover over or focus on a bar for details.</p>
+        <div id="pr-tooltip" class="pr-tooltip" role="tooltip" hidden></div>
+      </div>
+    </section>
+    <section class="gallery-stats" aria-labelledby="pr-stats-title"><h2 id="pr-stats-title">Some stats</h2><div class="gallery-stat-grid"><article><h3>One year after graduation</h3><p>The 2019 comparison uses the one-year earnings snapshot.</p></article><article><h3>Five years after graduation</h3><p>The 2023 comparison uses the five-year earnings snapshot.</p></article></div></section>
+    <footer class="pr-notes">
+      <p><strong>Reading the chart.</strong> A ratio above 1 means the faculty base pay value is higher; a ratio below 1 means the graduate earnings value is higher. The dashed line marks parity.</p>
+      <p>The 2019 student earnings measure is one year after graduation; the 2023 measure is five years after graduation. The source file does not describe the aggregation or inflation treatment, so those details are not inferred here.</p>
+      <p>Career stage, differences in the people represented, and how the data was collected may influence the comparison. These data do not establish the cause of a gap or measure bias directly.</p>
+      <p>The “Other” department is excluded.</p>
+      <details><summary>View the chart data</summary><div class="pr-table-wrap"><table><thead><tr><th>System</th><th>Year</th><th>Department</th><th>Faculty base pay</th><th>Graduate earnings</th><th>Ratio</th></tr></thead><tbody id="pr-table"></tbody></table></div></details>
+    </footer>
+  </section>
+
+  <section class="growth-story" id="faculty-growth" data-static="true" aria-labelledby="fg-title">
+    <header class="fg-intro">
+      <p class="fg-kicker">Faculty pay over time · 2013–2024</p>
+      <h2 id="fg-title">How might faculty pay growth shape the gap?</h2>
+      <p>Faculty pay is one side of the comparison. Explore how its level and growth vary across departments and university systems.</p>
+    </header>
+    <section class="fg-scrolly" aria-label="Faculty pay growth visualization">
+      <div class="fg-graphic">
+        <div class="fg-heading"><div><p class="fg-kicker">Faculty base pay</p><h2>Growth by department</h2></div><span>2013 = 0%</span></div>
+        <div class="fg-controls">
+          <label>System <select id="fg-system"><option value="all">UC and CSU average</option><option value="CSU">CSU</option><option value="UC">UC</option></select></label>
+        </div>
+        <p class="fg-status" id="fg-status" role="status">Loading data…</p>
+        <div class="fg-chart-scroll"><div id="fg-chart"></div></div>
+        <div class="fg-legend-heading"><strong>Departments</strong><span>Select a department to focus; select it again to show all.</span></div>
+        <div id="fg-legend" class="fg-legend" role="group" aria-label="Filter by department"></div>
+        <p id="fg-caption" class="fg-caption" aria-live="polite">Hover over a line or focus on a point for details.</p>
+        <div id="fg-tooltip" class="fg-tooltip" role="tooltip" hidden></div>
+      </div>
+    </section>
+    <section class="gallery-stats" aria-labelledby="fg-stats-title"><h2 id="fg-stats-title">Some stats</h2><div class="gallery-stat-grid"><article><h3>Starting point</h3><p>Each field’s growth is measured from its 2013 faculty base-pay value.</p></article><article><h3>Social Sciences &amp; Communication</h3><p>In the equal-weight UC and CSU average, faculty base pay increased <strong>57.8%</strong> from 2013 to 2024.</p></article></div></section>
+    <footer class="fg-notes">
+      <p><strong>How to read this chart.</strong> Growth is the percentage change in faculty base pay from the department’s 2013 value. The dashed line marks no change.</p>
+      <p>When both systems are selected, the pay value is the simple average of the available UC and CSU department values in the source file, giving each system equal weight. Individual system views use their own values and 2013 baselines. Values are shown as supplied; the source does not specify an inflation adjustment. “Other” is excluded.</p>
+      <p>This chart shows faculty base pay alone. It can provide context for a pay gap, but cannot show how that gap changed without graduate earnings for the same comparisons.</p>
+      <details><summary>View chart data</summary><div class="fg-table-wrap"><table><thead><tr><th>Department</th><th>Year</th><th>Base pay</th><th>Change since 2013</th></tr></thead><tbody id="fg-table"></tbody></table></div></details>
+    </footer>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0"></script>
+  <script src="../splits/explorer/data.js"></script>
+  <script src="department-pay-ratio/chart.js?v=2"></script>
+  <script src="faculty-pay-growth/chart.js?v=2"></script>
+  <script src="earnings-over-time/chart.js?v=20"></script>
+  <script src="earnings-parity/chart.js"></script>
+  <script src="program-earnings-growth/chart.js"></script>
+</body>
+</html>

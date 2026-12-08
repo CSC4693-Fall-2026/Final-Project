@@ -125,6 +125,10 @@
       });
       system.addEventListener("change", draw);
       draw();
+      if (root.dataset.static === "true") {
+        let timer; window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(draw, 150); });
+        return;
+      }
       const scroller = scrollama();
       scroller.setup({ step: "#faculty-growth .fg-step", offset: .6 }).onStepEnter(({ element }) => {
         root.querySelectorAll(".fg-step").forEach(step => step.classList.toggle("is-active", step === element));

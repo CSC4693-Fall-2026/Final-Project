@@ -1,0 +1,28 @@
+/* Standalone gallery layout; report and standalone stories retain scrolling. */
+.et-story[data-static="true"] { display: block; max-width: 1200px; }
+.et-story[data-static="true"] .et-graphic,
+.et-story[data-static="true"].et-explore .et-graphic { position: static; height: auto; overflow: visible; padding: 0; }
+.et-story[data-static="true"] .et-chart-row { align-items: stretch; }
+.et-story[data-static="true"] .et-fields { height: 430px; max-height: none; }
+.et-story[data-static="true"] #et-chart svg { max-height: none; }
+.gallery-stats { width: min(1100px, calc(100% - 3rem)); margin: 2.5rem auto; }
+.gallery-stats h2, .gallery-section-heading h2 { font-size: 1.65rem; font-weight: 500; margin: 0 0 1rem; }
+.gallery-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: .8rem; }
+.gallery-stat-grid article { border: 1px solid #d6d6d6; background: #fafafa; padding: 1rem; font-size: .95rem; }
+.gallery-stat-grid h3 { margin: 0 0 .4rem; font-size: 1rem; font-weight: 600; }
+.gallery-stat-grid p { margin: 0; }
+.gallery-stats .et-ranking { max-height: none; width: min(100%, 34rem); margin: 1.5rem auto 0; border: 1px solid #d6d6d6; padding: 1rem; }
+.gallery-section-heading { width: min(42rem, calc(100% - 2.5rem)); margin: 6rem auto 0; padding-top: 3rem; border-top: 1px solid #aaa; text-align: center; }
+.pay-ratio[data-static="true"] .pr-scrolly,
+.growth-story[data-static="true"] .fg-scrolly { display: block; max-width: 1200px; }
+.pay-ratio[data-static="true"] .pr-graphic,
+.growth-story[data-static="true"] .fg-graphic { position: static; height: auto; padding: 0; }
+.pay-ratio[data-static="true"] .pr-chart-scroll,
+.growth-story[data-static="true"] .fg-chart-scroll { max-height: none; }
+.growth-story[data-static="true"] #fg-chart svg { max-height: none; }
+@media (max-width: 760px) {
+  .et-story[data-static="true"] .et-chart-row { display: flex; flex-direction: column; }
+  .et-story[data-static="true"] .et-chart-scroll { max-height: none; }
+  .et-story[data-static="true"] .et-fields { height: 220px; }
+  .growth-story[data-static="true"] .fg-legend { max-height: none; }
+}

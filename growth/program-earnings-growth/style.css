@@ -1,0 +1,27 @@
+.pg-section { max-width: 1200px; margin: 5rem auto; padding: 0 1.5rem; }
+.pg-intro { text-align: center; max-width: 42rem; margin: 0 auto 2rem; }
+.pg-intro h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; line-height: 1.1; }
+.pg-controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+.pg-controls label { display: grid; gap: .25rem; font-size: .85rem; }
+.pg-controls select, .pg-tabs button { font: inherit; font-size: .85rem; padding: .4rem .6rem; border: 1px solid #999; background: white; }
+.pg-tabs { display: flex; gap: .35rem; }
+.pg-tabs button[aria-selected="true"] { background: #514994; border-color: #514994; color: white; }
+.pg-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .85rem; margin: .8rem 0 .2rem; }
+.pg-legend span { display: inline-flex; gap: .35rem; align-items: center; }
+.pg-legend i { width: .65rem; height: .65rem; border: 2px solid #514994; border-radius: 50%; }
+.pg-legend .pg-filled { background: #514994; }
+.pg-status, .pg-detail { color: #555; font-size: .85rem; margin: .4rem 0; }
+.pg-scroll { overflow: auto; max-height: 68vh; border-bottom: 1px solid #ddd; }
+#pg-chart svg { width: 100%; min-width: 700px; height: auto; display: block; font-family: inherit; }
+.pg-hit { fill: transparent; }
+.pg-row { cursor: pointer; }
+.pg-row:hover .pg-hit, .pg-row:focus .pg-hit { fill: #f0eefb; }
+.pg-row:focus { outline: none; }
+.pg-tooltip { position: fixed; z-index: 10; pointer-events: none; background: white; border: 1px solid #333; padding: .6rem .75rem; font-size: .85rem; box-shadow: 0 3px 12px #0002; }
+.pg-tooltip[hidden] { display: none; }
+.pg-tooltip strong { display: block; }
+.pg-section .gallery-stats { width: 100%; }
+.pg-notes { max-width: 42rem; margin: 2rem auto; color: #555; font-size: .95rem; }
+.pg-table-wrap { overflow: auto; max-height: 50vh; }
+.pg-notes table { border-collapse: collapse; width: 100%; }
+.pg-notes th, .pg-notes td { text-align: left; white-space: nowrap; padding: .4rem; border-bottom: 1px solid #ddd; }

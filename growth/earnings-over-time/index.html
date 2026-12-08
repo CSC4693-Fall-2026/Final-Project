@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faculty and graduate earnings over time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="style.css?v=14">
+  <script defer src="../../navigation.js"></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="site-nav-header"><span class="site-nav-title">Pages</span><button class="site-nav-toggle" type="button" aria-controls="site-nav-links" aria-expanded="true" aria-label="Collapse page navigation" title="Collapse page navigation"><span class="site-nav-collapse-icon" aria-hidden="true">‹</span><span class="site-nav-expand-icon" aria-hidden="true">☰</span></button></div>
+    <div class="site-nav-links" id="site-nav-links"><a href="../../">Report</a><a href="../../pay-gap-explorer/">Pay Gap Explorer</a><a href="../../lecturer/comparisons.html">Lecturer Interactive</a><a href="../../methodology/">Methodology</a><a href="../" aria-current="page">Growth visualizations</a></div>
+  </nav>
+  <main class="et-intro">
+    <p class="et-kicker">Faculty and graduate earnings</p>
+    <h1>How do earnings compare over time?</h1>
+    <p>Follow faculty base pay across the years and compare it with the available graduate earnings snapshots for the same field.</p>
+  </main>
+  <section id="et-story" class="et-story" aria-label="Faculty and graduate earnings comparison">
+    <div class="et-steps">
+      <div class="et-step"><div class="et-card"><p class="et-kicker">01 / A starting point</p><p>To put the pay gap in context, start with faculty base pay over time. Each circle summarizes the available department values in one year; lines connect the observed values for each system.</p></div></div>
+      <div class="et-step"><div class="et-card"><p class="et-kicker">02 / Two systems</p><p id="et-story-systems"></p></div></div>
+      <div class="et-step"><div class="et-card"><p class="et-kicker">03 / A closer look</p><p id="et-story-architecture"></p></div></div>
+      <div class="et-step"><div class="et-card"><p class="et-kicker">04 / Add graduates</p><p>Now add graduate earnings. The triangles show <strong>one year after graduation</strong> in the 2019-labeled data and <strong>five years after graduation</strong> in the 2023-labeled data. They are two different horizons, not an annual earnings trend.</p></div></div>
+      <div class="et-step"><div class="et-card"><p class="et-kicker">05 / When graduates pull ahead</p><p id="et-story-out-earn"></p></div></div>
+      <div class="et-step"><div class="et-card"><p class="et-kicker">06 / Largest average lead</p><p id="et-story-largest"></p></div></div>
+      <div class="et-step"><div class="et-card"><p class="et-kicker">07 / The largest shortfall</p><p id="et-story-smallest"></p></div></div>
+      <div class="et-step"><div class="et-card"><p class="et-kicker">08 / Graduates across systems</p><p id="et-story-graduates"></p></div></div>
+      <div class="et-step"><div class="et-card"><p class="et-kicker">09 / Explore</p><p>Select up to two fields to compare, including the all-fields median. Click a faded selection to highlight it; click the highlighted selection to remove it. Hover over or focus on a point to see its details.</p></div></div>
+    </div>
+    <div class="et-graphic">
+      <header><p class="et-kicker">2013–2024</p><h2>Faculty and graduate earnings</h2><p>Faculty base pay and graduate earnings, by system</p></header>
+      <div class="et-controls"><div class="et-system-group" role="group" aria-label="Show university systems"><span>Show systems</span><button id="et-csu" type="button" aria-pressed="true" disabled><i></i>CSU</button><button id="et-uc" type="button" aria-pressed="true" disabled><i></i>UC</button></div></div>
+      <div class="et-legend"><span><i class="et-circle"></i>Faculty base pay</span><span id="et-graduate-key" hidden><i class="et-triangle"></i>Graduate earnings</span><span><i class="et-line"></i>Faculty observations</span></div>
+      <p class="et-status" id="et-status" role="status">Loading data…</p>
+      <div class="et-chart-row"><div class="et-chart-scroll"><div id="et-chart"></div></div><aside id="et-ranking" class="et-ranking" hidden><h3>Graduate earnings compared with faculty pay</h3><p>2023 · five years after graduation</p><p>All fields ranked by the average difference across available CSU and UC comparisons. Negative differences count in the average.</p><div class="et-rank-axis" aria-hidden="true"><span>Below</span><span>$0</span><span>Above</span></div><ol id="et-ranking-list"></ol><p>Difference = graduate earnings − faculty base pay.</p></aside><aside id="et-fields" class="et-fields" hidden><h3>Compare fields</h3><div id="et-field-buttons" role="group" aria-label="Select up to two fields to compare"></div></aside></div>
+      <p class="et-detail" id="et-detail" aria-live="polite">Hover over or focus on a point to see its details.</p>
+      <p class="et-explore-caption">Blue represents CSU and orange represents UC. The highlighted field is opaque; the other is translucent. Select a faded field to highlight it, or select the highlighted field to remove it. A third selection replaces the oldest. All fields shows the median of available department values.</p>
+      <div class="et-tooltip" id="et-tooltip" role="tooltip" hidden></div>
+    </div>
+  </section>
+  <section class="et-notes">
+    <h2>About this comparison</h2>
+    <p>For a single field, circles show the faculty base-pay values reported in the source file and triangles show its graduate earnings values. Lines connect observed faculty values within each system. In “All fields,” each point is the median of the available field-level values for that system, year and measure; each field receives equal weight. This is not the median pay of individual faculty or graduates, and the fields represented may vary by year. The source file does not specify its aggregation or inflation treatment, so these values should not be assumed to be comparable with the report’s median gross-pay measure.</p>
+    <p>The two graduate points represent different earnings horizons as well as different file-year labels. They do not form a continuous annual student earnings series, and changes between them cannot be attributed to calendar time alone. The original source file is preserved; the “Other” department is excluded.</p>
+    <p>The vertical scale stays fixed across the story and filters. It starts above zero to make differences easier to see, so the visible distance from the bottom of the chart is not the full salary.</p>
+    <details><summary>View the displayed data</summary><div class="et-table-wrap"><table><thead><tr><th>Department</th><th>System</th><th>Year label</th><th>Measure</th><th>Amount</th><th>Graduate horizon</th><th>Fields</th></tr></thead><tbody id="et-table"></tbody></table></div></details>
+    <p><a href="../">Back to growth visualizations</a></p>
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0"></script>
+  <script src="chart.js?v=20"></script>
+</body>
+</html>

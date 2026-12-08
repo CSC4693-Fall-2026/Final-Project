@@ -10,4 +10,4 @@ Then visit `http://localhost:8000/growth/department-pay-ratio/`. The page loads 
 
 The “Other” department is excluded from the chart, controls, and data table. The CSV remains unchanged.
 
-The section also appears at the bottom of the homepage. Both pages share this folder's stylesheet, script, and CSV; their section markup is maintained separately. The script resolves the CSV relative to its own location.
+The visualization also appears on the Growth visualizations page at `growth/`. Both pages share this folder's stylesheet, script, and CSV; their section markup is maintained separately. The script resolves the CSV relative to its own location.
