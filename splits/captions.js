@@ -74,7 +74,7 @@ const CAPTIONS = {
     "Professors: tenure-track faculty in the same field and campus, 2024 gross pay (Transparent California). CSU faculty records cover roughly 65% of official counts.",
     "Grads are measured early in their careers; professors are mid- or late-career. The pay share compares the two, it does not say who is better paid at the same stage.",
     "Pay share = grads' median pay ÷ their professors' median pay, for one campus and field. Summaries are the median of those pair shares. A pair needs at least 5 tenure-track faculty and 20 grads with earnings.",
-    "Fields follow the team's frozen department buckets (Nov 30). Fields marked † may change: electrical and computer engineering is in Computer Science for most faculty but in Engineering for students, and social work is in Public Administration & Law for faculty but in Social Sciences for students.",
+        "We grouped departments and degree programs into broad fields to compare campuses that use different department names. Fields marked † have some grouping differences: electrical and computer engineering falls under Computer Science for most faculty but Engineering for graduates. Social work falls under Public Administration & Law for faculty but Social Sciences for graduates. These differences can affect the pay comparisons.",
     "UC vs CSU uses only the fields with pairs in both systems. Education has CSU pairs only, so it appears in By field and By campus but not in UC vs CSU. Architecture, Public Administration & Law and Other are not compared (too few campuses or mixed programs), and health programs have no department in the frozen data.",
   ],
   tableSummary: "Show the data table",
