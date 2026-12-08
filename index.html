@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- AI assistance: OpenAI Codex helped update the report navigation
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -11,23 +10,8 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="growth/department-pay-ratio/styles.css">
   <link rel="stylesheet" href="growth/faculty-pay-growth/styles.css">
-  <script defer src="navigation.js"></script>
 </head>
 <body>
-  <nav class="site-nav" aria-label="Main navigation">
-    <div class="site-nav-header">
-      <span class="site-nav-title">Pages</span>
-      <button class="site-nav-toggle" type="button" aria-controls="site-nav-links" aria-expanded="true" aria-label="Collapse page navigation" title="Collapse page navigation">
-        <span class="site-nav-collapse-icon" aria-hidden="true">‹</span>
-        <span class="site-nav-expand-icon" aria-hidden="true">☰</span>
-      </button>
-    </div>
-    <div class="site-nav-links" id="site-nav-links">
-      <a href="./" aria-current="page">Report</a>
-      <a href="pay-gap-explorer/">Pay Gap Explorer</a>
-      <a href="methodology/">Methodology</a>
-    </div>
-  </nav>
   <main>
     <p class="kicker">Introduction</p>
     <h1>Did your professors teach you to out-earn them?</h1>
@@ -162,6 +146,97 @@
     </footer>
     <div class="tooltip" id="tt" role="tooltip"></div>
   </div>
+
+  <section class="explorer" aria-labelledby="page-title">
+    <header class="intro">
+      <p class="scope">California public universities <span aria-hidden="true">/</span> UC and CSU</p>
+      <h1 id="page-title">Where do graduates out-earn faculty?</h1>
+      <hr>
+      <p class="deck">Compare bachelor’s program earnings with faculty pay. See how the gap shifts from year one to year five across systems, campuses, and fields of study.</p>
+    </header>
+
+    <div class="workspace">
+      <aside class="controls" aria-label="Chart filters">
+        <fieldset>
+          <legend>Group by</legend>
+          <div class="split-options">
+            <label><input type="radio" name="split" value="system" checked><span>System</span></label>
+            <label><input type="radio" name="split" value="campus"><span>Campus</span></label>
+            <label><input type="radio" name="split" value="department"><span>Department</span></label>
+          </div>
+        </fieldset>
+
+        <div class="filters">
+          <label id="system-filter" hidden>System <select id="system"><option value="">UC and CSU</option></select></label>
+          <label id="campus-filter" hidden>Campus <select id="campus"><option value="">All campuses</option></select></label>
+          <label id="department-filter">Department <select id="department"><option value="">All departments</option></select></label>
+        </div>
+
+        <fieldset id="series-picker" hidden>
+          <legend>Show in trend</legend>
+          <p id="series-hint" class="hint"></p>
+          <div id="series-options" class="series-options" aria-describedby="series-hint"></div>
+        </fieldset>
+      </aside>
+
+      <section class="panel" aria-labelledby="chart-title">
+        <fieldset class="views">
+          <legend class="sr-only">Chart view</legend>
+          <div class="view-options">
+            <label><input type="radio" name="view" value="trend" checked><span>Gap over time</span></label>
+            <label><input type="radio" name="view" value="bars"><span>Gap ranking</span></label>
+            <label><input type="radio" name="view" value="box"><span>Faculty pay spread</span></label>
+          </div>
+        </fieldset>
+
+        <div class="panel-body">
+          <div class="chart-header">
+            <div>
+              <h2 id="chart-title">The gap after graduation</h2>
+              <p id="chart-caption"></p>
+            </div>
+            <label id="horizon-filter" hidden>Years after graduation
+              <select id="horizon">
+                <option value="1">Year 1</option>
+                <option value="5" selected>Year 5</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="chart" class="chart" role="group" aria-labelledby="chart-title" aria-describedby="chart-caption"></div>
+          <p id="chart-status" class="chart-status" role="status">Loading pay data…</p>
+          <div id="chart-legend" class="chart-legend" hidden></div>
+
+          <div class="chart-footer" hidden>
+            <p id="chart-context" class="hint" aria-live="polite"></p>
+            <div id="pagination" class="pagination" aria-label="Chart pages" hidden>
+              <button id="prev-page" type="button">Previous</button>
+              <button id="next-page" type="button">Next</button>
+            </div>
+          </div>
+          <details id="data-details" class="data-details" hidden>
+            <summary>View chart data</summary>
+            <div id="data-table" class="table-scroll"></div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <details class="methods" id="methods">
+      <summary>Sources and how the charts are calculated</summary>
+      <div class="methods-body">
+        <p>Bachelor’s program median earnings come from the U.S. Department of Education’s College Scorecard. All dollar figures are in 2024 dollars.</p>
+        <p>The student pipeline takes year-one earnings from <code>EARN_MDN_HI_1YR</code> in <code>FieldOfStudyData1718_1819_PP.csv</code> and adjusts them to 2024 dollars. It takes year-five earnings from <code>EARN_MDN_5YR</code> in <code>FieldOfStudyData2122_2223_PP.csv</code>. The year-one measure excludes recipients of a higher credential.</p>
+        <p>The charts compare graduate earnings with 2024 gross pay for faculty classified as tenure track. UC faculty records, including pay and department information, came from a California Public Records Act (CPRA) request.</p>
+        <p>For CSU, the project scraped campus faculty directories and matched the listings to Transparent California payroll records by first and last name. This approach can miss faculty whose names are absent or differ across sources. It can also misidentify people with the same name.</p>
+        <p>Departments are the project’s broad subject categories. Within each matched campus–department pair, we subtract the median of reported program earnings from median faculty gross pay. The trend and ranking take the median of those differences, giving each matched pair equal weight. Positive gaps mean faculty earn more. Negative gaps mean graduates earn more.</p>
+        <p>The middle half of faculty pay records is inside each box. The line inside it shows the median, and the whiskers show the 10th and 90th percentiles. Boxes pool faculty payroll records across the matched pairs.</p>
+        <p id="coverage"></p>
+        <p class="source-links"><a href="https://collegescorecard.ed.gov/assets/FieldOfStudyDataDocumentation.pdf#page=4">College Scorecard earnings methodology</a><a href="https://github.com/CSC4693-Fall-2026/CSC4693/wiki/Data-Status">Faculty data sources and limitations</a><a href="https://transparentcalifornia.com/salaries/">CSU payroll source</a></p>
+      </div>
+    </details>
+  </section>
+  <div id="explorer-tooltip" class="tooltip" aria-hidden="true" hidden></div>
 
   <div class="lx">
     <header class="lecturer-intro">
@@ -333,6 +408,7 @@
   <script src="splits/explorer/data.js"></script>
   <script src="splits/explorer/boxplot.js"></script>
   <script src="splits/explorer/story.js"></script>
+  <script src="pay-gap-explorer/app.js"></script>
   <script src="lecturer/js/app.mjs" type="module"></script>
   <script src="growth/department-pay-ratio/chart.js"></script>
   <script src="growth/faculty-pay-growth/chart.js"></script>

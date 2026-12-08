@@ -5,30 +5,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare graduate earnings and faculty pay across California public universities.">
-  <title>Pay Gap Explorer | UC &amp; CSU</title>
+  <title>Graduate and faculty pay | UC &amp; CSU</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
-  <script defer src="../navigation.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
-  <nav class="site-nav" aria-label="Main navigation">
-    <div class="site-nav-header">
-      <span class="site-nav-title">Pages</span>
-      <button class="site-nav-toggle" type="button" aria-controls="site-nav-links" aria-expanded="true" aria-label="Collapse page navigation" title="Collapse page navigation">
-        <span class="site-nav-collapse-icon" aria-hidden="true">‹</span>
-        <span class="site-nav-expand-icon" aria-hidden="true">☰</span>
-      </button>
-    </div>
-    <div class="site-nav-links" id="site-nav-links">
-      <a href="../">Report</a>
-      <a href="./" aria-current="page">Pay Gap Explorer</a>
-      <a href="../methodology/">Methodology</a>
-    </div>
-  </nav>
   <main class="explorer" aria-labelledby="page-title">
     <header class="intro">
       <p class="scope">California public universities <span aria-hidden="true">/</span> UC and CSU</p>
@@ -42,16 +27,16 @@
         <fieldset>
           <legend>Group by</legend>
           <div class="split-options">
-            <label><input type="radio" name="split" value="department" checked><span>Department</span></label>
+            <label><input type="radio" name="split" value="system" checked><span>System</span></label>
             <label><input type="radio" name="split" value="campus"><span>Campus</span></label>
-            <label><input type="radio" name="split" value="system"><span>System</span></label>
+            <label><input type="radio" name="split" value="department"><span>Department</span></label>
           </div>
         </fieldset>
 
         <div class="filters">
-          <label id="system-filter">System <select id="system"><option value="">UC and CSU</option></select></label>
-          <label id="campus-filter">Campus <select id="campus"><option value="">All campuses</option></select></label>
-          <label id="department-filter" hidden>Department <select id="department"><option value="">All departments</option></select></label>
+          <label id="system-filter" hidden>System <select id="system"><option value="">UC and CSU</option></select></label>
+          <label id="campus-filter" hidden>Campus <select id="campus"><option value="">All campuses</option></select></label>
+          <label id="department-filter">Department <select id="department"><option value="">All departments</option></select></label>
         </div>
 
         <fieldset id="series-picker" hidden>
@@ -65,19 +50,19 @@
         <fieldset class="views">
           <legend class="sr-only">Chart view</legend>
           <div class="view-options">
-            <label><input type="radio" name="view" value="box" checked><span>Faculty pay spread</span></label>
+            <label><input type="radio" name="view" value="trend" checked><span>Gap over time</span></label>
             <label><input type="radio" name="view" value="bars"><span>Gap ranking</span></label>
-            <label><input type="radio" name="view" value="trend"><span>Gap over time</span></label>
+            <label><input type="radio" name="view" value="box"><span>Faculty pay spread</span></label>
           </div>
         </fieldset>
 
         <div class="panel-body">
           <div class="chart-header">
             <div>
-              <h2 id="chart-title">How faculty pay varies</h2>
+              <h2 id="chart-title">The gap after graduation</h2>
               <p id="chart-caption"></p>
             </div>
-            <label id="horizon-filter">Years after graduation
+            <label id="horizon-filter" hidden>Years after graduation
               <select id="horizon">
                 <option value="1">Year 1</option>
                 <option value="5" selected>Year 5</option>
